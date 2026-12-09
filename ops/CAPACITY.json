@@ -1,0 +1,16 @@
+{
+  "brand": "L⁰ Labs",
+  "principal": "Sahl",
+  "status": "OPERATIONAL",
+  "quarter": "Q4 2026",
+  "slots": {
+    "build_max": 2,
+    "build_open": 1,
+    "diagnostic_open": 2,
+    "retainer_max": 3,
+    "retainer_open": 2
+  },
+  "display_string": "CAPACITY: 1 OF 2 BUILD SLOTS OPEN · Q4 2026",
+  "response_sla_hours": 24,
+  "updated_at": "2026-12-09"
+}

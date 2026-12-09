@@ -1,0 +1,28 @@
+# Private client dossiers (keep confidential; track only .gitkeep)
+ops/briefs/*
+!ops/briefs/.gitkeep
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Astro / Build outputs
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

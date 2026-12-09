@@ -1,0 +1,82 @@
+/* L⁰ Labs — Industrial Monolith Design Tokens (v3.0)
+ * Derived directly from DESIGN.md.
+ * Compatible with Tailwind CSS v4 (@theme) and plain CSS custom properties.
+ */
+
+:root {
+  /* Surfaces */
+  --l0-surface-void: #0E1012;
+  --l0-surface-graphite: #17191C;
+  --l0-surface-elevated: #1F2227;
+  --l0-surface-chalk: #EFECE4;
+  --l0-surface-paper: #F7F5EF;
+
+  /* Ink */
+  --l0-ink-dark: #EFECE4;
+  --l0-ink-dark-muted: #969A94;
+  --l0-ink-light: #111315;
+  --l0-ink-light-muted: #525651;
+
+  /* Accents */
+  --l0-oxide: #D06B4D;
+  --l0-oxide-hover: #DE7E60;
+  --l0-oxide-light: #A8482B;
+
+  /* Borders */
+  --l0-border-dark: #2A2E35;
+  --l0-border-dark-strong: #3E434C;
+  --l0-border-light: #D8D4C9;
+  --l0-border-light-strong: #B9B4A7;
+
+  /* Semantic Status */
+  --l0-status-deployed-dark: #52B088;
+  --l0-status-deployed-light: #236348;
+  --l0-status-prototype-dark: #D8A14F;
+  --l0-status-prototype-light: #85540F;
+  --l0-status-rd-dark: #8CA6C2;
+  --l0-status-rd-light: #365678;
+  --l0-status-critical-dark: #E26D6D;
+  --l0-status-critical-light: #A32A2A;
+
+  /* Typography */
+  --l0-font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --l0-font-serif: 'Instrument Serif', Georgia, serif;
+  --l0-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Geometry */
+  --l0-container-max: 1160px;
+  --l0-radius-none: 0px;
+  --l0-radius-xs: 2px;
+  --l0-radius-sm: 4px;
+  --l0-radius-md: 6px;
+}
+
+/* Tailwind CSS v4 @theme block (uncomment when imported inside Astro/Tailwind v4 entrypoint):
+@theme {
+  --color-void: #0E1012;
+  --color-graphite: #17191C;
+  --color-elevated: #1F2227;
+  --color-chalk: #EFECE4;
+  --color-paper: #F7F5EF;
+  --color-ink-dark: #EFECE4;
+  --color-ink-dark-muted: #969A94;
+  --color-ink-light: #111315;
+  --color-ink-light-muted: #525651;
+  --color-oxide: #D06B4D;
+  --color-oxide-hover: #DE7E60;
+  --color-oxide-light: #A8482B;
+  --color-border-dark: #2A2E35;
+  --color-border-light: #D8D4C9;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+*/
+
+.l0-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.l0-xray * {
+  outline: 1px dashed rgba(208, 107, 77, 0.35) !important;
+}

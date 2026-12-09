@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="L0 Labs mark">
+  <title>L⁰ Labs</title>
+  <!-- Architectural L: height 84, width 56, stroke 16 -->
+  <path d="M18 18 H34 V86 H74 V102 H18 Z" fill="#111315"/>
+  <!-- Superscript numeral 0: 28x44 narrow stadium (0.636 ratio, unmistakable zero, never degree symbol) -->
+  <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M90 18 C97.732 18 104 24.268 104 32 V48 C104 55.732 97.732 62 90 62 C82.268 62 76 55.732 76 48 V32 C76 24.268 82.268 18 90 18 Z
+           M90 25.5 C86.41 25.5 83.5 28.41 83.5 32 V48 C83.5 51.59 86.41 54.5 90 54.5 C93.59 54.5 96.5 51.59 96.5 48 V32 C96.5 28.41 93.59 25.5 90 25.5 Z"
+        fill="#111315"/>
+</svg>

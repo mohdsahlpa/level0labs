@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="L0 Labs favicon">
+  <title>L⁰</title>
+  <rect width="32" height="32" rx="4" fill="#0E1012"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="3.5" fill="none" stroke="#2A2E35" stroke-width="1"/>
+  <!-- High-legibility 32px optical L -->
+  <path d="M6 6 H10.5 V22 H19 V26 H6 Z" fill="#EFECE4"/>
+  <!-- High-legibility Forged Oxide narrow superscript 0 (8x12 ratio = 0.67) -->
+  <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M22.5 6 C24.985 6 27 8.015 27 10.5 V13.5 C27 15.985 24.985 18 22.5 18 C20.015 18 18 15.985 18 13.5 V10.5 C18 8.015 20.015 6 22.5 6 Z
+           M22.5 8.5 C21.395 8.5 20.5 9.395 20.5 10.5 V13.5 C20.5 14.605 21.395 15.5 22.5 15.5 C23.605 15.5 24.5 14.605 24.5 13.5 V10.5 C24.5 9.395 23.605 8.5 22.5 8.5 Z"
+        fill="#D06B4D"/>
+</svg>
