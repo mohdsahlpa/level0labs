@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site';
+import { CAPACITY, SITE } from '../data/site';
 
 interface Props {
   activePath?: '/' | '/field-log' | '/lab';
@@ -8,17 +8,22 @@ interface Props {
 const { activePath = '/' } = Astro.props;
 
 const navLinks = [
-  { href: '/field-log', label: 'field log', match: '/field-log' },
-  { href: '/lab', label: 'lab', match: '/lab' },
-  { href: '/#about', label: 'about', match: '/#about' },
+  { index: '00', href: '/', label: 'index', match: '/' },
+  { index: '01', href: '/field-log', label: 'field log', match: '/field-log' },
+  { index: '02', href: '/lab', label: 'applied lab', match: '/lab' },
+  { index: '03', href: '/#about', label: 'about', match: '/#about' },
 ];
 ---
 
-<header class="sticky top-0 z-40 h-16 border-b border-border-dark/70 bg-void/90 backdrop-blur-md">
+<header
+  data-site-header
+  class="site-header sticky top-0 z-50 h-[68px] border-b border-border-dark/60 bg-void/85 backdrop-blur-md"
+>
   <div class="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-6 px-5 md:px-6">
+    <!-- Brand Mark -->
     <a
       href="/"
-      class="inline-flex min-h-11 items-center gap-3 text-ink-dark transition-colors hover:text-oxide"
+      class="group inline-flex min-h-11 items-center gap-3 text-ink-dark transition-colors hover:text-oxide"
       aria-label="L⁰ labs — home"
     >
       <svg
@@ -42,60 +47,138 @@ const navLinks = [
       </span>
     </a>
 
-    <nav aria-label="primary" class="hidden items-center gap-9 md:flex">
+    <!-- Desktop Indexed Architectural Navigation -->
+    <nav aria-label="primary" class="hidden h-full items-center gap-8 md:flex">
       {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            aria-current={activePath === link.match ? 'page' : undefined}
-            class:list={[
-              'link-draw min-h-11 text-sm transition-colors',
-              activePath === link.match
-                ? 'text-ink-dark'
-                : 'text-ink-dark-muted hover:text-ink-dark',
-            ]}
-          >
-            {link.label}
-          </a>
-        ))
+        navLinks.map((link) => {
+          const isCurrent = activePath === link.match;
+          return (
+            <a
+              href={link.href}
+              aria-current={isCurrent ? 'page' : undefined}
+              class:list={[
+                'nav-item inline-flex h-full items-center gap-2 text-sm transition-colors',
+                isCurrent ? 'text-ink-dark' : 'text-ink-dark-muted hover:text-ink-dark',
+              ]}
+            >
+              <span
+                class:list={[
+                  'font-mono text-[11px] tnum transition-colors',
+                  isCurrent ? 'text-oxide' : 'text-ink-dark-muted/55',
+                ]}
+              >
+                {link.index}
+              </span>
+              <span>{link.label}</span>
+            </a>
+          );
+        })
       }
     </nav>
 
+    <!-- Desktop Actions + Mobile Animated Morph Trigger -->
     <div class="flex items-center gap-4">
+      <button
+        type="button"
+        data-cmd-open
+        aria-label="open L⁰ command palette"
+        title="command palette (ctrl+k or /)"
+        class="hidden min-h-11 items-center px-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:text-oxide lg:inline-flex tnum"
+      >
+        ⌘k
+      </button>
+
       <a
         href="/#briefing"
-        class="btn-hardware inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-[2px] bg-oxide px-4 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
+        class="btn-hardware group hidden min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-oxide px-4 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover md:inline-flex"
       >
-        {SITE.primaryCta}
+        <span>{SITE.primaryCta}</span>
+        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
       </a>
 
+      <!-- Mobile 2-line morphing machined menu button -->
       <button
         type="button"
         data-mobile-menu-toggle
         aria-expanded="false"
-        aria-controls="mobile-nav"
+        aria-controls="mobile-drawer"
         aria-label="toggle navigation menu"
-        class="inline-flex min-h-11 items-center px-2 font-mono text-xs text-ink-dark-muted hover:text-ink-dark md:hidden"
+        class="inline-flex h-11 w-11 flex-col items-center justify-center gap-[6px] text-ink-dark md:hidden"
       >
-        menu
+        <span class="menu-bar menu-bar-top" aria-hidden="true"></span>
+        <span class="menu-bar menu-bar-bottom" aria-hidden="true"></span>
       </button>
     </div>
   </div>
+</header>
 
-  <!-- whisper-clean mobile nav -->
-  <div id="mobile-nav" hidden class="border-b border-border-dark bg-void px-5 py-4 md:hidden">
-    <nav aria-label="mobile primary" class="flex flex-col divide-y divide-border-dark/60">
-      {
-        navLinks.map((link) => (
+<!-- Full-Viewport Animated Obsidian Mobile Curtain Drawer -->
+<div
+  id="mobile-drawer"
+  data-mobile-drawer
+  data-state="closed"
+  aria-hidden="true"
+  inert
+  class="mobile-drawer flex flex-col justify-between px-6 pt-24 pb-10 md:hidden"
+>
+  <nav aria-label="mobile primary" class="divide-y divide-border-dark/60 border-y border-border-dark/60">
+    {
+      navLinks.map((link, idx) => {
+        const isCurrent = activePath === link.match;
+        return (
           <a
             href={link.href}
             data-mobile-nav-link
-            class="flex min-h-12 items-center font-mono text-xs tracking-[0.05em] text-ink-dark hover:text-oxide"
+            aria-current={isCurrent ? 'page' : undefined}
+            style={`--i: ${idx};`}
+            class="mobile-drawer-item group flex min-h-[72px] items-baseline justify-between py-4"
           >
-            {link.label}
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-xs text-oxide tnum">{link.index}</span>
+              <span
+                class:list={[
+                  'text-2xl font-medium tracking-[-0.02em] transition-colors',
+                  isCurrent ? 'text-ink-dark' : 'text-ink-dark-muted group-hover:text-ink-dark',
+                ]}
+              >
+                {link.label}
+              </span>
+            </div>
+            <span aria-hidden="true" class="font-mono text-xs text-ink-dark-muted group-hover:text-oxide">
+              →
+            </span>
           </a>
-        ))
-      }
-    </nav>
+        );
+      })
+    }
+  </nav>
+
+  <div class="mobile-drawer-item space-y-5" style="--i: 4;">
+    <div class="inline-flex items-center gap-2 font-mono text-xs text-ink-dark-muted tnum">
+      <span class="signal-dot h-1.5 w-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
+      <span>{CAPACITY.slots.build_open} of {CAPACITY.slots.build_max} build slots open · {SITE.principal.city} / global</span>
+    </div>
+
+    <a
+      href="/#briefing"
+      data-mobile-nav-link
+      class="btn-hardware flex min-h-12 w-full items-center justify-between rounded-[2px] bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
+    >
+      <span>{SITE.primaryCta}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+
+    <div class="flex items-center justify-between pt-2 font-mono text-xs text-ink-dark-muted">
+      <a href={`mailto:${SITE.email}`} class="hover:text-oxide">{SITE.email}</a>
+      <button
+        type="button"
+        data-inspect-toggle
+        data-mobile-nav-link
+        aria-pressed="false"
+        class="hover:text-oxide"
+      >
+        [ inspect L⁰ ]
+      </button>
+    </div>
   </div>
-</header>
+</div>

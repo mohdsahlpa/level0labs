@@ -194,6 +194,98 @@ html.js-motion [data-reveal="visible"] {
   transform: scale(0.985) translateY(1px);
 }
 
+/* Desktop nav active/hover bottom hairline indicator */
+.nav-item {
+  position: relative;
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-oxide);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-machined);
+}
+
+.nav-item:hover::after,
+.nav-item:focus-visible::after,
+.nav-item[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Scroll-aware header hairline intensification */
+.site-header {
+  transition: background-color 220ms var(--ease-machined), border-color 220ms var(--ease-machined);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(14, 16, 18, 0.96);
+  border-bottom-color: var(--color-border-dark-strong);
+}
+
+/* Animated 2-line machined mobile menu trigger */
+.menu-bar {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition:
+    transform 260ms var(--ease-machined),
+    background-color 200ms var(--ease-machined);
+}
+
+[data-mobile-menu-toggle][aria-expanded="true"] .menu-bar-top {
+  transform: translateY(3.75px) rotate(45deg);
+  background-color: var(--color-oxide);
+}
+
+[data-mobile-menu-toggle][aria-expanded="true"] .menu-bar-bottom {
+  transform: translateY(-3.75px) rotate(-45deg);
+  background-color: var(--color-oxide);
+}
+
+/* Full-viewport animated obsidian mobile curtain drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background-color: rgba(14, 16, 18, 0.98);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    opacity 280ms var(--ease-machined),
+    clip-path 360ms var(--ease-machined);
+}
+
+.mobile-drawer[data-state="open"] {
+  opacity: 1;
+  pointer-events: auto;
+  clip-path: inset(0 0 0% 0);
+}
+
+.mobile-drawer-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 300ms var(--ease-machined),
+    transform 320ms var(--ease-machined);
+  transition-delay: 0ms;
+}
+
+.mobile-drawer[data-state="open"] .mobile-drawer-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(var(--i, 0) * 48ms + 90ms);
+}
+
 /* [ inspect L⁰ ] Blueprint X-Ray Overlay */
 body.l0-xray::before {
   content: "";

@@ -65,7 +65,30 @@ let globalBound = false;
 let consolePrinted = false;
 let lastFocused: HTMLElement | null = null;
 
+function setMobileMenu(open: boolean, restoreFocus = false): void {
+  const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
+  const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+  if (!toggle || !drawer) return;
+
+  toggle.setAttribute('aria-expanded', String(open));
+  drawer.setAttribute('data-state', open ? 'open' : 'closed');
+  drawer.setAttribute('aria-hidden', String(!open));
+  if (open) {
+    drawer.removeAttribute('inert');
+    document.body.style.overflow = 'hidden';
+    activeLenis?.stop();
+    const firstLink = drawer.querySelector<HTMLElement>('a, button');
+    firstLink?.focus();
+  } else {
+    drawer.setAttribute('inert', '');
+    document.body.style.overflow = '';
+    activeLenis?.start();
+    if (restoreFocus) toggle.focus();
+  }
+}
+
 function cleanupPage(): void {
+  setMobileMenu(false, false);
   if (activeRaf) {
     cancelAnimationFrame(activeRaf);
     activeRaf = 0;
@@ -191,11 +214,29 @@ function bindGlobalShortcuts(): void {
       return;
     }
     if (e.key === 'Escape') {
-      if (cmdModal && !cmdModal.hidden) setCmdOpen(false);
+      const mobileDrawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+      if (mobileDrawer?.getAttribute('data-state') === 'open') setMobileMenu(false, true);
+      else if (cmdModal && !cmdModal.hidden) setCmdOpen(false);
       else if (briefModal && !briefModal.hidden) setBriefOpen(false);
       else if (document.body.classList.contains('l0-xray')) setInspect(false);
     }
   });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      const mobileDrawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+      if (mobileDrawer?.getAttribute('data-state') === 'open') setMobileMenu(false, false);
+    }
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const header = document.querySelector<HTMLElement>('[data-site-header]');
+      header?.classList.toggle('is-scrolled', window.scrollY > 18);
+    },
+    { passive: true }
+  );
 }
 
 function initPage(): void {
@@ -372,22 +413,21 @@ function initPage(): void {
     });
   }
 
-  // 8. Mobile Nav Toggle
+  // 8. Animated Mobile Curtain Drawer Toggle
   const mobileToggle = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
-  const mobileNav = document.getElementById('mobile-nav');
-  if (mobileToggle && mobileNav) {
+  const mobileDrawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+  if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener('click', () => {
-      const open = mobileToggle.getAttribute('aria-expanded') === 'true';
-      mobileToggle.setAttribute('aria-expanded', String(!open));
-      mobileNav.hidden = open;
+      const isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+      setMobileMenu(!isOpen, isOpen);
     });
-    mobileNav.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]').forEach((a) => {
-      a.addEventListener('click', () => {
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      });
+    mobileDrawer.querySelectorAll<HTMLElement>('[data-mobile-nav-link]').forEach((item) => {
+      item.addEventListener('click', () => setMobileMenu(false, false));
     });
   }
+
+  // Sync initial scroll state for sticky header hairline
+  document.querySelector<HTMLElement>('[data-site-header]')?.classList.toggle('is-scrolled', window.scrollY > 18);
 
   // 9. [ inspect L⁰ ] HUD + Brief Modal + Command Palette Buttons
   document.querySelectorAll<HTMLButtonElement>('[data-inspect-toggle]').forEach((b) =>

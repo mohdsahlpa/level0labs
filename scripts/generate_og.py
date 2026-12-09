@@ -77,7 +77,7 @@ draw.text((72, 434), "verify the proof.", fill=(150, 154, 148), font=f_sub)
 
 # Footer telemetry
 draw.line([(72, 520), (632, 520)], fill=(42, 46, 53), width=1)
-draw.text((72, 540), "00 infrastructure · 01 security · 02 industrial · 03 lab", fill=(150, 154, 148), font=f_meta)
+draw.text((72, 540), "00 software & automation · 01 industrial · 02 security · 03 lab", fill=(150, 154, 148), font=f_meta)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 img.save(OUT, format="PNG", optimize=True)

@@ -1,12 +1,12 @@
 # L⁰ labs (level0 labs)
 
-> L⁰ labs is an independent, solo-principal engineering lab operated by sahl in thrissur, kerala, india (serving south india and global remote b2b clients). zero layers. pure signal.
+> L⁰ labs is an independent, solo-principal software and systems engineering lab operated by sahl in thrissur, kerala, india (serving founders, agencies, and b2b clients across india and worldwide). zero layers. pure signal.
 
-L⁰ labs operates under a signed architecture model: zero account managers, zero junior handoffs, and fixed-scope engagements closed with client-owned verification ledgers.
+L⁰ labs engineers custom software, ai-assisted workflow automations, offline-first industrial apps, desktop/cad plugins, security baselines, and high-craft digital platforms — executed rapidly by one principal using ai-assisted workflows and deterministic verification.
 
 ## primary pages
-- [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed disciplines (`00` digital infrastructure, `01` security, `02` industrial systems, `03` applied lab), engagement tiers, signed principal disclosure, faqs, and briefing intake.
-- [field log (verified builds & prototypes)](https://level0labs.com/field-log): complete documented archive of deployments and prototypes (`L⁰-001` steel forging offline qr traceability, `L⁰-002` live bullion rate conversion architecture, `L⁰-003` autocad .net generative plugin, `L⁰-004` local-first wasm & onnx voice engines) with honest lifecycle labels and verification proofs.
+- [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed disciplines (`00` software & automation, `01` industrial & field systems, `02` security & hardening, `03` digital platforms & lab), engagement tiers, signed principal disclosure, faqs, and briefing intake.
+- [field log (verified builds & prototypes)](https://level0labs.com/field-log): complete documented archive of deployments and prototypes (`L⁰-001` steel forging offline qr traceability, `L⁰-002` live bullion rate conversion system, `L⁰-003` autocad .net generative plugin, `L⁰-004` browser wasm & local onnx voice engines) with honest lifecycle labels and verification proofs.
 - [applied lab (browser-local instruments)](https://level0labs.com/lab): working zero-login client-side crockford-32 industrial serial tag & 2x2 thermal svg label generator running with zero backend upload.
 
 ## optional

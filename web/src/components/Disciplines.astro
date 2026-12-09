@@ -1,12 +1,5 @@
 ---
 import { DISCIPLINES } from '../data/site';
-
-const shortDescriptors: Record<string, string> = {
-  '00': 'commercial web · edge speed · gbp',
-  '01': 'baselines · architecture hardening',
-  '02': 'offline field apps · qr traceability · cad',
-  '03': 'browser wasm · local-first ai',
-};
 ---
 
 <section
@@ -24,7 +17,8 @@ const shortDescriptors: Record<string, string> = {
         what we engineer.
       </h2>
       <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
-        four zero-indexed disciplines under one principal — keeping one standard from metal to interface.
+        any serious software, automation, or system — engineered cleanly by one principal amplified
+        by ai-assisted workflows and deterministic verification.
       </p>
     </div>
 
@@ -49,7 +43,7 @@ const shortDescriptors: Record<string, string> = {
                   {d.name}
                 </span>
                 <span class="font-mono text-xs text-ink-dark-muted">
-                  {shortDescriptors[d.index]}
+                  {d.shortTag}
                 </span>
               </div>
               <span

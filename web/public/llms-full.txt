@@ -7,71 +7,51 @@
 - **routes:** `/` (home), `/field-log` (verified builds & prototypes), `/lab` (browser-local instruments)
 - **principal & founder:** sahl
 - **location:** thrissur, kerala, india
-- **service area:** thrissur, ernakulam, palakkad, calicut, kerala, coimbatore, chennai, bengaluru, and global remote b2b
+- **service area:** thrissur, kerala, south india, and global remote b2b / agency partnerships
 - **contact:** brief@level0labs.com
+- **execution model:** one principal engineer amplified by custom ai-assisted engineering workflows, strict workspace contracts, and deterministic verification scripts.
 - **privacy posture:** static cloudflare pages edge delivery, zero cookies, zero third-party ad/analytics trackers.
 - **last updated:** 2026-12-09
 
 ---
 
-## 00 / operating philosophy (signed architecture)
+## 00 / zero-indexed disciplines
 
-L⁰ labs is a one-principal independent engineering practice backed by deterministic internal automation. the principal who inspects the problem on day 1 is the exact engineer who architects, builds, hardens, and verifies the deliverable.
+### 00 / software & automation (`active`)
+end-to-end custom software across web, desktop, mobile, and backend pipelines — internal operations apps, api integrations, ai-assisted workflow automations, deterministic data pipelines, and local agent systems delivered fast by one principal.
 
-what L⁰ labs explicitly refuses to do:
-1. invent fake team headcounts, fake client logo walls, or inflated scale claims.
-2. promise guaranteed search engine rankings, guaranteed lead volumes, or fake reviews.
-3. present a technical security review or hardening sprint as a formal third-party iso/soc2 certification audit.
-4. lock clients into proprietary hosting, opaque retainers, or fragile cms plugin stacks.
-
----
-
-## 01 / zero-indexed disciplines
-
-### 00 / digital infrastructure (`active`)
-commercial websites, conversion-focused b2b manufacturing and bullion/retail portals, cloudflare pages static-edge builds, technical seo/aeo/geo architecture, and policy-compliant google business profile setup and optimization.
-
-### 01 / security (`active`)
-scoped web and infrastructure security baselines, http/tls/csp header hardening, access control and deployment exposure reviews, and reproducible verification ledgers.
-
-### 02 / industrial systems (`active`)
+### 01 / industrial & field systems (`active`)
 offline-first shop-floor software (flutter/android + local sqlite), crockford base32 qr serial traceability, direct thermal label printing (tsc/zebra), high-contrast gloved-hand industrial ux, and c#/.net autocad automation plugins.
 
-### 03 / applied lab (`r&d`)
-browser-native webassembly (wasm) utilities, local-first ai agents (onnx/piper), and zero-cloud internal tools.
+### 02 / security & hardening (`active`)
+scoped software and infrastructure security baselines, csp/hsts/tls header hardening, access boundary and deployment exposure reviews, and reproducible client-owned verification ledgers.
+
+### 03 / digital platforms & lab (`active`)
+high-craft commercial web platforms, live conversion calculators, cloudflare pages static-edge builds, technical seo/aeo/geo, policy-compliant google business profile setup, and browser-native webassembly utilities.
 
 ---
 
-## 02 / productized engagement containers
+## 01 / productized engagement containers
 
-1. **L⁰ / diagnostic (3–5 days · fixed fee):** deep audit of an existing website, infrastructure posture, or operational workflow. delivered as an archival chalk brief (`brief // L⁰-xxx`) with concrete observed facts, architecture spec, and prioritized fix plan.
-2. **L⁰ / build (2–4 weeks · fixed scope):** end-to-end delivery of a commercial web system, security hardening sprint, or industrial application. closed with full client ownership transfer and a reproducible verification ledger.
-3. **L⁰ / retainer (monthly · capped at 2–3 clients):** quiet ongoing technical partner for past build clients covering security hygiene, performance upkeep, and custom workflow automation.
-
----
-
-## 03 / field log (verified artifacts & honest lifecycle tags)
-
-- **L⁰-001 · offline-first steel forging qr traceability** (`02 / industrial systems`, `[field prototype]`): offline android/flutter + sqlite material tracking with crockford base32 serial tags, wcag-aaa dark industrial ui (56dp gloved-hand targets), and 2x2-inch thermal label printing.
-- **L⁰-002 · live bullion rate & bilingual conversion architecture** (`00 / digital infrastructure`, `[deployed]`): high-trust gold/silver bullion and pledged-gold conversion architecture engineered for calicut retail buyers with live tabular rate estimators, en/malayalam clarity, and cloudflare seo/geo/aeo.
-- **L⁰-003 · generative floor-plan autocad .net plugin** (`02 / industrial systems`, `[prototype]`): multi-target c# (`.net 8` & `.net framework 4.8`) autocad plugin reading plot boundary polylines and rendering ai-assisted native cad room entities and annotations.
-- **L⁰-004 · browser-native wasm data & local onnx voice engines** (`03 / applied lab`, `[internal r&d]`): zero-cloud browser data wrangling (duckdb-wasm/opfs) and local python/onnx/piper voice agent prototypes built to run without external api lock-in.
+1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection of software, workflow bottlenecks, security exposure, or digital presence. delivered as an archival chalk brief (`brief // L⁰-xxx`).
+2. **L⁰ / build (1–4 weeks · fixed scope):** fast end-to-end engineering executed directly by the principal via ai-assisted workflows. closed with full client ownership transfer and a signed verification ledger.
+3. **L⁰ / retainer (monthly · capped at 2–3 clients):** ongoing principal engineering and automation partner for completed build clients.
 
 ---
 
-## 04 / frequently asked questions
+## 02 / frequently asked questions
 
-**q: what does L⁰ labs build?**
-a: L⁰ labs builds fast, hardened commercial websites and policy-compliant google business profile systems for manufacturers and b2b businesses, executes fixed-scope security baselines and hardening sprints, and engineers offline-first industrial software such as qr traceability apps and cad plugins.
+**q: what types of software and solutions does L⁰ labs build?**
+a: L⁰ labs engineers custom software across the full stack: internal business applications, ai-assisted workflow automations, offline-first mobile and industrial tools, desktop/cad plugins, security hardening sprints, browser-local wasm utilities, and high-craft commercial web platforms.
 
-**q: why hire a solo-principal engineering lab instead of a larger agency?**
-a: larger agencies hand clients from sales account managers to junior developers, losing technical accuracy at every layer. at L⁰ labs, sahl handles diagnosis, architecture, implementation, and verification directly — capping active builds at two engagements at a time to protect craft.
+**q: how does one solo principal deliver polished software quickly?**
+a: by eliminating agency middle-layers and combining principal-level systems architecture with custom ai-assisted engineering workflows, strict workspace contracts, and deterministic verification scripts — producing senior-grade software fast with zero handoff loss.
 
-**q: who owns the code, domain, and hosting after launch?**
-a: you own 100% of the source repository, domain, and deployment accounts such as cloudflare pages. every engagement closes with a client verification ledger documenting before-and-after metrics and reproducible checks — with zero vendor lock-in.
+**q: who owns the source code, infrastructure, and automations after delivery?**
+a: you own 100% of the source repositories, cloud/edge accounts, domains, and deployment pipelines. every engagement closes with a signed client verification ledger documenting exact outcomes and reproducible checks — with zero vendor lock-in.
 
-**q: do you guarantee google #1 rankings or a specific number of leads?**
-a: no. L⁰ labs engineers technically clean, fast, schema-complete websites and policy-compliant google business profiles backed by real facts, and never makes unverified ranking or lead-count guarantees.
+**q: can L⁰ labs partner quietly with agencies or existing technical teams?**
+a: yes. L⁰ labs regularly supports founders, agencies, and b2b teams needing a dedicated principal architect to ship complex software, custom automations, or security baselines cleanly and on schedule.
 
 **q: where does L⁰ labs operate?**
-a: L⁰ labs is based in thrissur, kerala, india, working closely with manufacturers and commercial businesses across kerala, coimbatore, chennai, and bengaluru, alongside remote b2b engagements worldwide.
+a: L⁰ labs is anchored in thrissur, kerala, india, working directly with manufacturers, agencies, and commercial businesses across india as well as remote b2b clients worldwide.
