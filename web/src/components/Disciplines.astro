@@ -1,99 +1,91 @@
 ---
 import { DISCIPLINES } from '../data/site';
+
+const shortDescriptors: Record<string, string> = {
+  '00': 'commercial web · edge speed · gbp',
+  '01': 'baselines · architecture hardening',
+  '02': 'offline field apps · qr traceability · cad',
+  '03': 'browser wasm · local-first ai',
+};
 ---
 
 <section
   id="disciplines"
   data-depth-index="01"
   aria-labelledby="disciplines-heading"
-  class="border-b border-border-dark py-20 md:py-28"
+  class="py-24 md:py-32"
 >
   <div class="mx-auto max-w-[1160px] px-5 md:px-6">
-    <div class="max-w-[65ch]" data-reveal>
+    <div class="max-w-[56ch]" data-reveal>
       <h2
         id="disciplines-heading"
-        class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[40px]"
+        class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[42px]"
       >
-        four zero-indexed disciplines under one principal.
+        what we engineer.
       </h2>
-      <p class="mt-4 text-base leading-[1.6] text-ink-dark-muted">
-        L⁰ labs operates across commercial digital infrastructure, security baselines, offline
-        industrial software, and browser-native r&amp;d — keeping one unified engineering standard
-        from metal to interface.
+      <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
+        four zero-indexed disciplines under one principal — keeping one standard from metal to interface.
       </p>
     </div>
 
-    <div class="mt-12 border-t border-border-dark" data-discipline-list>
+    <!-- unboxed spotlight index rows: pure typography + 1px hairlines, zero cards -->
+    <div class="spotlight-list mt-14 border-t border-border-dark/80" data-discipline-list>
       {
-        DISCIPLINES.map((d, idx) => (
+        DISCIPLINES.map((d) => (
           <div
-            class="border-b border-border-dark transition-colors duration-200 hover:bg-graphite/60"
-            data-discipline-row
+            data-spotlight-item
+            class="border-b border-border-dark/80"
           >
             <button
               type="button"
               data-discipline-trigger
-              aria-expanded={idx === 0 ? 'true' : 'false'}
+              aria-expanded="false"
               aria-controls={`discipline-panel-${d.index}`}
-              class="flex w-full min-h-[76px] items-center justify-between gap-4 py-5 text-left"
+              class="group flex w-full min-h-[84px] items-center justify-between gap-6 py-6 text-left"
             >
-              <div class="flex flex-wrap items-baseline gap-4 md:gap-8">
-                <span class="font-mono text-sm font-medium tracking-[0.06em] text-oxide tnum">
-                  {d.index}
-                </span>
-                <span class="text-xl font-medium tracking-[-0.015em] text-ink-dark md:text-2xl">
+              <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
+                <span class="font-mono text-xs text-oxide tnum">{d.index}</span>
+                <span class="text-xl font-medium tracking-[-0.02em] text-ink-dark transition-colors group-hover:text-oxide sm:text-2xl">
                   {d.name}
                 </span>
-                <span
-                  class:list={[
-                    'rounded-[2px] border border-border-dark-strong bg-elevated px-2 py-0.5 font-mono text-[11px] tracking-[0.05em] tnum',
-                    d.status === 'active' ? 'text-status-deployed' : 'text-status-rd',
-                  ]}
-                >
-                  [{d.status}]
+                <span class="font-mono text-xs text-ink-dark-muted">
+                  {shortDescriptors[d.index]}
                 </span>
               </div>
               <span
                 aria-hidden="true"
                 data-discipline-icon
-                class="font-mono text-sm text-ink-dark-muted transition-transform duration-200"
+                class="shrink-0 font-mono text-base text-ink-dark-muted transition-colors group-hover:text-oxide"
               >
-                {idx === 0 ? '−' : '+'}
+                +
               </span>
             </button>
 
             <div
               id={`discipline-panel-${d.index}`}
               data-discipline-panel
-              hidden={idx !== 0}
-              class="pb-7 pl-0 md:pl-14"
+              hidden
+              class="pb-8 pl-0 sm:pl-14"
             >
-              <div class="grid grid-cols-1 gap-6 rounded-[4px] border border-border-dark bg-graphite p-6 lg:grid-cols-12">
+              <div class="grid grid-cols-1 gap-8 pt-2 lg:grid-cols-12">
                 <div class="lg:col-span-5">
-                  <p class="text-sm leading-[1.65] text-ink-dark">{d.summary}</p>
-                  <p class="mt-4 font-mono text-xs leading-[1.6] text-ink-dark-muted">
-                    <span class="text-oxide">ideal buyer:</span> {d.idealFor}
-                  </p>
+                  <p class="text-sm leading-[1.7] text-ink-dark-muted">{d.summary}</p>
                 </div>
-                <div class="border-t border-border-dark pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-                  <div class="font-mono text-[11px] tracking-[0.06em] text-ink-dark-muted">
-                    concrete deliverables
-                  </div>
-                  <ul class="mt-3 space-y-2.5 text-sm text-ink-dark">
+                <div class="lg:col-span-7">
+                  <ul class="space-y-2.5 text-sm text-ink-dark">
                     {d.deliverables.map((item) => (
-                      <li class="flex items-start gap-2.5">
-                        <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-oxide"></span>
+                      <li class="flex items-start gap-3">
+                        <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-oxide"></span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <div class="mt-5 flex items-center justify-between border-t border-border-dark pt-4 font-mono text-xs">
-                    <span class="text-ink-dark-muted tnum">reference artifact: {d.proofRef}</span>
-                    <a
-                      href="#field-log"
-                      class="text-oxide underline-offset-4 hover:underline"
-                    >
-                      inspect in field log →
+                  <div class="mt-5 font-mono text-xs text-ink-dark-muted">
+                    status: <span class={d.status === 'active' ? 'text-status-deployed' : 'text-status-rd'}>{d.status}</span>
+                    <span class="mx-2 opacity-40">·</span>
+                    <a href="/field-log" class="link-draw text-ink-dark hover:text-oxide">
+                      <span>inspect {d.proofRef}</span>
+                      <span aria-hidden="true">→</span>
                     </a>
                   </div>
                 </div>

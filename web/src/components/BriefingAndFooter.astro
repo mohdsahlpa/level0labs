@@ -1,167 +1,184 @@
 ---
-import { CAPACITY, SITE } from '../data/site';
+import { CAPACITY, FAQS, SITE } from '../data/site';
+
+interface Props {
+  showBriefing?: boolean;
+  showFaq?: boolean;
+}
+
+const { showBriefing = true, showFaq = true } = Astro.props;
 ---
 
-<section
-  id="briefing"
-  data-depth-index="06"
-  aria-labelledby="briefing-heading"
-  class="py-20 md:py-28"
->
-  <div class="mx-auto max-w-[760px] px-5 md:px-6" data-reveal>
-    <div class="text-left sm:text-center">
-      <div
-        class="inline-flex items-center gap-2 rounded-[2px] border border-border-dark bg-graphite px-3 py-1 font-mono text-[11px] tracking-[0.05em] text-ink-dark-muted tnum"
-      >
-        <span class="signal-dot h-2 w-2 rounded-full bg-oxide" aria-hidden="true"></span>
-        <span>{CAPACITY.display_string} · {CAPACITY.response_sla_hours}h principal sla</span>
-      </div>
-
-      <h2
-        id="briefing-heading"
-        class="mt-5 text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[44px]"
-      >
-        {SITE.primaryCta}.
-      </h2>
-      <p class="mx-auto mt-4 max-w-[54ch] text-base leading-[1.6] text-ink-dark-muted">
-        describe what needs to be engineered, fixed, or audited. you receive a direct response
-        from sahl — never an automated sales sequence.
-      </p>
-    </div>
-
-    <form
-      data-briefing-form
-      novalidate
-      class="mt-10 rounded-[4px] border border-border-dark bg-graphite p-6 md:p-8"
+{
+  showBriefing && (
+    <section
+      id="briefing"
+      data-depth-index="04"
+      aria-labelledby="briefing-heading"
+      class="py-24 md:py-32"
     >
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div class="flex flex-col gap-2">
-          <label for="brief-name" class="font-mono text-xs tracking-[0.04em] text-ink-dark">
-            your name <span class="text-oxide">*</span>
-          </label>
-          <input
-            id="brief-name"
-            name="name"
-            type="text"
-            required
-            autocomplete="name"
-            aria-describedby="brief-name-error"
-            class="min-h-11 rounded-[2px] border border-border-dark-strong bg-void px-3.5 text-sm text-ink-dark"
-          />
-          <span id="brief-name-error" data-error-for="name" class="min-h-4 font-mono text-[11px] text-status-critical"></span>
+      <div class="mx-auto max-w-[720px] px-5 md:px-6" data-reveal>
+        <div class="inline-flex items-center gap-2.5 font-mono text-xs text-ink-dark-muted tnum">
+          <span class="signal-dot h-1.5 w-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
+          <span>{CAPACITY.display_string} · {CAPACITY.response_sla_hours}h principal response</span>
         </div>
 
-        <div class="flex flex-col gap-2">
-          <label for="brief-org" class="font-mono text-xs tracking-[0.04em] text-ink-dark">
-            organization / business <span class="text-oxide">*</span>
-          </label>
-          <input
-            id="brief-org"
-            name="organization"
-            type="text"
-            required
-            autocomplete="organization"
-            aria-describedby="brief-org-error"
-            class="min-h-11 rounded-[2px] border border-border-dark-strong bg-void px-3.5 text-sm text-ink-dark"
-          />
-          <span id="brief-org-error" data-error-for="organization" class="min-h-4 font-mono text-[11px] text-status-critical"></span>
-        </div>
-      </div>
-
-      <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div class="flex flex-col gap-2">
-          <label for="brief-discipline" class="font-mono text-xs tracking-[0.04em] text-ink-dark">
-            discipline
-          </label>
-          <select
-            id="brief-discipline"
-            name="discipline"
-            class="min-h-11 rounded-[2px] border border-border-dark-strong bg-void px-3.5 text-sm text-ink-dark"
-          >
-            <option value="00 / digital infrastructure">00 / digital infrastructure (web &amp; gbp)</option>
-            <option value="01 / security">01 / security (baseline &amp; hardening)</option>
-            <option value="02 / industrial systems">02 / industrial systems (qr / field / cad)</option>
-            <option value="03 / applied lab">03 / applied lab (wasm / local ai)</option>
-          </select>
-        </div>
-
-        <div class="flex flex-col gap-2">
-          <label for="brief-tier" class="font-mono text-xs tracking-[0.04em] text-ink-dark">
-            engagement container
-          </label>
-          <select
-            id="brief-tier"
-            name="tier"
-            class="min-h-11 rounded-[2px] border border-border-dark-strong bg-void px-3.5 text-sm text-ink-dark"
-          >
-            <option value="L⁰ / diagnostic (3–5 days)">L⁰ / diagnostic (3–5 days)</option>
-            <option value="L⁰ / build (2–4 weeks)">L⁰ / build (2–4 weeks)</option>
-            <option value="unsure — recommend scope">unsure — recommend scope</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="mt-4 flex flex-col gap-2">
-        <label for="brief-notes" class="font-mono text-xs tracking-[0.04em] text-ink-dark">
-          what needs to be built or fixed <span class="text-oxide">*</span>
-        </label>
-        <textarea
-          id="brief-notes"
-          name="notes"
-          rows="4"
-          required
-          aria-describedby="brief-notes-help brief-notes-error"
-          class="rounded-[2px] border border-border-dark-strong bg-void p-3.5 text-sm leading-[1.6] text-ink-dark"
-        ></textarea>
-        <span id="brief-notes-help" class="font-mono text-[11px] text-ink-dark-muted">
-          include your current url (if any), key constraints, and desired timeline. zero data is
-          stored by third-party trackers.
-        </span>
-        <span id="brief-notes-error" data-error-for="notes" class="min-h-4 font-mono text-[11px] text-status-critical"></span>
-      </div>
-
-      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          class="btn-hardware inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.05em] text-ink-light hover:bg-oxide-hover"
+        <h2
+          id="briefing-heading"
+          class="mt-5 text-3xl font-semibold tracking-[-0.025em] leading-[1.1] text-ink-dark md:text-[48px]"
         >
-          {SITE.primaryCta}
-        </button>
+          {SITE.primaryCta}.
+        </h2>
+        <p class="mt-4 max-w-[50ch] text-base leading-[1.65] text-ink-dark-muted">
+          share what you are building or fixing. your message goes straight to {SITE.principal.name}
+          — never an automated sales funnel.
+        </p>
 
-        <div class="flex items-center gap-4 font-mono text-xs text-ink-dark-muted">
-          <a
-            href={`mailto:${SITE.email}?subject=L⁰%20labs%20briefing%20request`}
-            class="underline-offset-4 hover:text-oxide hover:underline"
-          >
-            direct: {SITE.email}
-          </a>
+        <!-- unboxed underline-only intake: 3 crisp fields, zero card container -->
+        <form data-briefing-form novalidate class="mt-12 space-y-8">
+          <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <div>
+              <label for="brief-sender" class="block font-mono text-xs text-ink-dark-muted">
+                name &amp; organization <span class="text-oxide">*</span>
+              </label>
+              <input
+                id="brief-sender"
+                name="sender"
+                type="text"
+                required
+                autocomplete="name"
+                aria-describedby="brief-sender-error"
+                class="field-line"
+              />
+              <span id="brief-sender-error" data-error-for="sender" class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"></span>
+            </div>
+
+            <div>
+              <label for="brief-contact" class="block font-mono text-xs text-ink-dark-muted">
+                email or whatsapp <span class="text-oxide">*</span>
+              </label>
+              <input
+                id="brief-contact"
+                name="contact"
+                type="text"
+                required
+                autocomplete="email"
+                aria-describedby="brief-contact-error"
+                class="field-line"
+              />
+              <span id="brief-contact-error" data-error-for="contact" class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"></span>
+            </div>
+          </div>
+
+          <div>
+            <label for="brief-notes" class="block font-mono text-xs text-ink-dark-muted">
+              what needs to be engineered or audited <span class="text-oxide">*</span>
+            </label>
+            <textarea
+              id="brief-notes"
+              name="notes"
+              rows="3"
+              required
+              aria-describedby="brief-notes-error"
+              class="field-line resize-y"
+            ></textarea>
+            <span id="brief-notes-error" data-error-for="notes" class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"></span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 pt-2">
+            <button
+              type="submit"
+              class="btn-hardware inline-flex min-h-12 items-center whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.05em] text-ink-light hover:bg-oxide-hover"
+            >
+              {SITE.primaryCta}
+            </button>
+
+            <a
+              href={`mailto:${SITE.email}?subject=L⁰%20labs%20briefing`}
+              class="link-draw font-mono text-xs text-ink-dark-muted hover:text-oxide"
+            >
+              <span>or write directly: {SITE.email}</span>
+            </a>
+          </div>
+
+          <div
+            data-briefing-status
+            aria-live="polite"
+            class="hidden border-l-2 border-status-deployed pl-4 font-mono text-xs leading-[1.6] text-status-deployed"
+          ></div>
+        </form>
+      </div>
+    </section>
+  )
+}
+
+{
+  showFaq && (
+    <section aria-labelledby="faq-heading" class="border-t border-border-dark/60 py-16 md:py-20">
+      <div class="mx-auto max-w-[1160px] px-5 md:px-6">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <h2 id="faq-heading" class="font-mono text-xs tracking-[0.06em] text-ink-dark-muted">
+              common questions
+            </h2>
+          </div>
+          <div class="divide-y divide-border-dark/70 border-t border-border-dark/70 lg:col-span-8 lg:border-t-0">
+            {
+              FAQS.map((faq) => (
+                <details class="group py-4">
+                  <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink-dark marker:hidden hover:text-oxide">
+                    <span>{faq.question}</span>
+                    <span
+                      aria-hidden="true"
+                      class="shrink-0 font-mono text-xs text-oxide transition-transform duration-200 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p class="mt-2.5 max-w-[64ch] pr-6 text-sm leading-[1.65] text-ink-dark-muted">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))
+            }
+          </div>
         </div>
       </div>
+    </section>
+  )
+}
 
-      <div
-        data-briefing-status
-        aria-live="polite"
-        class="mt-4 hidden rounded-[2px] border border-status-deployed bg-void p-3.5 font-mono text-xs text-status-deployed"
-      ></div>
-    </form>
-  </div>
-</section>
-
-<footer class="border-t border-border-dark bg-void py-10">
-  <div class="mx-auto flex max-w-[1160px] flex-col justify-between gap-6 px-5 font-mono text-xs text-ink-dark-muted md:flex-row md:items-center md:px-6 tnum">
+<footer class="border-t border-border-dark/70 py-10">
+  <div class="mx-auto flex max-w-[1160px] flex-col justify-between gap-5 px-5 font-mono text-xs text-ink-dark-muted md:flex-row md:items-center md:px-6 tnum">
     <div>
-      <div class="text-ink-dark">L⁰ labs // {SITE.motto}</div>
-      <div class="mt-1">
-        signed by {SITE.principal.name} ({SITE.principal.title}) · {SITE.principal.city},{' '}
-        {SITE.principal.region}, in &amp; global remote
-      </div>
+      <span class="text-ink-dark">L⁰ labs</span>
+      <span class="mx-2 opacity-40">·</span>
+      <span>{SITE.motto}</span>
+      <span class="mx-2 hidden opacity-40 sm:inline">·</span>
+      <span class="block sm:inline">{SITE.principal.city}, in &amp; global</span>
     </div>
 
     <div class="flex flex-wrap items-center gap-5">
-      <span>static edge · 0 cookies · 0 trackers</span>
+      <button
+        type="button"
+        data-inspect-toggle
+        aria-pressed="false"
+        class="hover:text-oxide"
+        title="toggle x-ray blueprint & telemetry hud (shift+x)"
+      >
+        [ inspect L⁰ ]
+      </button>
+      <button
+        type="button"
+        data-cmd-open
+        class="hover:text-oxide"
+        title="command palette (ctrl+k or /)"
+      >
+        ⌘k
+      </button>
       <a href="/llms.txt" class="hover:text-oxide">llms.txt</a>
       <a href="/sitemap-index.xml" class="hover:text-oxide">sitemap</a>
-      <span>updated {CAPACITY.updated_at}</span>
+      <span class="opacity-70">0 trackers</span>
     </div>
   </div>
 </footer>

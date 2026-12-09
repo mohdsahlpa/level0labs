@@ -1,30 +1,31 @@
 ---
 import { SITE } from '../data/site';
 
+interface Props {
+  activePath?: '/' | '/field-log' | '/lab';
+}
+
+const { activePath = '/' } = Astro.props;
+
 const navLinks = [
-  { href: '#disciplines', label: 'disciplines' },
-  { href: '#field-log', label: 'field log' },
-  { href: '#offers', label: 'offers' },
-  { href: '#lab', label: 'lab' },
-  { href: '#principal', label: 'principal' },
+  { href: '/field-log', label: 'field log', match: '/field-log' },
+  { href: '/lab', label: 'lab', match: '/lab' },
+  { href: '/#about', label: 'about', match: '/#about' },
 ];
 ---
 
-<header
-  class="sticky top-0 z-40 h-16 border-b border-border-dark bg-void/95 backdrop-blur-sm"
-  data-section-header
->
-  <div class="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-4 px-5 md:px-6">
+<header class="sticky top-0 z-40 h-16 border-b border-border-dark/70 bg-void/90 backdrop-blur-md">
+  <div class="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-6 px-5 md:px-6">
     <a
-      href="#top"
+      href="/"
       class="inline-flex min-h-11 items-center gap-3 text-ink-dark transition-colors hover:text-oxide"
-      aria-label="L⁰ labs — return to top"
+      aria-label="L⁰ labs — home"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 120 120"
-        width="30"
-        height="30"
+        width="26"
+        height="26"
         aria-hidden="true"
         class="shrink-0"
       >
@@ -36,17 +37,23 @@ const navLinks = [
           fill="#D06B4D"
         />
       </svg>
-      <span class="font-sans text-sm font-semibold tracking-[0.08em]">
+      <span class="font-sans text-sm font-medium tracking-[0.06em]">
         level0 labs
       </span>
     </a>
 
-    <nav aria-label="primary" class="hidden items-center gap-7 lg:flex">
+    <nav aria-label="primary" class="hidden items-center gap-9 md:flex">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
-            class="inline-flex min-h-11 items-center text-sm text-ink-dark-muted transition-colors hover:text-ink-dark"
+            aria-current={activePath === link.match ? 'page' : undefined}
+            class:list={[
+              'link-draw min-h-11 text-sm transition-colors',
+              activePath === link.match
+                ? 'text-ink-dark'
+                : 'text-ink-dark-muted hover:text-ink-dark',
+            ]}
           >
             {link.label}
           </a>
@@ -54,29 +61,9 @@ const navLinks = [
       }
     </nav>
 
-    <div class="flex items-center gap-2.5">
-      <button
-        type="button"
-        data-cmd-open
-        class="btn-hardware hidden min-h-11 items-center gap-1.5 rounded-[2px] border border-border-dark bg-graphite px-3 font-mono text-[11px] tracking-[0.06em] text-ink-dark-muted hover:border-border-dark-strong hover:text-ink-dark md:inline-flex"
-        aria-label="open L⁰ command palette"
-        title="command palette (ctrl+k or /)"
-      >
-        <span class="tnum">⌘k</span>
-      </button>
-
-      <button
-        type="button"
-        data-inspect-toggle
-        aria-pressed="false"
-        class="btn-hardware hidden min-h-11 items-center rounded-[2px] border border-border-dark-strong bg-graphite px-3 font-mono text-[11px] tracking-[0.06em] text-ink-dark hover:border-oxide hover:text-oxide sm:inline-flex"
-        title="toggle x-ray blueprint & telemetry hud (shift+x)"
-      >
-        [ inspect L⁰ ]
-      </button>
-
+    <div class="flex items-center gap-4">
       <a
-        href="#briefing"
+        href="/#briefing"
         class="btn-hardware inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-[2px] bg-oxide px-4 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
       >
         {SITE.primaryCta}
@@ -88,48 +75,27 @@ const navLinks = [
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label="toggle navigation menu"
-        class="btn-hardware inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border-dark bg-graphite font-mono text-xs text-ink-dark lg:hidden"
+        class="inline-flex min-h-11 items-center px-2 font-mono text-xs text-ink-dark-muted hover:text-ink-dark md:hidden"
       >
         menu
       </button>
     </div>
   </div>
 
-  <!-- mobile navigation drawer -->
-  <div
-    id="mobile-nav"
-    hidden
-    class="border-b border-border-dark bg-graphite px-5 py-4 lg:hidden"
-  >
-    <nav aria-label="mobile primary" class="flex flex-col gap-1">
+  <!-- whisper-clean mobile nav -->
+  <div id="mobile-nav" hidden class="border-b border-border-dark bg-void px-5 py-4 md:hidden">
+    <nav aria-label="mobile primary" class="flex flex-col divide-y divide-border-dark/60">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
             data-mobile-nav-link
-            class="flex min-h-11 items-center border-b border-border-dark/60 py-2 font-mono text-xs tracking-[0.06em] text-ink-dark hover:text-oxide"
+            class="flex min-h-12 items-center font-mono text-xs tracking-[0.05em] text-ink-dark hover:text-oxide"
           >
             {link.label}
           </a>
         ))
       }
-      <div class="mt-3 flex gap-2">
-        <button
-          type="button"
-          data-inspect-toggle
-          aria-pressed="false"
-          class="btn-hardware flex min-h-11 flex-1 items-center justify-center rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-[11px] tracking-[0.06em] text-ink-dark"
-        >
-          [ inspect L⁰ ]
-        </button>
-        <button
-          type="button"
-          data-cmd-open
-          class="btn-hardware flex min-h-11 flex-1 items-center justify-center rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-[11px] tracking-[0.06em] text-ink-dark-muted"
-        >
-          command (/)
-        </button>
-      </div>
     </nav>
   </div>
 </header>

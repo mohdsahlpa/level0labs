@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import industrialSurface from '../assets/industrial-surface.jpg';
+import { FIELD_LOG } from '../data/site';
+
+const featured = FIELD_LOG.slice(0, 2);
+---
+
+<section
+  id="selected-work"
+  data-depth-index="02"
+  aria-labelledby="selected-work-heading"
+  class="py-24 md:py-32"
+>
+  <div class="mx-auto max-w-[1160px] px-5 md:px-6">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end" data-reveal>
+      <div class="max-w-[54ch]">
+        <h2
+          id="selected-work-heading"
+          class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[42px]"
+        >
+          selected proof.
+        </h2>
+        <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
+          two representative builds labeled with their exact maturity — full technical schematics
+          and verification notes live in the archive.
+        </p>
+      </div>
+
+      <a
+        href="/field-log"
+        class="link-draw shrink-0 font-mono text-xs tracking-[0.05em] text-ink-dark hover:text-oxide"
+      >
+        <span>full field log ({FIELD_LOG.length})</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- open gallery layout: 2 calm unboxed plates, zero dense tag clouds -->
+    <div class="mt-16 space-y-20">
+      {
+        featured.map((entry, idx) => (
+          <article
+            data-reveal
+            class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
+          >
+            <div class:list={['lg:col-span-7', idx === 1 && 'lg:order-2']}>
+              <a
+                href={`/field-log#${entry.id.toLowerCase().replace('⁰', '0')}`}
+                class="group block overflow-hidden"
+              >
+                {entry.id === 'L⁰-001' ? (
+                  <div class="relative overflow-hidden">
+                    <Image
+                      src={industrialSurface}
+                      alt="machined forging steel components representing offline qr traceability hardware"
+                      width={820}
+                      height={460}
+                      loading="lazy"
+                      class="aspect-[16/9] w-full object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/65 via-transparent to-transparent"
+                    />
+                  </div>
+                ) : (
+                  <div class="border-y border-border-dark/80 bg-graphite/35 py-4 transition-colors duration-300 group-hover:bg-graphite/60">
+                    <svg
+                      viewBox="0 0 640 320"
+                      class="aspect-[16/9] w-full"
+                      role="img"
+                      aria-label="minimalist bullion rate to whatsapp conversion schematic"
+                    >
+                      <line x1="40" y1="160" x2="600" y2="160" stroke="#2A2E35" stroke-width="1" />
+                      <circle cx="110" cy="160" r="4" fill="#969A94" />
+                      <circle cx="320" cy="160" r="5" fill="#D06B4D" />
+                      <circle cx="530" cy="160" r="4" fill="#52B088" />
+                      <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#EFECE4" text-anchor="middle">
+                        <text x="110" y="132">live edge rate</text>
+                        <text x="110" y="192" fill="#969A94">sub-second load</text>
+                        <text x="320" y="132">bilingual estimator</text>
+                        <text x="320" y="192" fill="#D06B4D">en / malayalam</text>
+                        <text x="530" y="132">rate-lock handoff</text>
+                        <text x="530" y="192" fill="#52B088">whatsapp slip</text>
+                      </g>
+                    </svg>
+                  </div>
+                )}
+              </a>
+            </div>
+
+            <div class:list={['lg:col-span-5', idx === 1 && 'lg:order-1']}>
+              <div class="flex items-center gap-3 font-mono text-xs tnum">
+                <span class="text-oxide" data-decode={entry.id}>{entry.id}</span>
+                <span class="text-ink-dark-muted opacity-40">/</span>
+                <span class={entry.status === 'deployed' ? 'text-status-deployed' : 'text-status-prototype'}>
+                  [{entry.status}]
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-ink-dark md:text-[28px]">
+                {entry.title}
+              </h3>
+
+              <p class="mt-4 text-sm leading-[1.7] text-ink-dark-muted">
+                {entry.summary}
+              </p>
+
+              <p class="mt-4 font-mono text-xs leading-[1.65] text-ink-dark-muted/85">
+                {entry.verification}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- calm doorway into the interactive browser-local /lab -->
+    <div
+      data-reveal
+      class="mt-20 flex flex-col items-start justify-between gap-4 border-t border-border-dark/80 pt-8 sm:flex-row sm:items-center"
+    >
+      <p class="text-sm text-ink-dark-muted">
+        prefer working code over descriptions? test our zero-backend crockford-32 thermal tag
+        instrument running locally in your browser.
+      </p>
+      <a
+        href="/lab"
+        class="link-draw shrink-0 font-mono text-xs tracking-[0.05em] text-oxide"
+      >
+        <span>open applied lab</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

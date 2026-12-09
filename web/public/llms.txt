@@ -4,19 +4,11 @@
 
 L⁰ labs operates under a signed architecture model: zero account managers, zero junior handoffs, and fixed-scope engagements closed with client-owned verification ledgers.
 
-## core disciplines (zero-indexed)
-- [00 / digital infrastructure](https://level0labs.com/#disciplines): high-craft commercial websites, cloudflare pages edge performance, conversion calculators, technical seo/aeo/geo, and policy-compliant google business profile setup for b2b manufacturers and high-trust retail.
-- [01 / security](https://level0labs.com/#disciplines): fixed-scope web and infrastructure security baselines, architecture hardening sprints, exposure reviews, and reproducible verification checklists.
-- [02 / industrial systems](https://level0labs.com/#disciplines): offline-first android/flutter + sqlite shop-floor applications, crockford base32 qr traceability, direct thermal label printing (tsc/zebra), and cad workflow plugins.
-- [03 / applied lab](https://level0labs.com/#lab): zero-login browser-native webassembly (wasm) utilities, local-first ai tooling, and original engineering prototypes.
-
-## engagements & proof
-- [field log (verified work & prototypes)](https://level0labs.com/#field-log): honestly badged deployments and prototypes (`[deployed]`, `[field prototype]`, `[prototype]`, `[internal r&d]`).
-- [offers & boundaries](https://level0labs.com/#offers): `L⁰ / diagnostic` (3–5 days), `L⁰ / build` (2–4 weeks), and `L⁰ / retainer` (capped at 2–3 clients).
-- [browser-local lab instrument](https://level0labs.com/#lab): working client-side crockford-32 industrial serial tag & matrix generator running with zero backend upload.
-- [principal & signed architecture](https://level0labs.com/#principal): direct accountability by sahl — principal & founder, L⁰ labs, including explicit boundaries on what L⁰ labs refuses to do.
-- [initiate a briefing](https://level0labs.com/#briefing): direct scoping intake with live build slot availability and 24-hour principal response sla.
+## primary pages
+- [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed disciplines (`00` digital infrastructure, `01` security, `02` industrial systems, `03` applied lab), engagement tiers, signed principal disclosure, faqs, and briefing intake.
+- [field log (verified builds & prototypes)](https://level0labs.com/field-log): complete documented archive of deployments and prototypes (`L⁰-001` steel forging offline qr traceability, `L⁰-002` live bullion rate conversion architecture, `L⁰-003` autocad .net generative plugin, `L⁰-004` local-first wasm & onnx voice engines) with honest lifecycle labels and verification proofs.
+- [applied lab (browser-local instruments)](https://level0labs.com/lab): working zero-login client-side crockford-32 industrial serial tag & 2x2 thermal svg label generator running with zero backend upload.
 
 ## optional
 - [complete machine-readable reference](https://level0labs.com/llms-full.txt): full structured overview of disciplines, offers, field log records, and faqs.
-- [xml sitemap](https://level0labs.com/sitemap-index.xml): canonical url index.
+- [xml sitemap](https://level0labs.com/sitemap-index.xml): canonical url index across all static routes.

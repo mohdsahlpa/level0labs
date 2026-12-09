@@ -1,0 +1,72 @@
+---
+import { OFFERS, SITE } from '../data/site';
+---
+
+<section
+  id="about"
+  data-depth-index="03"
+  aria-labelledby="about-heading"
+  class="py-24 md:py-32"
+>
+  <div class="mx-auto max-w-[1160px] px-5 md:px-6">
+    <!-- one calm asymmetrical editorial spread: signed principal left, 3 unboxed offer lines right -->
+    <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <h2
+          id="about-heading"
+          class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[38px]"
+        >
+          signed architecture.
+        </h2>
+
+        <p class="mt-6 text-base leading-[1.7] text-ink-dark-muted">
+          L⁰ labs is operated directly by{' '}
+          <strong class="font-medium text-ink-dark">{SITE.principal.name}</strong> in{' '}
+          {SITE.principal.city}, {SITE.principal.region}, serving manufacturers and b2b teams across
+          india and worldwide.
+        </p>
+
+        <p class="mt-4 text-sm leading-[1.7] text-ink-dark-muted">
+          no account managers, no junior handoffs, no guaranteed-ranking hype, and no vendor lock-in.
+          active builds stay capped at two at a time so every system closes with client-owned
+          source code and a signed verification ledger.
+        </p>
+
+        <div class="mt-8 border-t border-border-dark/80 pt-5 font-mono text-xs">
+          <div class="text-ink-dark">{SITE.principal.name} · {SITE.principal.title}</div>
+          <div class="mt-1 text-oxide">{SITE.secondaryStatement}</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <div class="font-mono text-xs text-ink-dark-muted">how engagements run</div>
+
+        <div class="mt-5 divide-y divide-border-dark/80 border-y border-border-dark/80">
+          {
+            OFFERS.map((offer) => (
+              <div class="py-6">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs tnum">
+                  <span class="font-medium text-oxide">{offer.code}</span>
+                  <span class="text-ink-dark-muted">{offer.duration}</span>
+                </div>
+                <h3 class="mt-2 text-lg font-medium text-ink-dark">{offer.name}</h3>
+                <p class="mt-2 text-sm leading-[1.65] text-ink-dark-muted">{offer.summary}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-6">
+          <button
+            type="button"
+            data-brief-open
+            class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
+          >
+            <span>inspect a sample archival brief (L⁰-000)</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

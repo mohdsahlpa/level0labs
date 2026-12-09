@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@fontsource/instrument-sans/400.css';
 import '@fontsource/instrument-sans/500.css';
 import '@fontsource/instrument-sans/600.css';
@@ -12,6 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  pageKind?: 'home' | 'field-log' | 'lab';
 }
 
 const props = Astro.props;
@@ -21,6 +23,7 @@ const props = Astro.props;
 <html lang="en">
   <head>
     <SeoHead {...props} />
+    <ClientRouter />
   </head>
   <body
     class="bg-void text-ink-dark antialiased selection:bg-oxide selection:text-ink-light"

@@ -5,12 +5,14 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  pageKind?: 'home' | 'field-log' | 'lab';
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
   canonicalPath = '/',
+  pageKind = 'home',
 } = Astro.props;
 
 const normalizedPath =
@@ -19,96 +21,112 @@ const canonicalUrl =
   normalizedPath === '/' ? `${SITE.url}/` : `${SITE.url}${normalizedPath}`;
 const ogImageUrl = `${SITE.url}/og-image.png`;
 
-// Single-source connected JSON-LD Knowledge Graph (SEO + AEO + GEO)
-const jsonLdGraph = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': ['ProfessionalService', 'Organization'],
-      '@id': `${SITE.url}/#org`,
-      name: SITE.name,
-      alternateName: SITE.legalName,
-      url: SITE.url,
-      logo: `${SITE.url}/favicon.svg`,
-      image: ogImageUrl,
-      slogan: SITE.motto,
-      description: SITE.description,
-      email: SITE.email,
-      founder: { '@id': `${SITE.url}/#principal` },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: SITE.principal.city,
-        addressRegion: SITE.principal.region,
-        addressCountry: SITE.principal.country,
+const baseGraph: Record<string, unknown>[] = [
+  {
+    '@type': ['ProfessionalService', 'Organization'],
+    '@id': `${SITE.url}/#org`,
+    name: SITE.name,
+    alternateName: SITE.legalName,
+    url: SITE.url,
+    logo: `${SITE.url}/favicon.svg`,
+    image: ogImageUrl,
+    slogan: SITE.motto,
+    description: SITE.description,
+    email: SITE.email,
+    founder: { '@id': `${SITE.url}/#principal` },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SITE.principal.city,
+      addressRegion: SITE.principal.region,
+      addressCountry: SITE.principal.country,
+    },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Kerala, India' },
+      { '@type': 'City', name: 'Thrissur' },
+      { '@type': 'City', name: 'Coimbatore' },
+      { '@type': 'City', name: 'Chennai' },
+      { '@type': 'City', name: 'Bengaluru' },
+      { '@type': 'Place', name: 'Global Remote' },
+    ],
+    knowsAbout: DISCIPLINES.map((d) => `${d.name}: ${d.summary}`),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'L⁰ labs engineering engagements',
+      itemListElement: OFFERS.map((offer) => ({
+        '@type': 'Offer',
+        name: `${offer.code} — ${offer.name}`,
+        description: offer.summary,
+        availability:
+          CAPACITY.slots.build_open > 0
+            ? 'https://schema.org/LimitedAvailability'
+            : 'https://schema.org/SoldOut',
+      })),
+    },
+  },
+  {
+    '@type': 'Person',
+    '@id': `${SITE.url}/#principal`,
+    name: SITE.principal.name,
+    jobTitle: SITE.principal.title,
+    worksFor: { '@id': `${SITE.url}/#org` },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SITE.principal.city,
+      addressRegion: SITE.principal.region,
+      addressCountry: SITE.principal.country,
+    },
+    knowsAbout: [
+      'Digital Infrastructure & Edge Web Performance',
+      'Cybersecurity Baselines & Protocol Security',
+      'Offline-First Industrial Software & QR Traceability',
+      'AutoCAD .NET Automation',
+      'Local-First WebAssembly & AI Agents',
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    alternateName: SITE.legalName,
+    description: SITE.description,
+    publisher: { '@id': `${SITE.url}/#org` },
+    inLanguage: 'en',
+  },
+  {
+    '@type': pageKind === 'field-log' ? 'CollectionPage' : 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: { '@id': `${SITE.url}/#org` },
+    author: { '@id': `${SITE.url}/#principal` },
+    dateModified: CAPACITY.updated_at,
+    inLanguage: 'en',
+  },
+];
+
+if (pageKind === 'home') {
+  baseGraph.push({
+    '@type': 'FAQPage',
+    '@id': `${SITE.url}/#faq`,
+    mainEntity: FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
       },
-      areaServed: [
-        { '@type': 'AdministrativeArea', name: 'Kerala, India' },
-        { '@type': 'City', name: 'Thrissur' },
-        { '@type': 'City', name: 'Coimbatore' },
-        { '@type': 'City', name: 'Chennai' },
-        { '@type': 'City', name: 'Bengaluru' },
-        { '@type': 'Place', name: 'Global Remote' },
-      ],
-      knowsAbout: DISCIPLINES.map((d) => `${d.name}: ${d.summary}`),
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'L⁰ labs engineering engagements',
-        itemListElement: OFFERS.map((offer) => ({
-          '@type': 'Offer',
-          name: `${offer.code} — ${offer.name}`,
-          description: offer.summary,
-          availability:
-            CAPACITY.slots.build_open > 0
-              ? 'https://schema.org/LimitedAvailability'
-              : 'https://schema.org/SoldOut',
-        })),
-      },
-    },
-    {
-      '@type': 'Person',
-      '@id': `${SITE.url}/#principal`,
-      name: SITE.principal.name,
-      jobTitle: SITE.principal.title,
-      worksFor: { '@id': `${SITE.url}/#org` },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: SITE.principal.city,
-        addressRegion: SITE.principal.region,
-        addressCountry: SITE.principal.country,
-      },
-      knowsAbout: [
-        'Digital Infrastructure & Edge Web Performance',
-        'Cybersecurity Baselines & Protocol Security',
-        'Offline-First Industrial Software & QR Traceability',
-        'AutoCAD .NET Automation',
-        'Local-First WebAssembly & AI Agents',
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE.url}/#website`,
-      url: SITE.url,
-      name: SITE.name,
-      alternateName: SITE.legalName,
-      description: SITE.description,
-      publisher: { '@id': `${SITE.url}/#org` },
-      inLanguage: 'en',
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${SITE.url}/#webpage`,
-      url: canonicalUrl,
-      name: title,
-      description,
-      isPartOf: { '@id': `${SITE.url}/#website` },
-      about: { '@id': `${SITE.url}/#org` },
-      author: { '@id': `${SITE.url}/#principal` },
-      dateModified: CAPACITY.updated_at,
-      inLanguage: 'en',
-    },
+    })),
+  });
+}
+
+if (pageKind === 'field-log') {
+  baseGraph.push(
     {
       '@type': 'ItemList',
-      '@id': `${SITE.url}/#field-log`,
+      '@id': `${SITE.url}/field-log#itemlist`,
       name: 'L⁰ labs field log — verified deployments & prototypes',
       itemListElement: FIELD_LOG.map((entry, idx) => ({
         '@type': 'ListItem',
@@ -124,18 +142,46 @@ const jsonLdGraph = {
       })),
     },
     {
-      '@type': 'FAQPage',
-      '@id': `${SITE.url}/#faq`,
-      mainEntity: FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'field log', item: `${SITE.url}/field-log` },
+      ],
+    }
+  );
+}
+
+if (pageKind === 'lab') {
+  baseGraph.push(
+    {
+      '@type': 'WebApplication',
+      '@id': `${SITE.url}/lab#crockford-tool`,
+      name: 'lab-01 // crockford-32 serial tag & thermal label generator',
+      url: `${SITE.url}/lab`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (Browser-Local)',
+      description:
+        'client-side crockford base32 industrial serial tag generator with mod-37 check digits and downloadable 2x2-inch thermal svg labels running with zero backend upload.',
+      author: { '@id': `${SITE.url}/#org` },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
     },
-  ],
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'lab', item: `${SITE.url}/lab` },
+      ],
+    }
+  );
+}
+
+const jsonLdGraph = {
+  '@context': 'https://schema.org',
+  '@graph': baseGraph,
 };
 ---
 
@@ -152,7 +198,7 @@ const jsonLdGraph = {
 <link rel="canonical" href={canonicalUrl} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="text/plain" title="L⁰ Labs LLM Reference" href="/llms.txt" />
+<link rel="alternate" type="text/plain" title="L⁰ labs llm reference" href="/llms.txt" />
 
 <!-- OpenGraph -->
 <meta property="og:type" content="website" />

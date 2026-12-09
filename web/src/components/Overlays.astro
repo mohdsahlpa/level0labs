@@ -1,48 +1,55 @@
 ---
 import { CAPACITY, SITE } from '../data/site';
 
+interface Props {
+  showRail?: boolean;
+}
+
+const { showRail = false } = Astro.props;
+
 const depthNodes = [
-  { idx: '00', href: '#top', label: 'hero' },
+  { idx: '00', href: '#top', label: 'presence' },
   { idx: '01', href: '#disciplines', label: 'disciplines' },
-  { idx: '02', href: '#field-log', label: 'field log' },
-  { idx: '03', href: '#offers', label: 'offers' },
-  { idx: '04', href: '#lab', label: 'lab' },
-  { idx: '05', href: '#principal', label: 'principal' },
-  { idx: '06', href: '#briefing', label: 'briefing' },
+  { idx: '02', href: '#selected-work', label: 'selected proof' },
+  { idx: '03', href: '#about', label: 'signed architecture' },
+  { idx: '04', href: '#briefing', label: 'briefing' },
 ];
 ---
 
-<!-- 1. right-edge 1px precision scroll coordinate rail (desktop) -->
-<aside
-  aria-label="page section coordinates"
-  class="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 xl:flex"
->
-  <div class="relative flex flex-col items-center gap-2.5 border-r border-border-dark pr-2.5 font-mono text-[10px] tnum">
-    {
-      depthNodes.map((n, i) => (
-        <a
-          href={n.href}
-          data-rail-item={n.idx}
-          aria-label={`jump to section ${n.idx} ${n.label}`}
-          class:list={[
-            'transition-colors hover:text-oxide',
-            i === 0 ? 'text-oxide' : 'text-ink-dark-muted/60',
-          ]}
-        >
-          {n.idx}
-        </a>
-      ))
-    }
-  </div>
-</aside>
+{
+  showRail && (
+    <aside
+      aria-label="page section coordinates"
+      class="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-center xl:flex"
+    >
+      <div class="flex flex-col items-center gap-3 border-r border-border-dark/70 pr-2.5 font-mono text-[10px] tnum">
+        {
+          depthNodes.map((n, i) => (
+            <a
+              href={n.href}
+              data-rail-item={n.idx}
+              aria-label={`jump to section ${n.idx} ${n.label}`}
+              class:list={[
+                'transition-colors hover:text-oxide',
+                i === 0 ? 'text-oxide' : 'text-ink-dark-muted/50',
+              ]}
+            >
+              {n.idx}
+            </a>
+          ))
+        }
+      </div>
+    </aside>
+  )
+}
 
-<!-- 2. [ inspect L⁰ ] real browser telemetry hud -->
+<!-- [ inspect L⁰ ] real browser telemetry hud -->
 <aside
   data-inspect-hud
   hidden
   aria-live="polite"
   aria-label="live technical inspection telemetry"
-  class="fixed right-4 bottom-4 z-50 w-[310px] rounded-[4px] border border-oxide bg-void/95 p-4 font-mono text-[11px] text-ink-dark backdrop-blur-sm tnum"
+  class="fixed right-4 bottom-4 z-50 w-[300px] rounded-[2px] border border-oxide bg-void/95 p-4 font-mono text-[11px] text-ink-dark backdrop-blur-sm tnum"
 >
   <div class="flex items-center justify-between border-b border-border-dark pb-2">
     <span class="font-medium text-oxide">L⁰ // x-ray telemetry</span>
@@ -68,11 +75,11 @@ const depthNodes = [
     <dd class="text-right text-ink-dark">csp · hsts</dd>
   </dl>
   <div class="mt-2.5 border-t border-border-dark pt-2 text-[10px] text-ink-dark-muted">
-    shortcut: shift+x · command palette: ctrl+k
+    shortcut: shift+x · command: ctrl+k
   </div>
 </aside>
 
-<!-- 3. archival chalk sample brief // L⁰-000 dossier modal (with shift+p polarity flip) -->
+<!-- archival chalk sample brief // L⁰-000 modal (shift+p polarity flip) -->
 <div
   data-brief-modal
   hidden
@@ -84,18 +91,18 @@ const depthNodes = [
   <div
     data-brief-sheet
     data-polarity="chalk"
-    class="max-h-[88dvh] w-full max-w-[760px] overflow-y-auto rounded-[2px] border border-border-light-strong bg-chalk p-6 text-ink-light transition-colors duration-200 md:p-9"
+    class="max-h-[88dvh] w-full max-w-[740px] overflow-y-auto rounded-[2px] border border-border-light-strong bg-chalk p-6 text-ink-light transition-colors duration-200 md:p-9"
   >
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-current/20 pb-4 font-mono text-xs tnum">
       <div>
         <span class="font-medium text-oxide-light" data-brief-accent>brief // L⁰-000 (sample)</span>
-        <span class="ml-3 opacity-70">archival dossier format</span>
+        <span class="ml-3 opacity-70">archival dossier</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-3">
         <button
           type="button"
           data-polarity-toggle
-          class="rounded-[2px] border border-current/30 px-2.5 py-1 text-[11px] hover:border-oxide"
+          class="border-b border-current/40 pb-0.5 text-[11px] hover:border-oxide"
           title="flip dark / archival chalk preview (shift+p)"
         >
           flip polarity (shift+p)
@@ -104,14 +111,14 @@ const depthNodes = [
           type="button"
           data-brief-close
           aria-label="close sample brief preview"
-          class="rounded-[2px] border border-current/30 px-2.5 py-1 text-[11px] hover:border-oxide"
+          class="border-b border-current/40 pb-0.5 text-[11px] hover:border-oxide"
         >
           close [esc]
         </button>
       </div>
     </div>
 
-    <h3 id="brief-modal-title" class="mt-5 text-2xl font-semibold tracking-[-0.02em]">
+    <h3 id="brief-modal-title" class="mt-6 text-2xl font-semibold tracking-[-0.02em]">
       manufacturing digital infrastructure &amp; gbp system
     </h3>
     <p class="mt-1 font-mono text-xs opacity-75">
@@ -133,9 +140,9 @@ const depthNodes = [
       </div>
     </div>
 
-    <div class="mt-5 space-y-4 text-sm leading-[1.6]">
+    <div class="mt-5 space-y-5 text-sm leading-[1.65]">
       <div>
-        <div class="font-mono text-[11px] font-medium tracking-[0.06em] text-oxide-light" data-brief-accent>
+        <div class="font-mono text-[11px] font-medium text-oxide-light" data-brief-accent>
           00 // observed reality
         </div>
         <p class="mt-1 opacity-85">
@@ -144,8 +151,8 @@ const depthNodes = [
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="border border-current/20 p-4">
+      <div class="grid grid-cols-1 gap-6 border-t border-current/15 pt-4 sm:grid-cols-2">
+        <div>
           <div class="font-mono text-[11px] font-medium">in scope</div>
           <ul class="mt-2 space-y-1 text-xs opacity-85">
             <li>• static cloudflare pages build (&lt;50kb target)</li>
@@ -153,7 +160,7 @@ const depthNodes = [
             <li>• full client ownership + verification ledger</li>
           </ul>
         </div>
-        <div class="border border-current/20 p-4">
+        <div>
           <div class="font-mono text-[11px] font-medium">out of scope</div>
           <ul class="mt-2 space-y-1 text-xs opacity-85">
             <li>• guaranteed #1 rankings or guaranteed leads</li>
@@ -171,7 +178,7 @@ const depthNodes = [
   </div>
 </div>
 
-<!-- 4. L⁰ command palette (ctrl+k / cmd+k / /) -->
+<!-- L⁰ command palette (ctrl+k / cmd+k / /) -->
 <div
   data-cmd-modal
   hidden
@@ -180,7 +187,7 @@ const depthNodes = [
   aria-labelledby="cmd-title"
   class="fixed inset-0 z-50 flex items-start justify-center bg-void/80 px-4 pt-[14vh] backdrop-blur-xs"
 >
-  <div class="w-full max-w-[540px] overflow-hidden rounded-[4px] border border-border-dark-strong bg-graphite">
+  <div class="w-full max-w-[520px] overflow-hidden rounded-[2px] border border-border-dark-strong bg-graphite">
     <div class="flex items-center justify-between border-b border-border-dark px-4 py-3">
       <label id="cmd-title" for="cmd-input" class="font-mono text-xs text-oxide">L⁰ // cmd</label>
       <input
@@ -188,7 +195,7 @@ const depthNodes = [
         data-cmd-input
         type="text"
         autocomplete="off"
-        placeholder="type command: goto, inspect, capacity, whoami, email..."
+        placeholder="type: home, field log, lab, inspect, capacity, whoami..."
         class="ml-3 flex-1 bg-transparent font-mono text-xs text-ink-dark placeholder:text-ink-dark-muted focus:outline-none"
       />
       <button
@@ -201,14 +208,14 @@ const depthNodes = [
     </div>
 
     <div data-cmd-list class="divide-y divide-border-dark font-mono text-xs">
-      <button type="button" data-cmd-action="goto:#disciplines" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
-        <span>goto 01 // disciplines</span><span class="text-ink-dark-muted">#disciplines</span>
+      <button type="button" data-cmd-action="route:/" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>open / (home monolith)</span><span class="text-ink-dark-muted">route</span>
       </button>
-      <button type="button" data-cmd-action="goto:#field-log" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
-        <span>goto 02 // field log</span><span class="text-ink-dark-muted">#field-log</span>
+      <button type="button" data-cmd-action="route:/field-log" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>open /field-log (full dossier archive)</span><span class="text-ink-dark-muted">route</span>
       </button>
-      <button type="button" data-cmd-action="goto:#lab" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
-        <span>goto 04 // browser-local lab tool</span><span class="text-ink-dark-muted">#lab</span>
+      <button type="button" data-cmd-action="route:/lab" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>open /lab (crockford-32 thermal tool)</span><span class="text-ink-dark-muted">route</span>
       </button>
       <button type="button" data-cmd-action="inspect" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
         <span>toggle [ inspect L⁰ ] x-ray hud</span><span class="text-oxide">shift+x</span>

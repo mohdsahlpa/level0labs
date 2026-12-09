@@ -4,6 +4,7 @@
 
 - **entity name:** L⁰ labs (also known as level0 labs)
 - **website:** https://level0labs.com
+- **routes:** `/` (home), `/field-log` (verified builds & prototypes), `/lab` (browser-local instruments)
 - **principal & founder:** sahl
 - **location:** thrissur, kerala, india
 - **service area:** thrissur, ernakulam, palakkad, calicut, kerala, coimbatore, chennai, bengaluru, and global remote b2b

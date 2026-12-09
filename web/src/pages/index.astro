@@ -3,24 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Disciplines from '../components/Disciplines.astro';
-import FieldLog from '../components/FieldLog.astro';
-import OffersAndMethod from '../components/OffersAndMethod.astro';
-import LabInstrument from '../components/LabInstrument.astro';
-import PrincipalAndFaq from '../components/PrincipalAndFaq.astro';
+import SelectedProof from '../components/SelectedProof.astro';
+import MethodAndPrincipal from '../components/MethodAndPrincipal.astro';
 import BriefingAndFooter from '../components/BriefingAndFooter.astro';
 import Overlays from '../components/Overlays.astro';
 ---
 
-<BaseLayout canonicalPath="/">
-  <Header />
+<BaseLayout canonicalPath="/" pageKind="home">
+  <Header activePath="/" />
   <main id="main">
     <Hero />
     <Disciplines />
-    <FieldLog />
-    <OffersAndMethod />
-    <LabInstrument />
-    <PrincipalAndFaq />
-    <BriefingAndFooter />
+    <SelectedProof />
+    <MethodAndPrincipal />
+    <BriefingAndFooter showBriefing={true} showFaq={true} />
   </main>
-  <Overlays />
+  <Overlays showRail={true} />
 </BaseLayout>
