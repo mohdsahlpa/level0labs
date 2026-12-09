@@ -6,6 +6,7 @@ import {
   initBriefingForm,
   initCrosshair,
   initDisciplinesAndDecode,
+  initFieldLogFilter,
   initRevealAndRail,
   initSmoothScroll,
 } from './interactions';
@@ -110,6 +111,7 @@ function initPage(): void {
   initRevealAndRail(handles, reducedMotion);
   initCrosshair(reducedMotion, isCoarse);
   initDisciplinesAndDecode(handles, reducedMotion);
+  initFieldLogFilter(handles);
   initOverlays(toggleScrollLock);
   initCrockfordLab();
   initBriefingForm();

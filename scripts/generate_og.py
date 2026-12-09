@@ -86,7 +86,7 @@ def main() -> int:
     draw.line([(72, 520), (632, 520)], fill=COLOR_BORDER, width=1)
     draw.text(
         (72, 540),
-        "00 software & automation · 01 industrial · 02 security · 03 lab",
+        "00 software · 01 websites & commerce · 02 industrial · 03 lab",
         fill=COLOR_ASH,
         font=f_meta,
     )

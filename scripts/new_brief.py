@@ -15,9 +15,9 @@ TEMPLATES_DIR = ROOT / "templates"
 
 DISCIPLINES = {
     "00": "00 / software & automation",
-    "01": "01 / industrial & field systems",
-    "02": "02 / security & hardening",
-    "03": "03 / digital platforms & lab",
+    "01": "01 / websites & commerce",
+    "02": "02 / industrial & field systems",
+    "03": "03 / security & applied lab",
 }
 
 

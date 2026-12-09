@@ -52,9 +52,9 @@ L⁰ Labs is **one parent brand**—never four competing sub-brands or four sepa
 | Index | Discipline | Status | Core Deliverables |
 | :--- | :--- | :--- | :--- |
 | `00` | **software & automation** | `active` | Custom web/desktop/mobile applications, internal operations tools, API integrations, AI-assisted workflow automations, local agents. |
-| `01` | **industrial & field systems** | `active` | Offline-first field applications (Android/Flutter + SQLite), Crockford Base32 QR traceability, thermal printer pipelines (TSC/Zebra), CAD/desktop plugins. |
-| `02` | **security & hardening** | `active` | Software & infrastructure baseline audits, architecture hardening sprints, CSP/HSTS/access remediation, client-owned verification ledgers. |
-| `03` | **digital platforms & lab** | `active` | High-craft commercial web platforms, live conversion calculators, Cloudflare edge deployment, SEO/AEO/GEO, policy-compliant GBP, browser-native WASM utilities. |
+| `01` | **websites & commerce** | `active` | Focused landing pages, company websites, online stores (Shopify & custom commerce), live calculators, Cloudflare edge SEO/AEO/GEO, GBP setup, agency offload builds. |
+| `02` | **industrial & field systems** | `active` | Offline-first field applications (Android/Flutter + SQLite), Crockford Base32 QR traceability, thermal printer pipelines (TSC/Zebra), CAD/desktop plugins. |
+| `03` | **security & applied lab** | `active` | Software & infrastructure baseline audits, hardening sprints, client-owned verification ledgers, browser-native WASM utilities. |
 
 **Homepage Allocation Rule:** Present `/` as 5 calm, unboxed beats leading with full-spectrum software & automation, linking seamlessly into `/field-log` and `/lab` for deep technical proof.
 

@@ -1,7 +1,7 @@
 ---
 id: "L⁰-001"
 title: "offline-first steel forging qr traceability"
-discipline: "01 / industrial & field systems"
+discipline: "02 / industrial & field systems"
 status: "field prototype" # allowed: deployed | field prototype | prototype | internal r&d
 date: "2026-12-09"
 client_attribution: "industrial forging floor pilot"

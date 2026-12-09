@@ -25,9 +25,9 @@ Always use zero-indexed taxonomy across docs, web routes, briefs, and internal s
 | Index | Discipline | Status | Scope |
 | :--- | :--- | :--- | :--- |
 | `00` | **software & automation** | `active` | Custom web/desktop/mobile apps, internal operations tools, API integrations, AI-assisted workflow automations, local agents |
-| `01` | **industrial & field systems** | `active` | Offline-first field apps, Crockford QR traceability, thermal print pipelines, native CAD/desktop plugins |
-| `02` | **security & hardening** | `active` | Software & infrastructure baselines, hardening sprints, threat-surface reduction, protocol reviews |
-| `03` | **digital platforms & lab** | `active` | High-craft commercial web platforms, Cloudflare edge performance, SEO/GEO/AEO, GBP systems, browser-local WASM instruments |
+| `01` | **websites & commerce** | `active` | Landing pages, company websites, online stores (Shopify & custom commerce), Cloudflare edge performance, SEO/AEO/GEO, GBP setup, agency offload builds |
+| `02` | **industrial & field systems** | `active` | Offline-first field apps, Crockford QR traceability, thermal print pipelines, native CAD/desktop plugins |
+| `03` | **security & applied lab** | `active` | Software & infrastructure baselines, hardening sprints, threat-surface reduction, browser-local WASM instruments |
 
 ---
 

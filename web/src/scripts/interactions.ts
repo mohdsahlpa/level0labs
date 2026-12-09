@@ -199,6 +199,39 @@ export function initDisciplinesAndDecode(handles: PageHandles, reducedMotion: bo
   });
 }
 
+export function initFieldLogFilter(handles: PageHandles): void {
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-field-filter]');
+  const entries = document.querySelectorAll<HTMLElement>('[data-field-entry]');
+  const countEl = document.querySelector<HTMLElement>('[data-field-filter-count]');
+  if (!buttons.length || !entries.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-field-filter') || 'all';
+      let visibleCount = 0;
+
+      buttons.forEach((other) => {
+        const isActive = other === btn;
+        other.setAttribute('aria-pressed', String(isActive));
+        other.classList.toggle('text-oxide', isActive);
+        other.classList.toggle('text-ink-dark-muted', !isActive);
+      });
+
+      entries.forEach((entry) => {
+        const match = selected === 'all' || entry.getAttribute('data-field-entry') === selected;
+        entry.hidden = !match;
+        if (match) {
+          entry.setAttribute('data-reveal', 'visible');
+          visibleCount++;
+        }
+      });
+
+      if (countEl) countEl.textContent = `showing ${visibleCount} of ${entries.length} records`;
+      handles.lenis?.resize();
+    });
+  });
+}
+
 export function initBriefingForm(): void {
   const form = document.querySelector<HTMLFormElement>('[data-briefing-form]');
   const status = document.querySelector<HTMLElement>('[data-briefing-status]');

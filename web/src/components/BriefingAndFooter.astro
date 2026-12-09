@@ -79,21 +79,24 @@ const { showBriefing = true, showFaq = true } = Astro.props;
 
           <div>
             <label for="brief-notes" class="block font-mono text-xs text-ink-dark-muted">
-              what needs to be engineered or audited <span class="text-oxide">*</span>
+              what are we building? <span class="text-oxide">*</span>
             </label>
             <textarea
               id="brief-notes"
               name="notes"
               rows="3"
               required
-              aria-describedby="brief-notes-error"
+              aria-describedby="brief-notes-help brief-notes-error"
               class="field-line resize-y"
             ></textarea>
+            <span id="brief-notes-help" class="mt-1.5 block font-mono text-[11px] text-ink-dark-muted">
+              landing page, online store, custom software, automation, or agency offload.
+            </span>
             <span
               id="brief-notes-error"
               role="alert"
               data-error-for="notes"
-              class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"
+              class="mt-1 block min-h-4 font-mono text-[11px] text-status-critical"
             ></span>
           </div>
 
