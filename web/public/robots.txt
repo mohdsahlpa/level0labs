@@ -1,0 +1,28 @@
+# L⁰ Labs — Crawler & AI Citation Access Policy
+# Search engines and AI citation crawlers are explicitly welcomed.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://level0labs.com/sitemap-index.xml

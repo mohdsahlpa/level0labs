@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Disciplines from '../components/Disciplines.astro';
+import FieldLog from '../components/FieldLog.astro';
+import OffersAndMethod from '../components/OffersAndMethod.astro';
+import LabInstrument from '../components/LabInstrument.astro';
+import PrincipalAndFaq from '../components/PrincipalAndFaq.astro';
+import BriefingAndFooter from '../components/BriefingAndFooter.astro';
+import Overlays from '../components/Overlays.astro';
+---
+
+<BaseLayout canonicalPath="/">
+  <Header />
+  <main id="main">
+    <Hero />
+    <Disciplines />
+    <FieldLog />
+    <OffersAndMethod />
+    <LabInstrument />
+    <PrincipalAndFaq />
+    <BriefingAndFooter />
+  </main>
+  <Overlays />
+</BaseLayout>

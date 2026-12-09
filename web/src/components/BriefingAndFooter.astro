@@ -1,0 +1,168 @@
+---
+import { CAPACITY, SITE } from '../data/site';
+---
+
+<section
+  id="briefing"
+  data-depth-index="06"
+  aria-labelledby="briefing-heading"
+  class="py-20 md:py-28"
+>
+  <div class="mx-auto max-w-[760px] px-5 md:px-6" data-reveal>
+    <div class="text-left sm:text-center">
+      <div
+        class="inline-flex items-center gap-2 rounded-[2px] border border-border-dark bg-graphite px-3 py-1 font-mono text-[11px] tracking-[0.08em] uppercase text-ink-dark-muted tnum"
+      >
+        <span class="signal-dot h-2 w-2 rounded-full bg-oxide" aria-hidden="true"></span>
+        <span>{CAPACITY.display_string} · {CAPACITY.response_sla_hours}H PRINCIPAL SLA</span>
+      </div>
+
+      <h2
+        id="briefing-heading"
+        class="mt-5 text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[44px]"
+      >
+        {SITE.primaryCta}.
+      </h2>
+      <p class="mx-auto mt-4 max-w-[54ch] text-base leading-[1.6] text-ink-dark-muted">
+        Describe what needs to be engineered, fixed, or audited. You receive a direct response
+        from Sahl—never an automated sales sequence.
+      </p>
+    </div>
+
+    <!-- Accessible 4-field single-door intake (zero third-party trackers) -->
+    <form
+      data-briefing-form
+      novalidate
+      class="mt-10 rounded-[4px] border border-border-dark bg-graphite p-6 md:p-8"
+    >
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="brief-name" class="font-mono text-xs tracking-[0.06em] uppercase text-ink-dark">
+            Your Name <span class="text-oxide">*</span>
+          </label>
+          <input
+            id="brief-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            aria-describedby="brief-name-error"
+            class="min-h-11 rounded-[2px] border border-border-dark-strong bg-void px-3.5 text-sm text-ink-dark"
+          />
+          <span id="brief-name-error" data-error-for="name" class="min-h-4 font-mono text-[11px] text-status-critical"></span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="brief-org" class="font-mono text-xs tracking-[0.06em] uppercase text-ink-dark">
+            Organization / Business <span class="text-oxide">*</span>
+          </label>
+          <input
+            id="brief-org"
+            name="organization"
+            type="text"
+            required
+            autocomplete="organization"
+            aria-describedby="brief-org-error"
+            class="min-h-11 rounded-[2px] border border-border-dark-strong bg-void px-3.5 text-sm text-ink-dark"
+          />
+          <span id="brief-org-error" data-error-for="organization" class="min-h-4 font-mono text-[11px] text-status-critical"></span>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="brief-discipline" class="font-mono text-xs tracking-[0.06em] uppercase text-ink-dark">
+            Discipline
+          </label>
+          <select
+            id="brief-discipline"
+            name="discipline"
+            class="min-h-11 rounded-[2px] border border-border-dark-strong bg-void px-3.5 text-sm text-ink-dark"
+          >
+            <option value="00 / Digital Infrastructure">00 / Digital Infrastructure (Web &amp; GBP)</option>
+            <option value="01 / Security">01 / Security (Baseline &amp; Hardening)</option>
+            <option value="02 / Industrial Systems">02 / Industrial Systems (QR / Field / CAD)</option>
+            <option value="03 / Applied Lab">03 / Applied Lab (WASM / Local AI)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="brief-tier" class="font-mono text-xs tracking-[0.06em] uppercase text-ink-dark">
+            Engagement Container
+          </label>
+          <select
+            id="brief-tier"
+            name="tier"
+            class="min-h-11 rounded-[2px] border border-border-dark-strong bg-void px-3.5 text-sm text-ink-dark"
+          >
+            <option value="L⁰ / DIAGNOSTIC (3–5 Days)">L⁰ / DIAGNOSTIC (3–5 Days)</option>
+            <option value="L⁰ / BUILD (2–4 Weeks)">L⁰ / BUILD (2–4 Weeks)</option>
+            <option value="Unsure — Recommend Scope">Unsure — Recommend Scope</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <label for="brief-notes" class="font-mono text-xs tracking-[0.06em] uppercase text-ink-dark">
+          What Needs To Be Built Or Fixed <span class="text-oxide">*</span>
+        </label>
+        <textarea
+          id="brief-notes"
+          name="notes"
+          rows="4"
+          required
+          aria-describedby="brief-notes-help brief-notes-error"
+          class="rounded-[2px] border border-border-dark-strong bg-void p-3.5 text-sm leading-[1.6] text-ink-dark"
+        ></textarea>
+        <span id="brief-notes-help" class="font-mono text-[11px] text-ink-dark-muted">
+          Include your current URL (if any), key constraints, and desired timeline. Zero data is
+          stored by third-party trackers.
+        </span>
+        <span id="brief-notes-error" data-error-for="notes" class="min-h-4 font-mono text-[11px] text-status-critical"></span>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <button
+          type="submit"
+          class="btn-hardware inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.08em] uppercase text-ink-light hover:bg-oxide-hover"
+        >
+          {SITE.primaryCta}
+        </button>
+
+        <div class="flex items-center gap-4 font-mono text-xs text-ink-dark-muted">
+          <a
+            href={`mailto:${SITE.email}?subject=L0%20Labs%20Briefing%20Request`}
+            class="underline-offset-4 hover:text-oxide hover:underline"
+          >
+            Direct: {SITE.email}
+          </a>
+        </div>
+      </div>
+
+      <div
+        data-briefing-status
+        aria-live="polite"
+        class="mt-4 hidden rounded-[2px] border border-status-deployed bg-void p-3.5 font-mono text-xs text-status-deployed"
+      ></div>
+    </form>
+  </div>
+</section>
+
+<footer class="border-t border-border-dark bg-void py-10">
+  <div class="mx-auto flex max-w-[1160px] flex-col justify-between gap-6 px-5 font-mono text-xs text-ink-dark-muted md:flex-row md:items-center md:px-6 tnum">
+    <div>
+      <div class="text-ink-dark">L⁰ LABS // {SITE.motto.toUpperCase()}</div>
+      <div class="mt-1">
+        Signed by {SITE.principal.name} ({SITE.principal.title}) · {SITE.principal.city},{' '}
+        {SITE.principal.region}, IN &amp; Global Remote
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-5">
+      <span>STATIC EDGE · 0 COOKIES · 0 TRACKERS</span>
+      <a href="/llms.txt" class="hover:text-oxide">llms.txt</a>
+      <a href="/sitemap-index.xml" class="hover:text-oxide">sitemap</a>
+      <span>UPDATED {CAPACITY.updated_at}</span>
+    </div>
+  </div>
+</footer>

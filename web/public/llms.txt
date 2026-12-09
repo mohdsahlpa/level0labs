@@ -1,0 +1,22 @@
+# L⁰ Labs (Level0 Labs)
+
+> L⁰ Labs is an independent, solo-principal engineering lab operated by Sahl in Thrissur, Kerala, India (serving South India and global remote B2B clients). Zero layers. Pure signal.
+
+L⁰ Labs operates under a Signed Architecture model: zero account managers, zero junior handoffs, and fixed-scope engagements closed with client-owned Verification Ledgers.
+
+## Core Disciplines (Zero-Indexed)
+- [00 / Digital Infrastructure](https://level0labs.com/#disciplines): High-craft commercial websites, Cloudflare Pages edge performance, conversion calculators, technical SEO/AEO/GEO, and policy-compliant Google Business Profile setup for B2B manufacturers and high-trust retail.
+- [01 / Security](https://level0labs.com/#disciplines): Fixed-scope web and infrastructure security baselines, architecture hardening sprints, exposure reviews, and reproducible verification checklists.
+- [02 / Industrial Systems](https://level0labs.com/#disciplines): Offline-first Android/Flutter + SQLite shop-floor applications, Crockford Base32 QR traceability, direct thermal label printing (TSC/Zebra), and CAD workflow plugins.
+- [03 / Applied Lab](https://level0labs.com/#lab): Zero-login browser-native WebAssembly (WASM) utilities, local-first AI tooling, and original engineering prototypes.
+
+## Engagements & Proof
+- [Field Log (Verified Work & Prototypes)](https://level0labs.com/#field-log): Honestly badged deployments and prototypes (`[DEPLOYED]`, `[FIELD PROTOTYPE]`, `[PROTOTYPE]`, `[INTERNAL R&D]`).
+- [Offers & Boundaries](https://level0labs.com/#offers): `L⁰ / DIAGNOSTIC` (3–5 days), `L⁰ / BUILD` (2–4 weeks), and `L⁰ / RETAINER` (capped at 2–3 clients).
+- [Browser-Local Lab Instrument](https://level0labs.com/#lab): Working client-side Crockford-32 Industrial Serial Tag & QR Matrix Generator running with zero backend upload.
+- [Principal & Signed Architecture](https://level0labs.com/#principal): Direct accountability by Sahl — Principal & Founder, L⁰ Labs, including explicit boundaries on what L⁰ Labs refuses to do.
+- [Initiate a Briefing](https://level0labs.com/#briefing): Direct scoping intake with live build slot availability and 24-hour principal response SLA.
+
+## Optional
+- [Complete Machine-Readable Reference](https://level0labs.com/llms-full.txt): Full structured overview of disciplines, offers, Field Log records, and FAQs.
+- [XML Sitemap](https://level0labs.com/sitemap-index.xml): Canonical URL index.

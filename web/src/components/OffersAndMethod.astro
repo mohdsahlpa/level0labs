@@ -1,0 +1,80 @@
+---
+import { OFFERS } from '../data/site';
+---
+
+<section
+  id="offers"
+  data-depth-index="03"
+  aria-labelledby="offers-heading"
+  class="border-b border-border-dark py-20 md:py-28"
+>
+  <div class="mx-auto max-w-[1160px] px-5 md:px-6">
+    <!-- Clean stacked heading (no eyebrow) -->
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+      <div class="max-w-[62ch]">
+        <h2
+          id="offers-heading"
+          class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[40px]"
+        >
+          Three fixed containers. Explicit scope boundaries.
+        </h2>
+        <p class="mt-4 text-base leading-[1.6] text-ink-dark-muted">
+          No open-ended hourly drift and no mystery pricing. Every engagement starts with a
+          numbered Archival Chalk brief (`BRIEF // L⁰-XXX`) and closes with a Client Verification
+          Ledger you own permanently.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        data-brief-open
+        class="btn-hardware inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[2px] border border-oxide bg-graphite px-4 font-mono text-xs tracking-[0.06em] uppercase text-ink-dark hover:bg-oxide hover:text-ink-light"
+      >
+        <span>Preview sample BRIEF // L⁰-000</span>
+      </button>
+    </div>
+
+    <!-- Layout Family 3: Stepped Architectural Ledger (3 joined bordered bays) -->
+    <div
+      class="mt-12 grid grid-cols-1 border border-border-dark bg-graphite lg:grid-cols-3"
+      data-reveal
+    >
+      {
+        OFFERS.map((offer, i) => (
+          <article
+            class:list={[
+              'flex flex-col justify-between p-7',
+              i < OFFERS.length - 1 && 'border-b border-border-dark lg:border-r lg:border-b-0',
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs tnum">
+                <span class="font-medium text-oxide">{offer.code}</span>
+                <span class="text-ink-dark-muted">{offer.duration}</span>
+              </div>
+
+              <h3 class="mt-4 text-xl font-medium tracking-[-0.015em] text-ink-dark">
+                {offer.name}
+              </h3>
+
+              <p class="mt-3 text-sm leading-[1.6] text-ink-dark-muted">{offer.summary}</p>
+
+              <ul class="mt-6 space-y-2.5 border-t border-border-dark pt-5 text-sm text-ink-dark">
+                {offer.deliverables.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-oxide"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-6 border-t border-border-dark pt-4 font-mono text-[11px] leading-[1.55] text-ink-dark-muted">
+              <span class="text-ink-dark">BOUNDARY:</span> {offer.boundary}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

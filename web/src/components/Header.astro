@@ -1,0 +1,135 @@
+---
+import { SITE } from '../data/site';
+
+const navLinks = [
+  { href: '#disciplines', label: 'Disciplines' },
+  { href: '#field-log', label: 'Field Log' },
+  { href: '#offers', label: 'Offers' },
+  { href: '#lab', label: 'Lab' },
+  { href: '#principal', label: 'Principal' },
+];
+---
+
+<header
+  class="sticky top-0 z-40 h-16 border-b border-border-dark bg-void/95 backdrop-blur-sm"
+  data-section-header
+>
+  <div class="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-4 px-5 md:px-6">
+    <a
+      href="#top"
+      class="inline-flex min-h-11 items-center gap-3 text-ink-dark transition-colors hover:text-oxide"
+      aria-label="L⁰ Labs — Return to top"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 120 120"
+        width="30"
+        height="30"
+        aria-hidden="true"
+        class="shrink-0"
+      >
+        <path d="M18 18 H34 V86 H74 V102 H18 Z" fill="currentColor" />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M90 18 C97.732 18 104 24.268 104 32 V48 C104 55.732 97.732 62 90 62 C82.268 62 76 55.732 76 48 V32 C76 24.268 82.268 18 90 18 Z M90 25.5 C86.41 25.5 83.5 28.41 83.5 32 V48 C83.5 51.59 86.41 54.5 90 54.5 C93.59 54.5 96.5 51.59 96.5 48 V32 C96.5 28.41 93.59 25.5 90 25.5 Z"
+          fill="#D06B4D"
+        />
+      </svg>
+      <span class="font-sans text-sm font-semibold tracking-[0.14em] uppercase">
+        LEVEL0 LABS
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-7 lg:flex">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="inline-flex min-h-11 items-center text-sm text-ink-dark-muted transition-colors hover:text-ink-dark"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        data-cmd-open
+        class="btn-hardware hidden min-h-11 items-center gap-1.5 rounded-[2px] border border-border-dark bg-graphite px-3 font-mono text-[11px] tracking-[0.08em] text-ink-dark-muted hover:border-border-dark-strong hover:text-ink-dark md:inline-flex"
+        aria-label="Open L⁰ command palette"
+        title="Command Palette (Ctrl+K or /)"
+      >
+        <span class="tnum">⌘K</span>
+      </button>
+
+      <button
+        type="button"
+        data-inspect-toggle
+        aria-pressed="false"
+        class="btn-hardware hidden min-h-11 items-center rounded-[2px] border border-border-dark-strong bg-graphite px-3 font-mono text-[11px] tracking-[0.08em] text-ink-dark hover:border-oxide hover:text-oxide sm:inline-flex"
+        title="Toggle X-Ray Blueprint & Telemetry HUD (Shift+X)"
+      >
+        [ INSPECT L⁰ ]
+      </button>
+
+      <a
+        href="#briefing"
+        class="btn-hardware inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-[2px] bg-oxide px-4 font-mono text-xs font-medium tracking-[0.06em] uppercase text-ink-light hover:bg-oxide-hover"
+      >
+        {SITE.primaryCta}
+      </a>
+
+      <button
+        type="button"
+        data-mobile-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+        class="btn-hardware inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border-dark bg-graphite font-mono text-xs text-ink-dark lg:hidden"
+      >
+        MENU
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav"
+    hidden
+    class="border-b border-border-dark bg-graphite px-5 py-4 lg:hidden"
+  >
+    <nav aria-label="Mobile Primary" class="flex flex-col gap-1">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-mobile-nav-link
+            class="flex min-h-11 items-center border-b border-border-dark/60 py-2 font-mono text-xs tracking-[0.08em] uppercase text-ink-dark hover:text-oxide"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <div class="mt-3 flex gap-2">
+        <button
+          type="button"
+          data-inspect-toggle
+          aria-pressed="false"
+          class="btn-hardware flex min-h-11 flex-1 items-center justify-center rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-[11px] tracking-[0.08em] text-ink-dark"
+        >
+          [ INSPECT L⁰ ]
+        </button>
+        <button
+          type="button"
+          data-cmd-open
+          class="btn-hardware flex min-h-11 flex-1 items-center justify-center rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-[11px] tracking-[0.08em] text-ink-dark-muted"
+        >
+          COMMAND (/)
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

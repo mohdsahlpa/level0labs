@@ -1,0 +1,176 @@
+---
+import { CAPACITY, DISCIPLINES, FAQS, FIELD_LOG, OFFERS, SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonicalPath = '/',
+} = Astro.props;
+
+const normalizedPath =
+  canonicalPath === '/' ? '/' : `/${canonicalPath.replace(/^\/+|\/+$/g, '')}`;
+const canonicalUrl =
+  normalizedPath === '/' ? `${SITE.url}/` : `${SITE.url}${normalizedPath}`;
+const ogImageUrl = `${SITE.url}/og-image.png`;
+
+// Single-source connected JSON-LD Knowledge Graph (SEO + AEO + GEO)
+const jsonLdGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['ProfessionalService', 'Organization'],
+      '@id': `${SITE.url}/#org`,
+      name: SITE.name,
+      alternateName: SITE.legalName,
+      url: SITE.url,
+      logo: `${SITE.url}/favicon.svg`,
+      image: ogImageUrl,
+      slogan: SITE.motto,
+      description: SITE.description,
+      email: SITE.email,
+      founder: { '@id': `${SITE.url}/#principal` },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE.principal.city,
+        addressRegion: SITE.principal.region,
+        addressCountry: SITE.principal.country,
+      },
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Kerala, India' },
+        { '@type': 'City', name: 'Thrissur' },
+        { '@type': 'City', name: 'Coimbatore' },
+        { '@type': 'City', name: 'Chennai' },
+        { '@type': 'City', name: 'Bengaluru' },
+        { '@type': 'Place', name: 'Global Remote' },
+      ],
+      knowsAbout: DISCIPLINES.map((d) => `${d.name}: ${d.summary}`),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'L⁰ Labs Engineering Engagements',
+        itemListElement: OFFERS.map((offer) => ({
+          '@type': 'Offer',
+          name: `${offer.code} — ${offer.name}`,
+          description: offer.summary,
+          availability:
+            CAPACITY.slots.build_open > 0
+              ? 'https://schema.org/LimitedAvailability'
+              : 'https://schema.org/SoldOut',
+        })),
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#principal`,
+      name: SITE.principal.name,
+      jobTitle: SITE.principal.title,
+      worksFor: { '@id': `${SITE.url}/#org` },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE.principal.city,
+        addressRegion: SITE.principal.region,
+        addressCountry: SITE.principal.country,
+      },
+      knowsAbout: [
+        'Digital Infrastructure & Edge Web Performance',
+        'Cybersecurity Baselines & Protocol Security',
+        'Offline-First Industrial Software & QR Traceability',
+        'AutoCAD .NET Automation',
+        'Local-First WebAssembly & AI Agents',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      alternateName: SITE.legalName,
+      description: SITE.description,
+      publisher: { '@id': `${SITE.url}/#org` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE.url}/#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      about: { '@id': `${SITE.url}/#org` },
+      author: { '@id': `${SITE.url}/#principal` },
+      dateModified: CAPACITY.updated_at,
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE.url}/#field-log`,
+      name: 'L⁰ Labs Field Log — Verified Deployments & Prototypes',
+      itemListElement: FIELD_LOG.map((entry, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'CreativeWork',
+          identifier: entry.id,
+          name: entry.title,
+          description: `${entry.summary} (${entry.status})`,
+          creator: { '@id': `${SITE.url}/#org` },
+          keywords: entry.stack.join(', '),
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE.url}/#faq`,
+      mainEntity: FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={`${SITE.principal.name} — ${SITE.name}`} />
+<meta name="theme-color" content="#0E1012" />
+<meta
+  name="robots"
+  content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+/>
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="text/plain" title="L⁰ Labs LLM Reference" href="/llms.txt" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="L⁰ Labs — Zero layers. Pure signal." />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Connected JSON-LD Knowledge Graph (SEO + AEO + GEO) -->
+<script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />

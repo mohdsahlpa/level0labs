@@ -1,0 +1,236 @@
+---
+import { CAPACITY, SITE } from '../data/site';
+
+const depthNodes = [
+  { idx: '00', href: '#top', label: 'Hero' },
+  { idx: '01', href: '#disciplines', label: 'Disciplines' },
+  { idx: '02', href: '#field-log', label: 'Field Log' },
+  { idx: '03', href: '#offers', label: 'Offers' },
+  { idx: '04', href: '#lab', label: 'Lab' },
+  { idx: '05', href: '#principal', label: 'Principal' },
+  { idx: '06', href: '#briefing', label: 'Briefing' },
+];
+---
+
+<!-- 1. Right-Edge 1px Precision Scroll Coordinate Rail (Desktop) -->
+<aside
+  aria-label="Page section coordinates"
+  class="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 xl:flex"
+>
+  <div class="relative flex flex-col items-center gap-2.5 border-r border-border-dark pr-2.5 font-mono text-[10px] tnum">
+    {
+      depthNodes.map((n, i) => (
+        <a
+          href={n.href}
+          data-rail-item={n.idx}
+          aria-label={`Jump to section ${n.idx} ${n.label}`}
+          class:list={[
+            'transition-colors hover:text-oxide',
+            i === 0 ? 'text-oxide' : 'text-ink-dark-muted/60',
+          ]}
+        >
+          {n.idx}
+        </a>
+      ))
+    }
+  </div>
+</aside>
+
+<!-- 2. [ INSPECT L⁰ ] Real Browser Telemetry HUD -->
+<aside
+  data-inspect-hud
+  hidden
+  aria-live="polite"
+  aria-label="Live technical inspection telemetry"
+  class="fixed right-4 bottom-4 z-50 w-[310px] rounded-[4px] border border-oxide bg-void/95 p-4 font-mono text-[11px] text-ink-dark backdrop-blur-sm tnum"
+>
+  <div class="flex items-center justify-between border-b border-border-dark pb-2">
+    <span class="font-medium text-oxide">L⁰ // X-RAY TELEMETRY</span>
+    <button
+      type="button"
+      data-inspect-close
+      class="text-ink-dark-muted hover:text-ink-dark"
+      aria-label="Close inspection HUD"
+    >
+      [ESC]
+    </button>
+  </div>
+  <dl class="mt-2.5 grid grid-cols-2 gap-y-1.5 text-[11px]">
+    <dt class="text-ink-dark-muted">TRANSFER</dt>
+    <dd data-hud-transfer class="text-right text-ink-dark">measuring...</dd>
+    <dt class="text-ink-dark-muted">DOM READY</dt>
+    <dd data-hud-dom class="text-right text-ink-dark">measuring...</dd>
+    <dt class="text-ink-dark-muted">COOKIES</dt>
+    <dd data-hud-cookies class="text-right text-status-deployed">0</dd>
+    <dt class="text-ink-dark-muted">TRACKERS</dt>
+    <dd class="text-right text-status-deployed">0</dd>
+    <dt class="text-ink-dark-muted">HEADERS</dt>
+    <dd class="text-right text-ink-dark">CSP · HSTS</dd>
+  </dl>
+  <div class="mt-2.5 border-t border-border-dark pt-2 text-[10px] text-ink-dark-muted">
+    Shortcut: Shift+X · Command Palette: Ctrl+K
+  </div>
+</aside>
+
+<!-- 3. Archival Chalk Sample BRIEF // L⁰-000 Dossier Modal (with Shift+P Polarity Flip) -->
+<div
+  data-brief-modal
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="brief-modal-title"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-void/85 p-4 backdrop-blur-xs"
+>
+  <div
+    data-brief-sheet
+    data-polarity="chalk"
+    class="max-h-[88dvh] w-full max-w-[760px] overflow-y-auto rounded-[2px] border border-border-light-strong bg-chalk p-6 text-ink-light transition-colors duration-200 md:p-9"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-current/20 pb-4 font-mono text-xs tnum">
+      <div>
+        <span class="font-medium text-oxide-light" data-brief-accent>BRIEF // L⁰-000 (SAMPLE)</span>
+        <span class="ml-3 opacity-70">ARCHIVAL DOSSIER FORMAT</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-polarity-toggle
+          class="rounded-[2px] border border-current/30 px-2.5 py-1 text-[11px] uppercase hover:border-oxide"
+          title="Flip Dark / Archival Chalk preview (Shift+P)"
+        >
+          Flip Polarity (Shift+P)
+        </button>
+        <button
+          type="button"
+          data-brief-close
+          aria-label="Close sample brief preview"
+          class="rounded-[2px] border border-current/30 px-2.5 py-1 text-[11px] uppercase hover:border-oxide"
+        >
+          Close [ESC]
+        </button>
+      </div>
+    </div>
+
+    <h3 id="brief-modal-title" class="mt-5 text-2xl font-semibold tracking-[-0.02em]">
+      Manufacturing Digital Infrastructure &amp; GBP System
+    </h3>
+    <p class="mt-1 font-mono text-xs opacity-75">
+      PREPARED FOR: EXAMPLE INDUSTRIAL CLIENT · DIRECT PRINCIPAL: {SITE.principal.name.toUpperCase()}
+    </p>
+
+    <div class="mt-6 grid grid-cols-1 gap-4 border-y border-current/20 py-4 font-mono text-xs sm:grid-cols-3 tnum">
+      <div>
+        <div class="opacity-65">ENGAGEMENT</div>
+        <div class="mt-1 font-medium">L⁰ / BUILD</div>
+      </div>
+      <div>
+        <div class="opacity-65">DELIVERY WINDOW</div>
+        <div class="mt-1 font-medium">3 Weeks Fixed</div>
+      </div>
+      <div>
+        <div class="opacity-65">HANDOFF PROOF</div>
+        <div class="mt-1 font-medium">Verification Ledger</div>
+      </div>
+    </div>
+
+    <div class="mt-5 space-y-4 text-sm leading-[1.6]">
+      <div>
+        <div class="font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-oxide-light" data-brief-accent>
+          00 // Observed Reality
+        </div>
+        <p class="mt-1 opacity-85">
+          Every brief opens with concrete measured findings (current load latency, missing
+          capability specifications, header exposure, or GBP policy status)—zero generic sales copy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="border border-current/20 p-4">
+          <div class="font-mono text-[11px] font-medium uppercase">In Scope</div>
+          <ul class="mt-2 space-y-1 text-xs opacity-85">
+            <li>• Static Cloudflare Pages build (&lt;50KB target)</li>
+            <li>• Schema SEO / AEO / GEO &amp; policy-checked GBP</li>
+            <li>• Full client ownership + Verification Ledger</li>
+          </ul>
+        </div>
+        <div class="border border-current/20 p-4">
+          <div class="font-mono text-[11px] font-medium uppercase">Out of Scope</div>
+          <ul class="mt-2 space-y-1 text-xs opacity-85">
+            <li>• Guaranteed #1 rankings or guaranteed leads</li>
+            <li>• Paid ad campaigns or social management</li>
+            <li>• Unscoped post-sign-off additions (Phase 2)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 flex items-center justify-between border-t border-current/20 pt-4 font-mono text-xs">
+      <span>Signed: {SITE.principal.name} · {SITE.principal.title}, {SITE.name}</span>
+      <span class="uppercase text-oxide-light" data-brief-accent>{SITE.motto}</span>
+    </div>
+  </div>
+</div>
+
+<!-- 4. L⁰ Command Palette (Ctrl+K / Cmd+K / /) -->
+<div
+  data-cmd-modal
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cmd-title"
+  class="fixed inset-0 z-50 flex items-start justify-center bg-void/80 px-4 pt-[14vh] backdrop-blur-xs"
+>
+  <div class="w-full max-w-[540px] overflow-hidden rounded-[4px] border border-border-dark-strong bg-graphite">
+    <div class="flex items-center justify-between border-b border-border-dark px-4 py-3">
+      <label id="cmd-title" for="cmd-input" class="font-mono text-xs text-oxide">L⁰ // CMD</label>
+      <input
+        id="cmd-input"
+        data-cmd-input
+        type="text"
+        autocomplete="off"
+        placeholder="Type command: goto, inspect, capacity, whoami, email..."
+        class="ml-3 flex-1 bg-transparent font-mono text-xs text-ink-dark placeholder:text-ink-dark-muted focus:outline-none"
+      />
+      <button
+        type="button"
+        data-cmd-close
+        class="font-mono text-[11px] text-ink-dark-muted hover:text-ink-dark"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div data-cmd-list class="divide-y divide-border-dark font-mono text-xs">
+      <button type="button" data-cmd-action="goto:#disciplines" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>goto 01 // Disciplines</span><span class="text-ink-dark-muted">#disciplines</span>
+      </button>
+      <button type="button" data-cmd-action="goto:#field-log" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>goto 02 // Field Log</span><span class="text-ink-dark-muted">#field-log</span>
+      </button>
+      <button type="button" data-cmd-action="goto:#lab" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>goto 04 // Browser-Local Lab Tool</span><span class="text-ink-dark-muted">#lab</span>
+      </button>
+      <button type="button" data-cmd-action="inspect" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>toggle [ INSPECT L⁰ ] X-Ray HUD</span><span class="text-oxide">Shift+X</span>
+      </button>
+      <button type="button" data-cmd-action="brief" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>open sample BRIEF // L⁰-000 (Chalk)</span><span class="text-ink-dark-muted">dossier</span>
+      </button>
+      <button type="button" data-cmd-action="capacity" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>cat ops/CAPACITY.json</span><span class="text-status-deployed">{CAPACITY.slots.build_open}/{CAPACITY.slots.build_max} open</span>
+      </button>
+      <button type="button" data-cmd-action="whoami" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>whoami // Signed Architecture</span><span class="text-ink-dark-muted">principal</span>
+      </button>
+      <button type="button" data-cmd-action="copy-email" class="flex w-full items-center justify-between px-4 py-3 text-left text-ink-dark hover:bg-elevated">
+        <span>copy {SITE.email}</span><span class="text-ink-dark-muted">clipboard</span>
+      </button>
+    </div>
+
+    <pre
+      data-cmd-output
+      hidden
+      class="border-t border-border-dark bg-void p-4 font-mono text-[11px] leading-[1.6] text-ink-dark whitespace-pre-wrap tnum"
+    ></pre>
+  </div>
+</div>

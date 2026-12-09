@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0E1012;
+  --color-graphite: #17191C;
+  --color-elevated: #1F2227;
+  --color-chalk: #EFECE4;
+  --color-paper: #F7F5EF;
+
+  --color-ink-dark: #EFECE4;
+  --color-ink-dark-muted: #969A94;
+  --color-ink-light: #111315;
+  --color-ink-light-muted: #525651;
+
+  --color-oxide: #D06B4D;
+  --color-oxide-hover: #DE7E60;
+  --color-oxide-light: #A8482B;
+
+  --color-border-dark: #2A2E35;
+  --color-border-dark-strong: #3E434C;
+  --color-border-light: #D8D4C9;
+  --color-border-light-strong: #B9B4A7;
+
+  --color-status-deployed: #52B088;
+  --color-status-deployed-light: #236348;
+  --color-status-prototype: #D8A14F;
+  --color-status-prototype-light: #85540F;
+  --color-status-rd: #8CA6C2;
+  --color-status-rd-light: #365678;
+  --color-status-critical: #E26D6D;
+
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-machined: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color: var(--color-ink-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-ink-dark);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-oxide);
+    color: var(--color-ink-light);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oxide);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip link: hidden off-screen until keyboard focus */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  background: var(--color-oxide);
+  color: var(--color-ink-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  border-radius: 2px;
+  transition: top 160ms var(--ease-machined);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Progressive aperture reveal: ONLY hidden when js-motion is explicitly active (crawler & no-JS safe) */
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  clip-path: inset(0 0 18% 0);
+  transition:
+    opacity 460ms var(--ease-machined),
+    transform 460ms var(--ease-machined),
+    clip-path 480ms var(--ease-machined);
+}
+
+html.js-motion [data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0% 0);
+}
+
+/* Live signal pulse dot (single motivated perpetual indicator) */
+@keyframes l0-signal-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.signal-dot {
+  animation: l0-signal-pulse 2.6s var(--ease-machined) infinite;
+}
+
+/* Tactile hardware press */
+.btn-hardware {
+  transition:
+    background-color 180ms var(--ease-machined),
+    border-color 180ms var(--ease-machined),
+    color 180ms var(--ease-machined),
+    transform 120ms var(--ease-machined);
+}
+
+.btn-hardware:active {
+  transform: scale(0.985) translateY(1px);
+}
+
+/* [ INSPECT L⁰ ] Blueprint X-Ray Overlay */
+body.l0-xray::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background-image:
+    linear-gradient(to right, rgba(208, 107, 77, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(208, 107, 77, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+body.l0-xray section,
+body.l0-xray header,
+body.l0-xray footer,
+body.l0-xray article {
+  outline: 1px dashed rgba(208, 107, 77, 0.34);
+  outline-offset: -1px;
+}
+
+/* Custom subtle dark scrollbar for horizontal Field Log track */
+.l0-track {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-dark-strong) var(--color-void);
+}
+
+.l0-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.l0-track::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+.l0-track::-webkit-scrollbar-thumb {
+  background: var(--color-border-dark-strong);
+  border-radius: 2px;
+}
+
+/* Reduced-Motion Contract (WCAG 2.2 AA / Vestibular Safety) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.js-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
