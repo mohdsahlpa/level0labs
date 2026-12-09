@@ -24,7 +24,7 @@
 - **Rule:** Never build custom software for free during pre-sales. If discovery requires real technical investigation, sell **`L⁰ / diagnostic`** first.
 
 ### Stage 02 — Fixed-Scope Build (Zero Scope Creep)
-- Cap concurrent builds strictly via `ops/CAPACITY.json` (default max: **2 active builds**).
+- Cap concurrent projects strictly via `ops/CAPACITY.json` (max: **5 active project slots**, tracked live on the site).
 - Enforce written **In-Scope / Out-of-Scope** boundaries before writing line one of code.
 - Default to **zero-ops architectures** (Astro + Cloudflare Pages for web; offline-first SQLite for field apps) so completed builds do not create 2 AM server maintenance debt.
 

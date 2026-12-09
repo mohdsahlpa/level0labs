@@ -6,13 +6,33 @@ interface Props {
 }
 
 const { variant = 'short' } = Astro.props;
+const maxSlots = Math.min(5, Math.max(1, CAPACITY.slots.build_max));
+const openSlots = Math.min(maxSlots, Math.max(0, CAPACITY.slots.build_open));
+const slotCells = Array.from({ length: maxSlots }, (_, idx) => idx < openSlots);
+
 const text =
   variant === 'sla'
     ? `${CAPACITY.display_string} · ${CAPACITY.response_sla_hours}h principal response`
-    : `${CAPACITY.slots.build_open} of ${CAPACITY.slots.build_max} build slots open · ${SITE.principal.city} / global`;
+    : `${openSlots} of ${maxSlots} project slots open · ${SITE.principal.city} / global`;
 ---
 
-<div class="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-ink-dark-muted tnum">
-  <span class="signal-dot h-1.5 w-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
+<div class="inline-flex flex-wrap items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-ink-dark-muted tnum">
+  <span class="signal-dot h-1.5 w-1.5 shrink-0 rounded-full bg-oxide" aria-hidden="true"></span>
+  <span
+    aria-hidden="true"
+    class="inline-flex items-center gap-[3px]"
+    title={`${openSlots} of ${maxSlots} concurrent project slots open`}
+  >
+    {
+      slotCells.map((isOpen) => (
+        <span
+          class:list={[
+            'h-2.5 w-1.5 rounded-[1px]',
+            isOpen ? 'bg-oxide' : 'border border-border-dark-strong bg-elevated',
+          ]}
+        />
+      ))
+    }
+  </span>
   <span>{text}</span>
 </div>

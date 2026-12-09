@@ -276,7 +276,8 @@ html.js-motion [data-reveal="visible"] {
 .mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(2) { transition-delay: 138ms; }
 .mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(3) { transition-delay: 186ms; }
 .mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(4) { transition-delay: 234ms; }
-.mobile-drawer[data-state="open"] .mobile-drawer-footer { transition-delay: 280ms; }
+.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(5) { transition-delay: 282ms; }
+.mobile-drawer[data-state="open"] .mobile-drawer-footer { transition-delay: 330ms; }
 
 body.l0-xray::before {
   content: "";

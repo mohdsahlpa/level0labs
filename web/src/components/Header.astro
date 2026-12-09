@@ -4,7 +4,7 @@ import BrandMark from './BrandMark.astro';
 import CapacityLine from './CapacityLine.astro';
 
 interface Props {
-  activePath?: '/' | '/field-log' | '/lab';
+  activePath?: '/' | '/field-log' | '/security' | '/lab';
 }
 
 const { activePath = '/' } = Astro.props;
@@ -12,8 +12,9 @@ const { activePath = '/' } = Astro.props;
 const navLinks = [
   { index: '00', href: '/', label: 'index', match: '/' },
   { index: '01', href: '/field-log', label: 'field log', match: '/field-log' },
-  { index: '02', href: '/lab', label: 'applied lab', match: '/lab' },
-  { index: '03', href: '/#about', label: 'about', match: '/#about' },
+  { index: '02', href: '/security', label: 'security', match: '/security' },
+  { index: '03', href: '/lab', label: 'applied lab', match: '/lab' },
+  { index: '04', href: '/#about', label: 'about', match: '/#about' },
 ];
 ---
 
@@ -33,7 +34,7 @@ const navLinks = [
       </span>
     </a>
 
-    <nav aria-label="primary" class="hidden h-full items-center gap-8 md:flex">
+    <nav aria-label="primary" class="hidden h-full items-center gap-5 md:flex lg:gap-7">
       {
         navLinks.map((link) => {
           const isCurrent = activePath === link.match;
@@ -42,7 +43,7 @@ const navLinks = [
               href={link.href}
               aria-current={isCurrent ? 'page' : undefined}
               class:list={[
-                'nav-item inline-flex h-full items-center gap-2 text-sm transition-colors',
+                'nav-item inline-flex h-full items-center gap-2 whitespace-nowrap text-sm transition-colors',
                 isCurrent ? 'text-ink-dark' : 'text-ink-dark-muted hover:text-ink-dark',
               ]}
             >

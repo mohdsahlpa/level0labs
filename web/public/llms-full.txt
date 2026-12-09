@@ -4,12 +4,12 @@
 
 - **entity name:** L⁰ labs (also known as level0 labs)
 - **website:** https://level0labs.com
-- **routes:** `/` (home), `/field-log` (filterable builds & prototypes), `/lab` (browser-local instruments)
+- **routes:** `/` (home), `/field-log` (filterable builds & prototypes), `/security` (security engineering & audits, public portal in ongoing development), `/lab` (browser-local instruments, suite in ongoing development)
 - **principal & founder:** sahl
 - **location:** thrissur, kerala, india
 - **service area:** thrissur, kerala, south india, and global remote direct clients / offloading agencies
 - **contact:** brief@level0labs.com
-- **execution model:** one principal engineer using ai-assisted workflows, typed schemas, and automated build verification.
+- **execution model:** one principal engineer using ai-assisted workflows, typed schemas, and automated build verification (up to 5 concurrent project slots).
 - **agency offload:** fixed-scope white-label and partner builds available for design, branding, and marketing agencies.
 - **privacy posture:** static cloudflare pages edge delivery, zero cookies, zero third-party ad/analytics trackers.
 - **last updated:** 2026-12-09

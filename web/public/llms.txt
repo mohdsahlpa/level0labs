@@ -2,12 +2,13 @@
 
 > L⁰ labs is an independent, solo-principal engineering lab operated by sahl in thrissur, kerala, india (serving direct clients and partner agencies across india and worldwide). zero layers. pure signal.
 
-L⁰ labs builds fast websites, focused landing pages, online commerce stores (shopify or custom), custom software, workflow automations, offline-first industrial apps, and security baselines. every build is scoped, engineered, and verified directly by the principal.
+L⁰ labs builds fast websites, focused landing pages, online commerce stores (shopify or custom), custom software, workflow automations, offline-first industrial apps, and security engineering & audits. every build is scoped, engineered, and verified directly by the principal (up to 5 concurrent project slots).
 
 ## primary pages
 - [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed disciplines (`00` software & automation, `01` websites & commerce, `02` industrial & field systems, `03` security & applied lab), engagement tiers, agency offload availability, faqs, and briefing intake.
 - [field log (filterable builds & prototypes)](https://level0labs.com/field-log): filterable archive across websites & commerce, software, and industrial builds (`L⁰-002`, `L⁰-001`, `L⁰-003`, `L⁰-004`) with honest lifecycle labels and verification proofs.
-- [applied lab (browser-local instruments)](https://level0labs.com/lab): working zero-login client-side crockford-32 industrial serial tag & 2x2 thermal svg label generator running with zero backend upload.
+- [security engineering & audits](https://level0labs.com/security): scoped security baselines, web/commerce/edge hardening sprints, and signed verification ledgers (public security portal in ongoing development; direct client engagements open).
+- [applied lab (browser-local instruments)](https://level0labs.com/lab): working zero-login client-side crockford-32 industrial serial tag & 2x2 thermal svg label generator running with zero backend upload (instrument suite in ongoing development).
 
 ## optional
 - [complete machine-readable reference](https://level0labs.com/llms-full.txt): full structured overview of disciplines, offers, field log records, and faqs.

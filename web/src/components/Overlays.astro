@@ -192,7 +192,7 @@ const depthNodes = [
         data-cmd-input
         type="text"
         autocomplete="off"
-        placeholder="type: home, field log, lab, inspect, capacity, whoami..."
+        placeholder="type: home, field log, security, lab, inspect, capacity, whoami..."
         class="ml-3 min-h-11 flex-1 bg-transparent font-mono text-xs text-ink-dark placeholder:text-ink-dark-muted focus:outline-none"
       />
       <button
@@ -211,8 +211,11 @@ const depthNodes = [
       <button type="button" data-cmd-action="route:/field-log" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
         <span>open /field-log (full dossier archive)</span><span class="text-ink-dark-muted">route</span>
       </button>
+      <button type="button" data-cmd-action="route:/security" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
+        <span>open /security (security · ongoing dev)</span><span class="text-ink-dark-muted">route</span>
+      </button>
       <button type="button" data-cmd-action="route:/lab" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>open /lab (crockford-32 thermal tool)</span><span class="text-ink-dark-muted">route</span>
+        <span>open /lab (applied lab · ongoing dev)</span><span class="text-ink-dark-muted">route</span>
       </button>
       <button type="button" data-cmd-action="inspect" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
         <span>toggle [ inspect L⁰ ] x-ray hud</span><span class="text-oxide">shift+x</span>

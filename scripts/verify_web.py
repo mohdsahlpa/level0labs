@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L⁰ labs — 3-route built web verification gate (SEO + AEO + GEO + CSP + A11y + ADR-0002)."""
+"""L⁰ labs — 4-route built web verification gate (SEO + AEO + GEO + CSP + A11y + ADR-0002)."""
 
 from __future__ import annotations
 
@@ -14,12 +14,14 @@ DIST = ROOT / "web" / "dist"
 ROUTES = [
     ("index.html", "https://level0labs.com/", {"ProfessionalService", "Person", "WebSite", "WebPage", "FAQPage"}),
     ("field-log/index.html", "https://level0labs.com/field-log", {"ProfessionalService", "CollectionPage", "ItemList", "BreadcrumbList"}),
+    ("security/index.html", "https://level0labs.com/security", {"ProfessionalService", "WebPage", "Service", "BreadcrumbList"}),
     ("lab/index.html", "https://level0labs.com/lab", {"ProfessionalService", "WebPage", "WebApplication", "BreadcrumbList"}),
 ]
 
 REQUIRED_DIST_FILES = [
     "index.html",
     "field-log/index.html",
+    "security/index.html",
     "lab/index.html",
     "_headers",
     "robots.txt",
@@ -150,12 +152,17 @@ def check_geo_and_sitemap(errors: list[str]) -> None:
     sitemap = (DIST / "sitemap-0.xml").read_text(encoding="utf-8")
 
     geo_errors: list[str] = []
-    if not llms.startswith("# ") or "/field-log" not in llms or "/lab" not in llms:
-        geo_errors.append("llms.txt missing spec header or /field-log, /lab links")
+    if not llms.startswith("# ") or "/field-log" not in llms or "/security" not in llms or "/lab" not in llms:
+        geo_errors.append("llms.txt missing spec header or /field-log, /security, /lab links")
     for required_id in ("L⁰-001", "L⁰-002", "L⁰-003", "L⁰-004"):
         if required_id not in llms_full:
             geo_errors.append(f"llms-full.txt missing field log entry: {required_id}")
-    for expected_url in ("https://level0labs.com/", "https://level0labs.com/field-log", "https://level0labs.com/lab"):
+    for expected_url in (
+        "https://level0labs.com/",
+        "https://level0labs.com/field-log",
+        "https://level0labs.com/security",
+        "https://level0labs.com/lab",
+    ):
         if expected_url not in sitemap:
             geo_errors.append(f"sitemap-0.xml missing route: {expected_url}")
 
@@ -185,7 +192,7 @@ def check_lowercase_rule(errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
-    print("L⁰ labs // built web verification gate (3 routes)")
+    print("L⁰ labs // built web verification gate (4 routes)")
     print("=" * 52)
 
     if not DIST.exists():
@@ -214,7 +221,7 @@ def main() -> int:
             print(f"  - {err}")
         return 1
 
-    print("[ALL PASS] L⁰ labs 3-route web build verified for production deploy.")
+    print("[ALL PASS] L⁰ labs 4-route web build verified for production deploy.")
     return 0
 
 

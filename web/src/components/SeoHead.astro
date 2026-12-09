@@ -5,7 +5,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
-  pageKind?: 'home' | 'field-log' | 'lab';
+  pageKind?: 'home' | 'field-log' | 'security' | 'lab';
 }
 
 const {
@@ -148,6 +148,28 @@ if (pageKind === 'field-log') {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
         { '@type': 'ListItem', position: 2, name: 'field log', item: `${SITE.url}/field-log` },
+      ],
+    }
+  );
+}
+
+if (pageKind === 'security') {
+  baseGraph.push(
+    {
+      '@type': 'Service',
+      '@id': `${SITE.url}/security#service`,
+      name: 'L⁰ labs security engineering & architecture baselines',
+      url: `${SITE.url}/security`,
+      serviceType: 'security engineering & hardening',
+      description:
+        'scoped software and infrastructure security baselines, web and cloudflare hardening sprints, and signed verification ledgers.',
+      provider: { '@id': `${SITE.url}/#org` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'security', item: `${SITE.url}/security` },
       ],
     }
   );

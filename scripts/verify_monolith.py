@@ -51,6 +51,7 @@ REQUIRED_FILES = [
     "web/public/og-image.png",
     "web/src/pages/index.astro",
     "web/src/pages/field-log.astro",
+    "web/src/pages/security.astro",
     "web/src/pages/lab.astro",
     "lab/README.md",
     "scripts/new_brief.py",
