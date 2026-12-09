@@ -1,0 +1,252 @@
+import Lenis from 'lenis';
+import { SITE } from '../data/site';
+
+const HEADER_OFFSET = -72;
+const LENIS_LERP = 0.085;
+const PARALLAX_FACTOR = 0.055;
+const PARALLAX_MAX_PX = 48;
+const DECODE_FRAMES = 8;
+const DECODE_INTERVAL_MS = 20;
+const MIN_NOTES_LENGTH = 10;
+
+export interface PageHandles {
+  lenis: Lenis | null;
+  rafId: number;
+  resizeObserver: ResizeObserver | null;
+  observers: IntersectionObserver[];
+  timers: Set<number>;
+}
+
+export function createPageHandles(): PageHandles {
+  return { lenis: null, rafId: 0, resizeObserver: null, observers: [], timers: new Set() };
+}
+
+export function cleanupInteractions(handles: PageHandles): void {
+  if (handles.rafId) cancelAnimationFrame(handles.rafId);
+  handles.resizeObserver?.disconnect();
+  handles.observers.forEach((io) => io.disconnect());
+  handles.timers.forEach((id) => window.clearInterval(id));
+  handles.lenis?.destroy();
+  handles.rafId = 0;
+  handles.resizeObserver = null;
+  handles.observers = [];
+  handles.timers.clear();
+  handles.lenis = null;
+}
+
+export function initSmoothScroll(handles: PageHandles, reducedMotion: boolean, isCoarse: boolean): void {
+  if (reducedMotion || isCoarse) return;
+
+  const parallaxEl = document.querySelector<HTMLElement>('[data-parallax-img]');
+  handles.lenis = new Lenis({ lerp: LENIS_LERP, smoothWheel: true, respectReducedMotion: true });
+
+  const tick = (time: number) => {
+    handles.lenis?.raf(time);
+    if (parallaxEl) {
+      const offsetY = Math.min(PARALLAX_MAX_PX, window.scrollY * PARALLAX_FACTOR);
+      parallaxEl.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.04)`;
+    }
+    handles.rafId = requestAnimationFrame(tick);
+  };
+  handles.rafId = requestAnimationFrame(tick);
+
+  handles.resizeObserver = new ResizeObserver(() => handles.lenis?.resize());
+  handles.resizeObserver.observe(document.body);
+
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href') || '';
+      const isSamePageRoot = href.startsWith('/#') && window.location.pathname === '/';
+      if (!href.startsWith('#') && !isSamePageRoot) return;
+      const hash = href.startsWith('/#') ? href.slice(1) : href;
+      if (hash.length <= 1) return;
+      const target = document.querySelector<HTMLElement>(hash);
+      if (target && handles.lenis) {
+        e.preventDefault();
+        handles.lenis.scrollTo(target, { offset: HEADER_OFFSET });
+      }
+    });
+  });
+}
+
+export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean): void {
+  const revealNodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-motion');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+            entry.target.setAttribute('data-reveal', 'visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
+    );
+    revealNodes.forEach((el) => {
+      if (el.getBoundingClientRect().top <= window.innerHeight * 1.05) {
+        el.setAttribute('data-reveal', 'visible');
+      } else {
+        io.observe(el);
+      }
+    });
+    handles.observers.push(io);
+  } else {
+    revealNodes.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+  }
+
+  const sections = document.querySelectorAll<HTMLElement>('[data-depth-index]');
+  const railItems = document.querySelectorAll<HTMLElement>('[data-rail-item]');
+  if (!sections.length || !railItems.length || !('IntersectionObserver' in window)) return;
+
+  const railIo = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const activeIdx = entry.target.getAttribute('data-depth-index');
+        railItems.forEach((item) => {
+          const isActive = item.getAttribute('data-rail-item') === activeIdx;
+          item.classList.toggle('text-oxide', isActive);
+          item.classList.toggle('text-ink-dark-muted', !isActive);
+        });
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px' }
+  );
+  sections.forEach((sec) => railIo.observe(sec));
+  handles.observers.push(railIo);
+}
+
+export function initCrosshair(reducedMotion: boolean, isCoarse: boolean): void {
+  const field = document.querySelector<HTMLElement>('[data-crosshair-field]');
+  if (!field || reducedMotion || isCoarse) return;
+
+  const xBar = field.querySelector<HTMLElement>('[data-crosshair-x]');
+  const yBar = field.querySelector<HTMLElement>('[data-crosshair-y]');
+  const readout = field.querySelector<HTMLElement>('[data-crosshair-readout]');
+  let pending = false;
+  let lx = 0;
+  let ly = 0;
+
+  field.addEventListener('pointermove', (e) => {
+    const rect = field.getBoundingClientRect();
+    lx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+    ly = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      if (xBar) xBar.style.transform = `translate3d(${lx.toFixed(1)}px, 0, 0)`;
+      if (yBar) yBar.style.transform = `translate3d(0, ${ly.toFixed(1)}px, 0)`;
+      if (readout) {
+        readout.textContent = `x:${String(Math.round(lx)).padStart(4, '0')} · y:${String(Math.round(ly)).padStart(4, '0')}`;
+      }
+      pending = false;
+    });
+  });
+}
+
+export function initDisciplinesAndDecode(handles: PageHandles, reducedMotion: boolean): void {
+  const triggers = document.querySelectorAll<HTMLButtonElement>('[data-discipline-trigger]');
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      triggers.forEach((other) => {
+        const panelId = other.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        const icon = other.querySelector<HTMLElement>('[data-discipline-icon]');
+        const shouldOpen = other === btn ? !expanded : false;
+        other.setAttribute('aria-expanded', String(shouldOpen));
+        if (panel) panel.hidden = !shouldOpen;
+        if (icon) icon.textContent = shouldOpen ? '−' : '+';
+      });
+    });
+  });
+
+  if (reducedMotion) return;
+  const activeTimers = new WeakMap<HTMLElement, number>();
+  const chars = '0123456789abcdef-';
+
+  document.querySelectorAll<HTMLElement>('[data-decode]').forEach((el) => {
+    const target = el.getAttribute('data-decode') || el.textContent || '';
+    el.addEventListener('mouseenter', () => {
+      const prev = activeTimers.get(el);
+      if (prev) {
+        window.clearInterval(prev);
+        handles.timers.delete(prev);
+      }
+      let frame = 0;
+      const timerId = window.setInterval(() => {
+        frame++;
+        el.textContent = target
+          .split('')
+          .map((ch, idx) =>
+            idx < Math.floor((frame / DECODE_FRAMES) * target.length)
+              ? ch
+              : chars[(frame + idx * 3) % chars.length]
+          )
+          .join('');
+        if (frame >= DECODE_FRAMES) {
+          el.textContent = target;
+          window.clearInterval(timerId);
+          handles.timers.delete(timerId);
+          activeTimers.delete(el);
+        }
+      }, DECODE_INTERVAL_MS);
+      activeTimers.set(el, timerId);
+      handles.timers.add(timerId);
+    });
+  });
+}
+
+export function initBriefingForm(): void {
+  const form = document.querySelector<HTMLFormElement>('[data-briefing-form]');
+  const status = document.querySelector<HTMLElement>('[data-briefing-status]');
+  if (!form || !status) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const sender = String(data.get('sender') || '').trim();
+    const contact = String(data.get('contact') || '').trim();
+    const notes = String(data.get('notes') || '').trim();
+
+    const checks: Array<[string, string]> = [
+      ['sender', sender ? '' : 'enter your name & organization.'],
+      ['contact', contact ? '' : 'enter an email or whatsapp number.'],
+      ['notes', notes.length >= MIN_NOTES_LENGTH ? '' : `share a short note (${MIN_NOTES_LENGTH}+ characters).`],
+    ];
+
+    let firstInvalid: HTMLElement | null = null;
+    for (const [name, errorMsg] of checks) {
+      const input = form.elements.namedItem(name) as HTMLElement | null;
+      const errEl = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (errEl) errEl.textContent = errorMsg;
+      if (input) input.setAttribute('aria-invalid', String(Boolean(errorMsg)));
+      if (errorMsg && !firstInvalid) firstInvalid = input;
+    }
+
+    if (firstInvalid) {
+      status.hidden = true;
+      firstInvalid.focus();
+      return;
+    }
+
+    const subject = encodeURIComponent(`L⁰ briefing // ${sender.toLowerCase()}`);
+    const body = encodeURIComponent(`from: ${sender}\nreply via: ${contact}\n\nscope:\n${notes}`);
+    const mailtoHref = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+
+    const link = document.createElement('a');
+    link.href = mailtoHref;
+    link.className = 'underline';
+    link.textContent = `email ${SITE.email} directly`;
+
+    status.replaceChildren(
+      document.createTextNode('[brief ready] opening your mail client. if it did not open, '),
+      link,
+      document.createTextNode('.')
+    );
+    status.hidden = false;
+    window.location.href = mailtoHref;
+  });
+}

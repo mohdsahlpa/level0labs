@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""L⁰ Labs — Built Web Verification Gate (Multi-Route SEO + AEO + GEO + CSP + A11y + ADR-0002).
-
-Audits all 3 static routes under web/dist/ after `npm run build`:
-- dist/index.html (/)
-- dist/field-log/index.html (/field-log)
-- dist/lab/index.html (/lab)
-"""
+"""L⁰ labs — 3-route built web verification gate (SEO + AEO + GEO + CSP + A11y + ADR-0002)."""
 
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 from pathlib import Path
@@ -22,10 +17,174 @@ ROUTES = [
     ("lab/index.html", "https://level0labs.com/lab", {"ProfessionalService", "WebPage", "WebApplication", "BreadcrumbList"}),
 ]
 
+REQUIRED_DIST_FILES = [
+    "index.html",
+    "field-log/index.html",
+    "lab/index.html",
+    "_headers",
+    "robots.txt",
+    "llms.txt",
+    "llms-full.txt",
+    "sitemap-index.xml",
+    "sitemap-0.xml",
+    "favicon.svg",
+    "og-image.png",
+]
+
+FORBIDDEN_EXTERNAL = [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "googletagmanager.com",
+    "google-analytics.com",
+    "connect.facebook.net",
+]
+
+REQUIRED_HEADERS = [
+    "Strict-Transport-Security:",
+    "X-Frame-Options:",
+    "X-Content-Type-Options:",
+    "Cross-Origin-Opener-Policy:",
+    "Cross-Origin-Resource-Policy:",
+    "Content-Security-Policy:",
+    "script-src 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "form-action 'self'",
+    "X-L0-Signal:",
+    "/_astro/*",
+    "immutable",
+]
+
+
+def audit_route(rel_path: str, expected_canon: str, needed_types: set[str], errors: list[str]) -> None:
+    file_path = DIST / rel_path
+    if not file_path.exists():
+        return
+
+    route_errors: list[str] = []
+    raw_html = file_path.read_text(encoding="utf-8")
+    unescaped_html = html_lib.unescape(raw_html)
+    size_kb = len(raw_html.encode("utf-8")) / 1024.0
+
+    title_m = re.search(r"<title>(.*?)</title>", raw_html, re.S)
+    desc_m = re.search(r'<meta\s+name="description"\s+content="([^"]+)"', raw_html)
+    canon_m = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', raw_html)
+    og_m = re.search(r'<meta\s+property="og:image"\s+content="([^"]+)"', raw_html)
+
+    if not title_m or len(title_m.group(1).strip()) < 20:
+        route_errors.append(f"[{rel_path}] missing or short <title>")
+    if not desc_m or not (100 <= len(desc_m.group(1)) <= 175):
+        route_errors.append(f"[{rel_path}] meta description out of range (100-175 chars)")
+    if not canon_m or canon_m.group(1) != expected_canon:
+        route_errors.append(f"[{rel_path}] canonical mismatch: {canon_m.group(1) if canon_m else None}")
+    if not og_m or not og_m.group(1).endswith("/og-image.png"):
+        route_errors.append(f"[{rel_path}] missing PNG og:image")
+
+    ld_blocks = re.findall(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>', raw_html, re.S)
+    if not ld_blocks:
+        route_errors.append(f"[{rel_path}] missing JSON-LD block")
+    else:
+        payload = json.loads(ld_blocks[0])
+        found_types: set[str] = set()
+        faq_questions: list[str] = []
+        for node in payload.get("@graph", []):
+            node_type = node.get("@type")
+            if isinstance(node_type, list):
+                found_types.update(node_type)
+            elif isinstance(node_type, str):
+                found_types.add(node_type)
+            if node_type == "FAQPage":
+                faq_questions = [q.get("name", "") for q in node.get("mainEntity", [])]
+
+        missing_types = needed_types - found_types
+        if missing_types:
+            route_errors.append(f"[{rel_path}] JSON-LD missing schema types: {sorted(missing_types)}")
+        if "FAQPage" in needed_types:
+            missing_visible = [q for q in faq_questions if q not in unescaped_html]
+            if not faq_questions or missing_visible:
+                route_errors.append(f"[{rel_path}] FAQ JSON-LD vs visible HTML mismatch: {missing_visible}")
+
+    leaked = [dom for dom in FORBIDDEN_EXTERNAL if dom in raw_html]
+    if leaked:
+        route_errors.append(f"[{rel_path}] external tracker/font URLs leaked: {leaked}")
+
+    if re.search(r"\son(?:click|change|input|submit|keydown)\s*=", raw_html, re.I):
+        route_errors.append(f"[{rel_path}] inline JS event handler violates script-src 'self'")
+    if re.search(r'href\s*=\s*"javascript:', raw_html, re.I):
+        route_errors.append(f"[{rel_path}] javascript: URI detected")
+
+    inline_scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", raw_html, re.S | re.I)
+    for attrs, body in inline_scripts:
+        is_ld = 'application/ld+json' in attrs
+        has_src = bool(re.search(r"\bsrc=", attrs, re.I))
+        if not is_ld and not has_src and body.strip():
+            route_errors.append(f"[{rel_path}] unexpected inline executable <script> tag")
+
+    if len(re.findall(r"<h1[\s>]", raw_html, re.I)) != 1:
+        route_errors.append(f"[{rel_path}] expected exactly 1 <h1>")
+    if 'class="skip-link"' not in raw_html or '<main id="main"' not in raw_html:
+        route_errors.append(f"[{rel_path}] missing skip-link or <main id=\"main\">")
+    imgs = re.findall(r"<img\b[^>]*>", raw_html, re.I)
+    if any(not re.search(r'\balt="[^"]+"', im) for im in imgs):
+        route_errors.append(f"[{rel_path}] image missing descriptive alt text")
+
+    if route_errors:
+        errors.extend(route_errors)
+        print(f"[FAIL] {rel_path:<22} ({len(route_errors)} error(s))")
+    else:
+        print(f"[PASS] {rel_path:<22} ({size_kb:4.1f} kb · canonical + JSON-LD + CSP + a11y)")
+
+
+def check_headers(errors: list[str]) -> None:
+    headers_text = (DIST / "_headers").read_text(encoding="utf-8")
+    missing = [hdr for hdr in REQUIRED_HEADERS if hdr not in headers_text]
+    if missing:
+        errors.extend(f"Cloudflare _headers missing directive: {h}" for h in missing)
+    else:
+        print("[PASS] cloudflare _headers security, signature & immutable cache directives")
+
+
+def check_geo_and_sitemap(errors: list[str]) -> None:
+    llms = (DIST / "llms.txt").read_text(encoding="utf-8")
+    llms_full = (DIST / "llms-full.txt").read_text(encoding="utf-8")
+    sitemap = (DIST / "sitemap-0.xml").read_text(encoding="utf-8")
+
+    geo_errors: list[str] = []
+    if not llms.startswith("# ") or "/field-log" not in llms or "/lab" not in llms:
+        geo_errors.append("llms.txt missing spec header or /field-log, /lab links")
+    for required_id in ("L⁰-001", "L⁰-002", "L⁰-003", "L⁰-004"):
+        if required_id not in llms_full:
+            geo_errors.append(f"llms-full.txt missing field log entry: {required_id}")
+    for expected_url in ("https://level0labs.com/", "https://level0labs.com/field-log", "https://level0labs.com/lab"):
+        if expected_url not in sitemap:
+            geo_errors.append(f"sitemap-0.xml missing route: {expected_url}")
+
+    if geo_errors:
+        errors.extend(geo_errors)
+    else:
+        print("[PASS] /llms.txt, /llms-full.txt (4 field log records) & sitemap-0.xml verified")
+
+
+def check_lowercase_rule(errors: list[str]) -> None:
+    targets = (
+        list((ROOT / "web" / "src").rglob("*.astro"))
+        + list((ROOT / "web" / "src").rglob("*.css"))
+        + list((ROOT / "web" / "src").rglob("*.ts"))
+        + list((ROOT / "templates").glob("*.html"))
+    )
+    hits: list[str] = []
+    for path in targets:
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"text-transform\s*:\s*uppercase|class\s*=\s*\"[^\"]*\buppercase\b", text):
+            hits.append(str(path.relative_to(ROOT)))
+    if hits:
+        errors.append(f"ADR-0002 violation — CSS uppercase found in: {hits}")
+    else:
+        print("[PASS] ADR-0002 lowercase brand casing (0 CSS uppercase transforms)")
+
 
 def main() -> int:
     errors: list[str] = []
-
     print("L⁰ labs // built web verification gate (3 routes)")
     print("=" * 52)
 
@@ -33,141 +192,26 @@ def main() -> int:
         print("[FAIL] web/dist does not exist. Run `npm run build` inside web/ first.")
         return 1
 
-    # 1. Core global artifacts
-    required_outputs = [
-        "index.html",
-        "field-log/index.html",
-        "lab/index.html",
-        "_headers",
-        "robots.txt",
-        "llms.txt",
-        "llms-full.txt",
-        "sitemap-index.xml",
-        "favicon.svg",
-        "og-image.png",
-    ]
-    missing = [f for f in required_outputs if not (DIST / f).exists()]
+    missing = [f for f in REQUIRED_DIST_FILES if not (DIST / f).exists()]
     if missing:
-        for m in missing:
-            errors.append(f"Missing built artifact in dist/: {m}")
+        errors.extend(f"missing built artifact in dist/: {m}" for m in missing)
     else:
-        print(f"[PASS] Dist artifacts ({len(required_outputs)}/{len(required_outputs)} present)")
-
-    # 2. Per-route SEO, JSON-LD, CSP, Zero-Tracker, and A11y checks
-    forbidden_external = [
-        "fonts.googleapis.com",
-        "fonts.gstatic.com",
-        "googletagmanager.com",
-        "google-analytics.com",
-        "connect.facebook.net",
-    ]
+        print(f"[PASS] dist artifacts ({len(REQUIRED_DIST_FILES)}/{len(REQUIRED_DIST_FILES)} present)")
 
     for rel_path, expected_canon, needed_types in ROUTES:
-        file_path = DIST / rel_path
-        if not file_path.exists():
-            continue
-        html = file_path.read_text(encoding="utf-8")
-        size_kb = len(html.encode("utf-8")) / 1024.0
+        audit_route(rel_path, expected_canon, needed_types, errors)
 
-        title_match = re.search(r"<title>(.*?)</title>", html, re.S)
-        desc_match = re.search(r'<meta\s+name="description"\s+content="([^"]+)"', html)
-        canon_match = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', html)
-        og_img_match = re.search(r'<meta\s+property="og:image"\s+content="([^"]+)"', html)
-
-        if not title_match or len(title_match.group(1).strip()) < 20:
-            errors.append(f"[{rel_path}] Missing or short <title>")
-        if not desc_match or not (100 <= len(desc_match.group(1)) <= 175):
-            errors.append(f"[{rel_path}] Meta description out of range (100-175 chars)")
-        if not canon_match or canon_match.group(1) != expected_canon:
-            errors.append(f"[{rel_path}] Canonical mismatch: got {canon_match.group(1) if canon_match else None}, expected {expected_canon}")
-        if not og_img_match or not og_img_match.group(1).endswith("/og-image.png"):
-            errors.append(f"[{rel_path}] Missing PNG og:image")
-
-        # JSON-LD check
-        ld_matches = re.findall(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)
-        if not ld_matches:
-            errors.append(f"[{rel_path}] Missing JSON-LD block")
-        else:
-            payload = json.loads(ld_matches[0])
-            graph = payload.get("@graph", [])
-            found_types: set[str] = set()
-            faq_questions: list[str] = []
-            for node in graph:
-                t = node.get("@type")
-                if isinstance(t, list):
-                    found_types.update(t)
-                elif isinstance(t, str):
-                    found_types.add(t)
-                if t == "FAQPage":
-                    faq_questions = [q.get("name", "") for q in node.get("mainEntity", [])]
-
-            missing_types = needed_types - found_types
-            if missing_types:
-                errors.append(f"[{rel_path}] JSON-LD missing schema types: {sorted(missing_types)}")
-            if "FAQPage" in needed_types:
-                missing_visible = [q for q in faq_questions if q not in html]
-                if not faq_questions or missing_visible:
-                    errors.append(f"[{rel_path}] FAQ JSON-LD vs visible HTML mismatch: {missing_visible}")
-
-        # Zero-tracker & strict CSP
-        leaked = [dom for dom in forbidden_external if dom in html]
-        if leaked:
-            errors.append(f"[{rel_path}] External tracker/font URLs leaked: {leaked}")
-
-        inline_handlers = re.findall(r"\son(?:click|change|input|submit|keydown)\s*=", html, re.I)
-        if inline_handlers:
-            errors.append(f"[{rel_path}] Inline JS handlers violate script-src 'self': {inline_handlers}")
-
-        # Accessibility landmarks
-        h1_count = len(re.findall(r"<h1[\s>]", html, re.I))
-        if h1_count != 1:
-            errors.append(f"[{rel_path}] Expected 1 <h1>, found {h1_count}")
-        if 'class="skip-link"' not in html or '<main id="main"' not in html:
-            errors.append(f"[{rel_path}] Missing skip-link or <main id=\"main\">")
-        imgs = re.findall(r"<img\b[^>]*>", html, re.I)
-        if any(not re.search(r'\balt="[^"]+"', im) for im in imgs):
-            errors.append(f"[{rel_path}] Image missing descriptive alt text")
-
-        print(f"[PASS] {rel_path:<22} ({size_kb:4.1f} KB · canonical + JSON-LD + CSP + a11y)")
-
-    # 3. Cloudflare _headers
-    headers_text = (DIST / "_headers").read_text(encoding="utf-8")
-    for required_hdr in [
-        "Strict-Transport-Security:",
-        "Content-Security-Policy:",
-        "script-src 'self'",
-        "X-L0-Signal:",
-        "/_astro/*",
-        "immutable",
-    ]:
-        if required_hdr not in headers_text:
-            errors.append(f"Cloudflare _headers missing directive: {required_hdr}")
-    print("[PASS] Cloudflare _headers security, signature & immutable cache directives")
-
-    # 4. llms.txt & sitemap-0.xml route presence
-    llms_text = (DIST / "llms.txt").read_text(encoding="utf-8")
-    if not llms_text.startswith("# ") or "/field-log" not in llms_text or "/lab" not in llms_text:
-        errors.append("llms.txt missing spec header or /field-log, /lab routes")
-    else:
-        print("[PASS] /llms.txt & /llms-full.txt 3-route GEO spec verified")
-
-    # 5. ADR-0002 Strict Lowercase Brand Rule (zero CSS uppercase in web/src/)
-    src_dir = ROOT / "web" / "src"
-    uppercase_hits: list[str] = []
-    for src_file in list(src_dir.rglob("*.astro")) + list(src_dir.rglob("*.css")):
-        content = src_file.read_text(encoding="utf-8")
-        if re.search(r"text-transform\s*:\s*uppercase|\buppercase\b", content):
-            uppercase_hits.append(str(src_file.relative_to(ROOT)))
-    if uppercase_hits:
-        errors.append(f"ADR-0002 violation — CSS uppercase found in: {uppercase_hits}")
-    else:
-        print("[PASS] ADR-0002 lowercase brand casing (0 CSS uppercase transforms in web/src/)")
+    if (DIST / "_headers").exists():
+        check_headers(errors)
+    if (DIST / "llms.txt").exists() and (DIST / "llms-full.txt").exists() and (DIST / "sitemap-0.xml").exists():
+        check_geo_and_sitemap(errors)
+    check_lowercase_rule(errors)
 
     print("=" * 52)
     if errors:
         print(f"[FAIL] {len(errors)} issue(s) found:")
-        for e in errors:
-            print(f"  - {e}")
+        for err in errors:
+            print(f"  - {err}")
         return 1
 
     print("[ALL PASS] L⁰ labs 3-route web build verified for production deploy.")

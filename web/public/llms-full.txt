@@ -1,4 +1,4 @@
-# L⁰ labs (level0 labs) — complete machine-readable reference
+# L⁰ labs (level0 labs) · complete machine-readable reference
 
 > zero layers. pure signal. diagnose the core. engineer the system. verify the proof.
 
@@ -9,7 +9,7 @@
 - **location:** thrissur, kerala, india
 - **service area:** thrissur, kerala, south india, and global remote b2b / agency partnerships
 - **contact:** brief@level0labs.com
-- **execution model:** one principal engineer amplified by custom ai-assisted engineering workflows, strict workspace contracts, and deterministic verification scripts.
+- **execution model:** one principal engineer using ai-assisted workflows, typed schemas, and automated build verification.
 - **privacy posture:** static cloudflare pages edge delivery, zero cookies, zero third-party ad/analytics trackers.
 - **last updated:** 2026-12-09
 
@@ -18,40 +18,49 @@
 ## 00 / zero-indexed disciplines
 
 ### 00 / software & automation (`active`)
-end-to-end custom software across web, desktop, mobile, and backend pipelines — internal operations apps, api integrations, ai-assisted workflow automations, deterministic data pipelines, and local agent systems delivered fast by one principal.
+custom web, desktop, mobile, and backend software built around real operational workflows, apis, and internal automation.
 
 ### 01 / industrial & field systems (`active`)
 offline-first shop-floor software (flutter/android + local sqlite), crockford base32 qr serial traceability, direct thermal label printing (tsc/zebra), high-contrast gloved-hand industrial ux, and c#/.net autocad automation plugins.
 
 ### 02 / security & hardening (`active`)
-scoped software and infrastructure security baselines, csp/hsts/tls header hardening, access boundary and deployment exposure reviews, and reproducible client-owned verification ledgers.
+scoped software and infrastructure security baselines, csp/hsts/tls header hardening, access boundary and deployment exposure reviews, and client-owned verification ledgers.
 
 ### 03 / digital platforms & lab (`active`)
 high-craft commercial web platforms, live conversion calculators, cloudflare pages static-edge builds, technical seo/aeo/geo, policy-compliant google business profile setup, and browser-native webassembly utilities.
 
 ---
 
-## 01 / productized engagement containers
+## 01 / field log (verified deployments & prototypes)
 
-1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection of software, workflow bottlenecks, security exposure, or digital presence. delivered as an archival chalk brief (`brief // L⁰-xxx`).
-2. **L⁰ / build (1–4 weeks · fixed scope):** fast end-to-end engineering executed directly by the principal via ai-assisted workflows. closed with full client ownership transfer and a signed verification ledger.
-3. **L⁰ / retainer (monthly · capped at 2–3 clients):** ongoing principal engineering and automation partner for completed build clients.
+- **L⁰-001 · offline-first steel forging qr traceability** (`01 / industrial & field systems`, `[field prototype]`): offline android material tracking and 2x2-inch thermal label pipeline built for spotty factory wi-fi and gloved operators. stack: flutter, sqlite, crockford-32 qr, tsc / zebra print.
+- **L⁰-002 · live bullion rate & bilingual conversion system** (`03 / digital platforms & lab`, `[deployed]`): conversion-focused bullion and pledged-gold platform combining instant rate calculators, bilingual en/malayalam clarity, and structured whatsapp rate-locks. stack: cloudflare pages, live rate estimators, seo / geo / aeo, whatsapp funnel.
+- **L⁰-003 · generative floor-plan autocad .net plugin** (`01 / industrial & field systems`, `[prototype]`): native autocad plugin reading closed plot-boundary polylines and generating structured room layouts directly as editable cad entities. stack: c#, .net 8 / net48, autocad .net api, wpf mvvm.
+- **L⁰-004 · browser-native wasm data & local onnx voice engines** (`00 / software & automation`, `[internal r&d]`): zero-backend browser data wrangling using duckdb-wasm/opfs alongside a local python voice agent powered by onnx runtime and piper tts. stack: duckdb-wasm, opfs, onnx runtime, piper tts, litestar.
 
 ---
 
-## 02 / frequently asked questions
+## 02 / productized engagement containers
+
+1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection of your software, operational bottleneck, security posture, or digital presence before committing to a build. delivered as an archival chalk brief (`brief // L⁰-xxx`).
+2. **L⁰ / build (1–4 weeks · fixed scope):** fixed-scope engineering for custom apps, internal automations, industrial tools, security hardening, or commercial web platforms. closed with full client ownership and a signed verification ledger.
+3. **L⁰ / retainer (monthly · capped at 2–3 clients):** ongoing engineering support for completed build clients: new automations, feature work, security hygiene, and direct principal access.
+
+---
+
+## 03 / frequently asked questions
 
 **q: what types of software and solutions does L⁰ labs build?**
-a: L⁰ labs engineers custom software across the full stack: internal business applications, ai-assisted workflow automations, offline-first mobile and industrial tools, desktop/cad plugins, security hardening sprints, browser-local wasm utilities, and high-craft commercial web platforms.
+a: L⁰ labs builds custom software across the full stack: internal business applications, ai-assisted workflow automations, offline-first mobile and industrial tools, desktop and cad plugins, security hardening sprints, browser-local wasm utilities, and commercial web platforms.
 
 **q: how does one solo principal deliver polished software quickly?**
-a: by eliminating agency middle-layers and combining principal-level systems architecture with custom ai-assisted engineering workflows, strict workspace contracts, and deterministic verification scripts — producing senior-grade software fast with zero handoff loss.
+a: there are no sales layers, project managers, or junior handoffs. one principal scopes the architecture, writes and tests the code with tight automation, and ships straight to your repo.
 
 **q: who owns the source code, infrastructure, and automations after delivery?**
-a: you own 100% of the source repositories, cloud/edge accounts, domains, and deployment pipelines. every engagement closes with a signed client verification ledger documenting exact outcomes and reproducible checks — with zero vendor lock-in.
+a: you own 100% of the code, cloud accounts, domains, and deployment pipelines. every build closes with a signed verification ledger listing exact changes and checks, with no vendor lock-in.
 
 **q: can L⁰ labs partner quietly with agencies or existing technical teams?**
-a: yes. L⁰ labs regularly supports founders, agencies, and b2b teams needing a dedicated principal architect to ship complex software, custom automations, or security baselines cleanly and on schedule.
+a: yes. L⁰ labs works directly alongside founders, agencies, and internal engineering teams on fixed-scope builds, automations, and security baselines.
 
 **q: where does L⁰ labs operate?**
 a: L⁰ labs is anchored in thrissur, kerala, india, working directly with manufacturers, agencies, and commercial businesses across india as well as remote b2b clients worldwide.

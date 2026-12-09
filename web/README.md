@@ -1,6 +1,6 @@
-# `web/` — L⁰ Labs Landing Page & Edge Site
+# `web/` — L⁰ labs landing page & edge site
 
-> Static-first **Astro 5 + Tailwind CSS v4** site engineered for **Cloudflare Pages** with zero cookies, zero third-party trackers, full SEO/AEO/GEO metadata, WCAG 2.2 AA accessibility, and machined motion.
+> Static-first **Astro 5 + Tailwind CSS v4** 3-route site (`/`, `/field-log`, `/lab`) engineered for **Cloudflare Pages** with zero cookies, zero third-party trackers, full SEO/AEO/GEO metadata, WCAG 2.2 AA accessibility, and modular TypeScript islands.
 
 ## Local Development
 ```powershell
@@ -22,9 +22,9 @@ python scripts/verify_web.py
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
 - **Root directory:** `web`
-- **Node version:** `20+` (verified on Node `24.22.1`)
-- **Edge headers:** Automatically applied from `public/_headers` (strict `CSP`, `HSTS`, immutable `/_astro/*` caching, and `X-L0-Signal` signature headers).
+- **Node version:** `20+`
+- **Edge headers:** Applied from `public/_headers` (strict `CSP`, `HSTS`, `COOP`, `CORP`, immutable `/_astro/*` caching, and `X-L0-Signal` headers).
 
 ## Updating Live Capacity & Contact
-- Edit `../ops/CAPACITY.json` and rebuild to update the live slot telemetry across the Hero, Briefing section, Command Palette, and JSON-LD `dateModified`.
-- Update `SITE.email` / `SITE.whatsappNumber` in `src/data/site.ts` before final production cutover.
+- Edit `../ops/CAPACITY.json` and rebuild to update live slot status across the Hero, Mobile Drawer, Briefing section, Command Palette, JSON-LD `dateModified`, and sitemap `lastmod`.
+- Update `SITE.email` in `src/data/site.ts` and `public/llms-full.txt` before final production cutover.

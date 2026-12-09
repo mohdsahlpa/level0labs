@@ -41,12 +41,12 @@ const baseGraph: Record<string, unknown>[] = [
       addressCountry: SITE.principal.country,
     },
     areaServed: [
-      { '@type': 'AdministrativeArea', name: 'Kerala, India' },
-      { '@type': 'City', name: 'Thrissur' },
-      { '@type': 'City', name: 'Coimbatore' },
-      { '@type': 'City', name: 'Chennai' },
-      { '@type': 'City', name: 'Bengaluru' },
-      { '@type': 'Place', name: 'Global Remote' },
+      { '@type': 'AdministrativeArea', name: 'kerala, india' },
+      { '@type': 'City', name: 'thrissur' },
+      { '@type': 'City', name: 'coimbatore' },
+      { '@type': 'City', name: 'chennai' },
+      { '@type': 'City', name: 'bengaluru' },
+      { '@type': 'Place', name: 'global remote' },
     ],
     knowsAbout: DISCIPLINES.map((d) => `${d.name}: ${d.summary}`),
     hasOfferCatalog: {
@@ -54,10 +54,10 @@ const baseGraph: Record<string, unknown>[] = [
       name: 'L⁰ labs engineering engagements',
       itemListElement: OFFERS.map((offer) => ({
         '@type': 'Offer',
-        name: `${offer.code} — ${offer.name}`,
+        name: `${offer.code} · ${offer.name}`,
         description: offer.summary,
         availability:
-          CAPACITY.slots.build_open > 0
+          CAPACITY.slots[offer.slotKey] > 0
             ? 'https://schema.org/LimitedAvailability'
             : 'https://schema.org/SoldOut',
       })),
@@ -76,13 +76,13 @@ const baseGraph: Record<string, unknown>[] = [
       addressCountry: SITE.principal.country,
     },
     knowsAbout: [
-      'Custom Software Engineering & Full-Stack Applications',
-      'AI-Assisted Workflow Automation & Deterministic Pipelines',
-      'Cybersecurity Baselines & Protocol Security',
-      'Offline-First Industrial Software & QR Traceability',
-      'AutoCAD .NET Automation & Desktop Plugins',
-      'High-Craft Commercial Web Platforms & Edge Performance',
-      'Local-First WebAssembly & AI Agents',
+      'custom software engineering & full-stack applications',
+      'ai-assisted workflow automation & data pipelines',
+      'cybersecurity baselines & protocol security',
+      'offline-first industrial software & qr traceability',
+      'autocad .net automation & desktop plugins',
+      'commercial web platforms & edge performance',
+      'local-first webassembly & ai agents',
     ],
   },
   {
@@ -129,7 +129,7 @@ if (pageKind === 'field-log') {
     {
       '@type': 'ItemList',
       '@id': `${SITE.url}/field-log#itemlist`,
-      name: 'L⁰ labs field log — verified deployments & prototypes',
+      name: 'L⁰ labs field log · verified deployments & prototypes',
       itemListElement: FIELD_LOG.map((entry, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
@@ -161,7 +161,7 @@ if (pageKind === 'lab') {
       name: 'lab-01 // crockford-32 serial tag & thermal label generator',
       url: `${SITE.url}/lab`,
       applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Any (Browser-Local)',
+      operatingSystem: 'any (browser-local)',
       description:
         'client-side crockford base32 industrial serial tag generator with mod-37 check digits and downloadable 2x2-inch thermal svg labels running with zero backend upload.',
       author: { '@id': `${SITE.url}/#org` },
@@ -175,7 +175,7 @@ if (pageKind === 'lab') {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
-        { '@type': 'ListItem', position: 2, name: 'lab', item: `${SITE.url}/lab` },
+        { '@type': 'ListItem', position: 2, name: 'applied lab', item: `${SITE.url}/lab` },
       ],
     }
   );
@@ -191,7 +191,7 @@ const jsonLdGraph = {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="author" content={`${SITE.principal.name} — ${SITE.name}`} />
+<meta name="author" content={`${SITE.principal.name} · ${SITE.name}`} />
 <meta name="theme-color" content="#0E1012" />
 <meta
   name="robots"
@@ -202,7 +202,6 @@ const jsonLdGraph = {
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="text/plain" title="L⁰ labs llm reference" href="/llms.txt" />
 
-<!-- OpenGraph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:title" content={title} />
@@ -211,14 +210,12 @@ const jsonLdGraph = {
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="L⁰ labs — zero layers. pure signal." />
+<meta property="og:image:alt" content="L⁰ labs · zero layers. pure signal." />
 <meta property="og:locale" content="en_US" />
 
-<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
 
-<!-- Connected JSON-LD Knowledge Graph (SEO + AEO + GEO) -->
 <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />

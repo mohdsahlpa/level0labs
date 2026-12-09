@@ -1,36 +1,36 @@
-# L⁰ Labs — Client Verification Ledger
+# L⁰ labs · client verification ledger
 
-- **Engagement ID:** `BRIEF // L⁰-XXX`
-- **Client:** [Client Name]
-- **Discipline:** `00 / Digital Infrastructure` | `01 / Security` | `02 / Industrial Systems`
-- **Completion Date:** `YYYY-MM-DD`
-- **Verified By:** Sahl — Principal & Founder, L⁰ Labs
+- **engagement id:** `brief // L⁰-xxx`
+- **client:** [client name]
+- **discipline:** `00 / software & automation` | `01 / industrial & field systems` | `02 / security & hardening` | `03 / digital platforms & lab`
+- **completion date:** `yyyy-mm-dd`
+- **verified by:** sahl · principal & founder, L⁰ labs
 
 ---
 
-## 00 // Executive Outcome Summary
-Plain-English summary of what was engineered, what changed between Day 0 and Handoff, and what remains outside this scope.
+## 00 // executive outcome summary
+plain-english summary of what was engineered, what changed between day 0 and handoff, and what remains outside this scope.
 
-## 01 // Before vs. After Evidence
-| Metric / Control | Baseline (Day 0) | Verified State (Handoff) | Verification Method |
+## 01 // before vs. after evidence
+| metric / control | baseline (day 0) | verified state (handoff) | verification method |
 | :--- | :--- | :--- | :--- |
-| Example: Mobile Page Weight | `4.8 MB` | `42 KB` | Browser Network Inspector (uncached) |
-| Example: Security Headers | Missing `CSP`, `HSTS` | Enforced via Cloudflare `_headers` | `curl -I https://example.com` |
-| Example: Accessibility | 14 contrast failures | 0 critical violations (WCAG 2.2 AA) | Automated + manual keyboard check |
+| example: workflow duration | `45 min manual` | `4 sec automated` | repeatable script timing check |
+| example: security headers | missing `csp`, `hsts` | enforced via cloudflare `_headers` | `curl -I https://example.com` |
+| example: accessibility | 14 contrast failures | 0 critical violations (wcag 2.2 aa) | automated + manual keyboard check |
 
-## 02 // Reproducible Verification Commands
+## 02 // repeatable verification commands
 ```powershell
-# Paste exact commands or URLs the client or an independent engineer can run to verify results
+# paste exact commands or urls the client or an independent engineer can run to verify results
 ```
 
-## 03 // Ownership & Handoff Inventory
-- [ ] Source Repository transferred / shared: `[URL]`
-- [ ] Hosting / Edge Platform owned by client: `[Cloudflare / Vercel / Local]`
-- [ ] DNS / Domain access confirmed in client control
-- [ ] Environment variables & secrets documented securely (stored outside repo)
+## 03 // ownership & handoff inventory
+- [ ] source repository transferred / shared: `[url]`
+- [ ] hosting / cloud platform owned by client: `[cloudflare / aws / local]`
+- [ ] dns / domain access confirmed in client control
+- [ ] environment variables & secrets documented securely (stored outside repo)
 
-## 04 // Known Limitations & Recommended Next Horizon
-- State clearly any operational boundaries, third-party dependencies (e.g., Google Business Profile verification rules), or Phase 2 recommendations.
+## 04 // known limitations & recommended next horizon
+- state clearly any operational boundaries, third-party dependencies, or phase 2 recommendations.
 
 ---
-*Signed: Sahl — Principal & Founder, L⁰ Labs · Quiet systems. Undeniable proof.*
+*signed: sahl · principal & founder, L⁰ labs · quiet systems. undeniable proof.*

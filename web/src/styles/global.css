@@ -1,16 +1,15 @@
 @import "tailwindcss";
+@import "../../../tokens/tokens.css";
 
 @theme {
   --color-void: #0E1012;
   --color-graphite: #17191C;
   --color-elevated: #1F2227;
   --color-chalk: #EFECE4;
-  --color-paper: #F7F5EF;
 
   --color-ink-dark: #EFECE4;
   --color-ink-dark-muted: #969A94;
   --color-ink-light: #111315;
-  --color-ink-light-muted: #525651;
 
   --color-oxide: #D06B4D;
   --color-oxide-hover: #DE7E60;
@@ -18,15 +17,11 @@
 
   --color-border-dark: #2A2E35;
   --color-border-dark-strong: #3E434C;
-  --color-border-light: #D8D4C9;
   --color-border-light-strong: #B9B4A7;
 
   --color-status-deployed: #52B088;
-  --color-status-deployed-light: #236348;
   --color-status-prototype: #D8A14F;
-  --color-status-prototype-light: #85540F;
   --color-status-rd: #8CA6C2;
-  --color-status-rd-light: #365678;
   --color-status-critical: #E26D6D;
 
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -42,7 +37,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 80px;
   }
 
   body {
@@ -61,13 +56,16 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 .tnum {
   font-variant-numeric: tabular-nums;
 }
 
-/* Skip link: hidden off-screen until keyboard focus */
 .skip-link {
   position: fixed;
   top: -120px;
@@ -88,7 +86,13 @@
   top: 16px;
 }
 
-/* Progressive aperture reveal: ONLY hidden when js-motion is explicitly active (crawler & no-JS safe) */
+.hero-edge-dissolve {
+  background:
+    radial-gradient(ellipse at 52% 46%, transparent 32%, var(--color-void) 94%),
+    linear-gradient(to top, var(--color-void) 0%, transparent 28%),
+    linear-gradient(to bottom, var(--color-void) 0%, transparent 18%);
+}
+
 html.js-motion [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
@@ -105,7 +109,6 @@ html.js-motion [data-reveal="visible"] {
   clip-path: inset(0 0 0% 0);
 }
 
-/* Pure CSS Spotlight Dimming on unboxed discipline rows (0 KB JS) */
 @media (hover: hover) {
   .spotlight-list:has([data-spotlight-item]:hover) [data-spotlight-item]:not(:hover) {
     opacity: 0.36;
@@ -116,20 +119,23 @@ html.js-motion [data-reveal="visible"] {
   transition: opacity 240ms var(--ease-machined);
 }
 
-/* Hairline draw underline animation (origin-left scaleX) */
-.link-draw {
+.link-draw,
+.nav-item {
   position: relative;
+}
+
+.link-draw {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
 }
 
-.link-draw::after {
+.link-draw::after,
+.nav-item::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -2px;
   height: 1px;
   background-color: var(--color-oxide);
   transform: scaleX(0);
@@ -137,12 +143,22 @@ html.js-motion [data-reveal="visible"] {
   transition: transform 240ms var(--ease-machined);
 }
 
+.link-draw::after {
+  bottom: -2px;
+}
+
+.nav-item::after {
+  bottom: 0;
+}
+
 .link-draw:hover::after,
-.link-draw:focus-visible::after {
+.link-draw:focus-visible::after,
+.nav-item:hover::after,
+.nav-item:focus-visible::after,
+.nav-item[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
-/* Unboxed underline-only form field */
 .field-line {
   width: 100%;
   margin-top: 0.5rem;
@@ -165,7 +181,6 @@ html.js-motion [data-reveal="visible"] {
   outline-offset: 2px;
 }
 
-/* Live signal pulse dot (single motivated perpetual indicator) */
 @keyframes l0-signal-pulse {
   0%, 100% {
     opacity: 1;
@@ -181,7 +196,6 @@ html.js-motion [data-reveal="visible"] {
   animation: l0-signal-pulse 2.6s var(--ease-machined) infinite;
 }
 
-/* Tactile hardware press */
 .btn-hardware {
   transition:
     background-color 180ms var(--ease-machined),
@@ -194,31 +208,6 @@ html.js-motion [data-reveal="visible"] {
   transform: scale(0.985) translateY(1px);
 }
 
-/* Desktop nav active/hover bottom hairline indicator */
-.nav-item {
-  position: relative;
-}
-
-.nav-item::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--color-oxide);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 240ms var(--ease-machined);
-}
-
-.nav-item:hover::after,
-.nav-item:focus-visible::after,
-.nav-item[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-
-/* Scroll-aware header hairline intensification */
 .site-header {
   transition: background-color 220ms var(--ease-machined), border-color 220ms var(--ease-machined);
 }
@@ -228,7 +217,6 @@ html.js-motion [data-reveal="visible"] {
   border-bottom-color: var(--color-border-dark-strong);
 }
 
-/* Animated 2-line machined mobile menu trigger */
 .menu-bar {
   display: block;
   width: 20px;
@@ -250,7 +238,6 @@ html.js-motion [data-reveal="visible"] {
   background-color: var(--color-oxide);
 }
 
-/* Full-viewport animated obsidian mobile curtain drawer */
 .mobile-drawer {
   position: fixed;
   inset: 0;
@@ -283,10 +270,14 @@ html.js-motion [data-reveal="visible"] {
 .mobile-drawer[data-state="open"] .mobile-drawer-item {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition-delay: calc(var(--i, 0) * 48ms + 90ms);
 }
 
-/* [ inspect L⁰ ] Blueprint X-Ray Overlay */
+.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(1) { transition-delay: 90ms; }
+.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(2) { transition-delay: 138ms; }
+.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(3) { transition-delay: 186ms; }
+.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(4) { transition-delay: 234ms; }
+.mobile-drawer[data-state="open"] .mobile-drawer-footer { transition-delay: 280ms; }
+
 body.l0-xray::before {
   content: "";
   position: fixed;
@@ -307,7 +298,6 @@ body.l0-xray article {
   outline-offset: -1px;
 }
 
-/* Reduced-Motion Contract (WCAG 2.2 AA / Vestibular Safety) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -7,7 +7,7 @@ import { SITE } from '../data/site';
 ---
 
 <BaseLayout
-  title="applied lab — browser-local engineering tools · L⁰ labs"
+  title="applied lab · browser-local engineering tools · L⁰ labs"
   description="zero-login client-side engineering tools by L⁰ labs: generate crockford base32 serial tags with mod-37 check digits and 2x2 thermal svg labels offline."
   canonicalPath="/lab"
   pageKind="lab"
@@ -18,8 +18,8 @@ import { SITE } from '../data/site';
       <div class="mx-auto max-w-[1160px] px-5 md:px-6">
         <nav aria-label="breadcrumb" class="font-mono text-xs text-ink-dark-muted">
           <a href="/" class="hover:text-oxide">L⁰ labs</a>
-          <span class="mx-2 opacity-40">/</span>
-          <span class="text-ink-dark">applied lab</span>
+          <span aria-hidden="true" class="mx-2 opacity-40">/</span>
+          <span aria-current="page" class="text-ink-dark">applied lab</span>
         </nav>
 
         <div class="mt-8 max-w-[60ch]">
@@ -27,12 +27,11 @@ import { SITE } from '../data/site';
             applied lab.
           </h1>
           <p class="mt-5 text-base leading-[1.65] text-ink-dark-muted">
-            browser-native engineering utilities running 100% locally on your hardware — zero
-            accounts, zero file uploads, zero backend tracking.
+            browser-local engineering tools that run on your device. no accounts, no file uploads,
+            no backend calls.
           </p>
         </div>
 
-        <!-- unboxed interactive workbench -->
         <div class="mt-16 grid grid-cols-1 gap-14 border-t border-border-dark/80 pt-12 lg:grid-cols-12">
           <div class="lg:col-span-7">
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs tnum">
@@ -132,10 +131,7 @@ sifl-00010q-y</pre>
               <span class="tnum">wcag aaa</span>
             </div>
 
-            <div
-              data-lab-svg-wrap
-              class="mt-6 flex items-center justify-center border-y border-border-dark/80 bg-graphite/30 py-10"
-            >
+            <div class="mt-6 flex items-center justify-center border-y border-border-dark/80 bg-graphite/30 py-10">
               <svg
                 data-lab-label-svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -157,7 +153,6 @@ sifl-00010q-y</pre>
           </div>
         </div>
 
-        <!-- quiet upcoming lab instruments roadmap -->
         <div class="mt-20 border-t border-border-dark/80 pt-10">
           <div class="font-mono text-xs text-ink-dark-muted">upcoming browser-local instruments</div>
           <div class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -179,7 +174,7 @@ sifl-00010q-y</pre>
         </div>
 
         <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/80 pt-10">
-          <a href="/field-log" class="link-draw font-mono text-xs text-ink-dark hover:text-oxide">
+          <a href="/field-log" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
             <span>inspect the field log</span>
             <span aria-hidden="true">→</span>
           </a>

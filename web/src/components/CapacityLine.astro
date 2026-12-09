@@ -1,0 +1,18 @@
+---
+import { CAPACITY, SITE } from '../data/site';
+
+interface Props {
+  variant?: 'short' | 'sla';
+}
+
+const { variant = 'short' } = Astro.props;
+const text =
+  variant === 'sla'
+    ? `${CAPACITY.display_string} · ${CAPACITY.response_sla_hours}h principal response`
+    : `${CAPACITY.slots.build_open} of ${CAPACITY.slots.build_max} build slots open · ${SITE.principal.city} / global`;
+---
+
+<div class="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-ink-dark-muted tnum">
+  <span class="signal-dot h-1.5 w-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
+  <span>{text}</span>
+</div>

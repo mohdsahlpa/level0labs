@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import industrialSurface from '../assets/industrial-surface.jpg';
+
+interface Props {
+  id: string;
+  showCaption?: boolean;
+  interactive?: boolean;
+}
+
+const { id, showCaption = false, interactive = false } = Astro.props;
+---
+
+{
+  id === 'L⁰-001' ? (
+    <div class="relative overflow-hidden">
+      <Image
+        src={industrialSurface}
+        alt="precision machined steel blocks representing offline forging material traceability hardware"
+        width={820}
+        height={460}
+        loading="lazy"
+        class:list={[
+          'aspect-[16/9] w-full object-cover opacity-85',
+          interactive && 'transition-transform duration-500 ease-out group-hover:scale-[1.02]',
+        ]}
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/75 via-transparent to-transparent"
+      />
+      {showCaption && (
+        <div class="absolute bottom-3 left-3 font-mono text-[11px] text-ink-dark tnum">
+          sqlite offline → crockford-32 qr → 2x2 thermal
+        </div>
+      )}
+    </div>
+  ) : id === 'L⁰-002' ? (
+    <div
+      class:list={[
+        'border-y border-border-dark/80 bg-graphite/35 py-3',
+        interactive && 'transition-colors duration-300 group-hover:bg-graphite/60',
+      ]}
+    >
+      <svg
+        viewBox="0 0 640 320"
+        class="aspect-[16/9] w-full"
+        role="img"
+        aria-label="bullion rate to whatsapp conversion architecture schematic"
+      >
+        <line x1="40" y1="160" x2="600" y2="160" stroke="var(--color-border-dark)" stroke-width="1" />
+        <circle cx="110" cy="160" r="4" fill="var(--color-ink-dark-muted)" />
+        <circle cx="320" cy="160" r="5" fill="var(--color-oxide)" />
+        <circle cx="530" cy="160" r="4" fill="var(--color-status-deployed)" />
+        <g font-family="var(--font-mono)" font-size="11" fill="var(--color-ink-dark)" text-anchor="middle">
+          <text x="110" y="132">live edge rate</text>
+          <text x="110" y="192" fill="var(--color-ink-dark-muted)">sub-second load</text>
+          <text x="320" y="132">bilingual estimator</text>
+          <text x="320" y="192" fill="var(--color-oxide)">en / malayalam</text>
+          <text x="530" y="132">rate-lock handoff</text>
+          <text x="530" y="192" fill="var(--color-status-deployed)">whatsapp slip</text>
+        </g>
+      </svg>
+    </div>
+  ) : id === 'L⁰-003' ? (
+    <div class="border-y border-border-dark/80 bg-graphite/30 py-3">
+      <svg
+        viewBox="0 0 640 320"
+        class="aspect-[16/9] w-full"
+        role="img"
+        aria-label="autocad polyline to native layers schematic"
+      >
+        <rect x="60" y="56" width="190" height="208" fill="none" stroke="var(--color-border-dark-strong)" stroke-dasharray="4 4" />
+        <rect x="360" y="56" width="220" height="208" fill="none" stroke="var(--color-oxide)" />
+        <line x1="360" y1="158" x2="580" y2="158" stroke="var(--color-border-dark)" />
+        <line x1="468" y1="56" x2="468" y2="264" stroke="var(--color-border-dark)" />
+        <path d="M250 160 H360" stroke="var(--color-oxide)" stroke-width="1.2" />
+        <g font-family="var(--font-mono)" font-size="11" fill="var(--color-ink-dark-muted)">
+          <text x="76" y="84">plot polyline</text>
+          <text x="76" y="246">.net 8 / net48</text>
+          <text x="376" y="84" fill="var(--color-ink-dark)">native cad entities</text>
+          <text x="376" y="184">room_01</text>
+          <text x="484" y="184">room_02</text>
+        </g>
+      </svg>
+    </div>
+  ) : (
+    <div class="border-y border-border-dark/80 bg-graphite/30 py-3">
+      <svg
+        viewBox="0 0 640 320"
+        class="aspect-[16/9] w-full"
+        role="img"
+        aria-label="local-first wasm and onnx boundary schematic"
+      >
+        <line x1="48" y1="76" x2="592" y2="76" stroke="var(--color-border-dark)" />
+        <line x1="320" y1="96" x2="320" y2="256" stroke="var(--color-border-dark)" />
+        <g font-family="var(--font-mono)" font-size="11" fill="var(--color-ink-dark)">
+          <text x="48" y="60" fill="var(--color-ink-dark-muted)">client hardware boundary // zero cloud upload</text>
+          <text x="72" y="146">duckdb-wasm</text>
+          <text x="72" y="172" fill="var(--color-ink-dark-muted)">opfs streaming i/o</text>
+          <text x="72" y="218" fill="var(--color-status-rd)">browser sandbox</text>
+          <text x="360" y="146">local voice agent</text>
+          <text x="360" y="172" fill="var(--color-ink-dark-muted)">onnx + piper tts</text>
+          <text x="360" y="218" fill="var(--color-oxide)">offline inference</text>
+        </g>
+      </svg>
+    </div>
+  )
+}

@@ -1,39 +1,39 @@
-# BRIEF // {{BRIEF_ID}} — {{SCOPE_TITLE}}
+# brief // {{BRIEF_ID}} · {{SCOPE_TITLE}}
 
-- **Client:** {{CLIENT_NAME}}
-- **Date:** {{DATE}}
-- **Discipline:** {{DISCIPLINE_LABEL}}
-- **Tier:** {{ENGAGEMENT_TIER}}
-- **Timeline:** {{TIMELINE}}
-- **Investment:** {{INVESTMENT}}
-- **Prepared By:** Sahl — Principal & Founder, L⁰ Labs
+- **client:** {{CLIENT_NAME}}
+- **date:** {{DATE}}
+- **discipline:** {{DISCIPLINE_LABEL}}
+- **tier:** {{ENGAGEMENT_TIER}}
+- **timeline:** {{TIMELINE}}
+- **investment:** {{INVESTMENT}}
+- **prepared by:** sahl · principal & founder, L⁰ labs
 
 ---
 
-## 00 // Observed Reality
-- **Observation 01:** [Concrete, verified fact observed during review]
-- **Observation 02:** [Concrete, verified fact observed during review]
-- **Impact:** [Plain-English operational or commercial consequence]
+## 00 // observed reality
+- **observation 01:** [concrete, verified fact observed during review]
+- **observation 02:** [concrete, verified fact observed during review]
+- **impact:** [plain-english operational or commercial consequence]
 
-## 01 // Deliverables
-| Ref | Deliverable | Specification |
+## 01 // deliverables
+| ref | deliverable | specification |
 | :--- | :--- | :--- |
-| `D-01` | Core Architecture | [Detail] |
-| `D-02` | Build & Hardening | [Detail] |
-| `D-03` | Verification Ledger | Reproducible proof + full client ownership handoff |
+| `d-01` | core architecture | [detail] |
+| `d-02` | build & hardening | [detail] |
+| `d-03` | verification ledger | before-and-after measurements + full client ownership handoff |
 
-## 02 // Explicit Boundaries
-- **In Scope:** Listed deliverables `D-01`–`D-03`, direct principal execution, full repo/account transfer.
-- **Out of Scope:** Guaranteed rankings/leads, paid ad management, post-sign-off additions (scoped as Phase 2).
+## 02 // explicit boundaries
+- **in scope:** listed deliverables `d-01`–`d-03`, direct principal execution, full repo/account transfer.
+- **out of scope:** unsubstantiated ranking/lead guarantees, paid ad management, post-sign-off additions (scoped as phase 2).
 
-## 03 // Verification Criteria
-- [ ] Criterion 01 (measurable)
-- [ ] Criterion 02 (measurable)
-- [ ] Client-owned Verification Ledger delivered
+## 03 // verification criteria
+- [ ] criterion 01 (measurable)
+- [ ] criterion 02 (measurable)
+- [ ] client-owned verification ledger delivered
 
-## 04 // Commercial Terms
+## 04 // commercial terms
 - `50%` on acceptance to reserve capacity slot.
-- `50%` on Verification Ledger delivery before production cutover.
+- `50%` on verification ledger delivery before production cutover.
 
 ---
-*Signed: Sahl — Principal & Founder, L⁰ Labs · Zero layers. Pure signal.*
+*signed: sahl · principal & founder, L⁰ labs · zero layers. pure signal.*

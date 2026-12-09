@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+
+const capacity = JSON.parse(readFileSync(new URL('../ops/CAPACITY.json', import.meta.url), 'utf-8'));
 
 export default defineConfig({
   site: 'https://level0labs.com',
@@ -14,14 +17,13 @@ export default defineConfig({
     sitemap({
       changefreq: 'weekly',
       priority: 0.8,
-      lastmod: new Date('2026-12-09'),
+      lastmod: new Date(capacity.updated_at),
     }),
   ],
   vite: {
     plugins: [tailwindcss()],
     server: {
       fs: {
-        // Allow importing ops/CAPACITY.json and tokens/ from monolith root cleanly
         allow: ['..'],
       },
     },

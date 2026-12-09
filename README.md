@@ -1,69 +1,70 @@
-# L⁰ Labs — Company Monolith
+# L⁰ labs — company monolith
 
-> **Zero layers. Pure signal.**  
-> *Diagnose the core. Engineer the system. Verify the proof.*
+> **zero layers. pure signal.**  
+> *diagnose the core. engineer the system. verify the proof.*
 
-Independent, solo-principal engineering lab operated under the **Signed Architecture** model by **Sahl — Principal & Founder, L⁰ Labs**.
+Independent, solo-principal software and systems engineering lab operated under the **signed architecture** model by **sahl · principal & founder, L⁰ labs**.
 
-This repository is the unified **company monolith**: brand identity, design tokens, visual marks, solo operating system, proposal mechanics, website architecture, and applied lab registry—structured with clean top-level boundaries so any module (`web/`, `lab/`, `tokens/`) can be extracted into a standalone repository via `git subtree split` when needed.
+This repository is the unified **company monolith** — structured with clean top-level boundaries so any subsystem (`web/`, `lab/`, `tokens/`) can be extracted into a standalone repository via `git subtree split`.
 
 ---
 
-## 00 / Repository Map
+## 00 / repository map
 
 ```text
 level0labs/
 ├── AGENTS.md                 # Binding AI workspace contract for future sessions
-├── DESIGN.md                 # Canonical machine-readable design specification (v3.0)
+├── DESIGN.md                 # Canonical machine-readable design specification (v3.2)
 ├── .agents/memory/           # Persistent cross-session memory index & topic files
 ├── brand/
-│   ├── BRAND_BIBLE.md        # Complete Brand Identity Bible (Industrial Monolith)
+│   ├── BRAND_BIBLE.md        # Brand identity spec (ADR-0002 lowercase, ADR-0003 taxonomy)
 │   ├── VOICE_AND_MESSAGING.md# Motto system, copywriting rules, outreach templates
-│   └── assets/               # Optical L⁰ SVG marks, favicon, & interactive brand-sheet.html
+│   └── assets/               # Optical L⁰ SVG marks, favicon, & brand-sheet.html
 ├── tokens/
 │   ├── tokens.json           # W3C/Figma-ready token export
-│   └── tokens.css            # Production CSS custom properties & Tailwind v4 @theme
+│   └── tokens.css            # Canonical CSS custom properties (imported by web/)
 ├── ops/
 │   ├── OPERATING_SYSTEM.md   # 5-stage solo principal loop & weekly cadence
 │   ├── OFFERS_AND_SCOPE.md   # Productized 3-tier offer ladder & scope boundaries
-│   ├── CAPACITY.json         # Single source of truth for live build slot availability
+│   ├── CAPACITY.json         # Single source of truth for live slot availability
 │   ├── GIT_WORKFLOW.md       # Monolith branching, Conventional Commits & subtree split guide
-│   ├── decisions/            # Architecture Decision Records (ADRs)
+│   ├── decisions/            # ADRs (ADR-0001, ADR-0002, ADR-0003)
 │   └── briefs/               # Private numbered client dossiers (gitignored)
 ├── templates/
-│   ├── brief-dossier.html    # Print-ready Archival Chalk client proposal (BRIEF // L⁰-XXX)
+│   ├── brief-dossier.html    # Print-ready Archival Chalk client proposal (zero external fonts)
 │   ├── brief-dossier.md      # Markdown source template
 │   ├── verification-ledger.md# Client-owned post-build proof ledger
 │   └── field-log-entry.md    # Honest Field Log / case study schema
-├── web/
-│   └── SITE_ARCHITECTURE.md  # Astro + Cloudflare Pages site blueprint & [INSPECT L⁰] spec
+├── web/                      # Astro 5 + Tailwind v4 3-route edge site (/, /field-log, /lab)
+│   ├── README.md             # Local dev & Cloudflare Pages deployment guide
+│   ├── SITE_ARCHITECTURE.md  # Route, JSON-LD & modular client runtime overview
+│   ├── public/               # _headers, robots.txt, llms.txt, llms-full.txt, og-image.png
+│   └── src/                  # Astro pages, components, data/site.ts, modular scripts/
 ├── lab/
 │   └── README.md             # Registry of browser-local WASM / engineering instruments
 └── scripts/
-    ├── verify_monolith.py    # Deterministic QA: DESIGN.md schema, WCAG 2.2 AA contrast, JSON & SVGs
-    └── new_brief.py          # CLI generator for numbered client briefs (BRIEF // L⁰-XXX)
+    ├── verify_monolith.py    # Monolith QA: inventory, DESIGN.md, WCAG 2.2 AA contrast, JSON, SVGs
+    ├── verify_web.py         # 3-route Web QA: SEO/AEO/GEO, JSON-LD, CSP, a11y, ADR-0002 casing
+    ├── generate_og.py        # Generates 1200x630 Void Graphite OpenGraph PNG
+    └── new_brief.py          # CLI generator for numbered client briefs (brief // L⁰-xxx)
 ```
 
 ---
 
-## 01 / Core Commands
+## 01 / core commands
 
-### Verify Monolith Integrity (Schema + WCAG 2.2 AA Contrast + SVGs)
+### Verify Monolith & Built 3-Route Site
 ```powershell
+cd web && npm run build && cd ..
 python scripts/verify_monolith.py
+python scripts/verify_web.py
 ```
 
-### Generate a Numbered Archival Client Brief (`BRIEF // L⁰-XXX`)
+### Generate a Numbered Archival Client Brief (`brief // L⁰-xxx`)
 ```powershell
-python scripts/new_brief.py --client "Acme Forgings" --discipline 00 --scope "Manufacturing Website & GBP System" --tier "L⁰ / BUILD" --timeline "3 Weeks"
+python scripts/new_brief.py --client "acme forgings" --discipline 00 --scope "custom order automation system" --tier "L⁰ / build" --timeline "2–3 weeks"
 ```
-Open the generated `ops/briefs/L0-001-acme-forgings/brief.html` in any browser and press `Ctrl+P` → **Save as PDF** for a print-perfect Archival Chalk dossier.
+Open the generated `ops/briefs/L0-001-acme-forgings/brief.html` in a browser and press `Ctrl+P` → **Save as PDF**.
 
-### Preview the Brand Specimen & Business Card Proof
-Open `brand/assets/brand-sheet.html` in a browser and click **`[ INSPECT L⁰ ]`** in the top-right telemetry bar to preview the signature X-ray blueprint mode.
-
----
-
-## 02 / Extracting Modules Later
-
-See [ops/GIT_WORKFLOW.md](ops/GIT_WORKFLOW.md) for `git subtree split` commands to graduate `web/` or `lab/` into independent repositories while keeping full commit history.
+### Preview the Brand Specimen
+Open `brand/assets/brand-sheet.html` in a browser and click **`[ inspect L⁰ ]`**.

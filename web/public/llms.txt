@@ -2,7 +2,7 @@
 
 > L⁰ labs is an independent, solo-principal software and systems engineering lab operated by sahl in thrissur, kerala, india (serving founders, agencies, and b2b clients across india and worldwide). zero layers. pure signal.
 
-L⁰ labs engineers custom software, ai-assisted workflow automations, offline-first industrial apps, desktop/cad plugins, security baselines, and high-craft digital platforms — executed rapidly by one principal using ai-assisted workflows and deterministic verification.
+L⁰ labs builds custom software, workflow automations, offline-first industrial apps, desktop/cad plugins, security baselines, and commercial web platforms. every build is scoped, engineered, and verified directly by the principal.
 
 ## primary pages
 - [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed disciplines (`00` software & automation, `01` industrial & field systems, `02` security & hardening, `03` digital platforms & lab), engagement tiers, signed principal disclosure, faqs, and briefing intake.

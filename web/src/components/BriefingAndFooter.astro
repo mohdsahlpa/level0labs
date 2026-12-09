@@ -1,5 +1,6 @@
 ---
 import { CAPACITY, FAQS, SITE } from '../data/site';
+import CapacityLine from './CapacityLine.astro';
 
 interface Props {
   showBriefing?: boolean;
@@ -18,10 +19,7 @@ const { showBriefing = true, showFaq = true } = Astro.props;
       class="py-24 md:py-32"
     >
       <div class="mx-auto max-w-[720px] px-5 md:px-6" data-reveal>
-        <div class="inline-flex items-center gap-2.5 font-mono text-xs text-ink-dark-muted tnum">
-          <span class="signal-dot h-1.5 w-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
-          <span>{CAPACITY.display_string} · {CAPACITY.response_sla_hours}h principal response</span>
-        </div>
+        <CapacityLine variant="sla" />
 
         <h2
           id="briefing-heading"
@@ -30,11 +28,10 @@ const { showBriefing = true, showFaq = true } = Astro.props;
           {SITE.primaryCta}.
         </h2>
         <p class="mt-4 max-w-[50ch] text-base leading-[1.65] text-ink-dark-muted">
-          software, automation, security, or digital platform — tell {SITE.principal.name} what
-          needs to be engineered and get a direct technical reply.
+          describe what needs to be built or audited. {SITE.principal.name} reads every note and
+          replies directly within {CAPACITY.response_sla_hours} hours.
         </p>
 
-        <!-- unboxed underline-only intake: 3 crisp fields, zero card container -->
         <form data-briefing-form novalidate class="mt-12 space-y-8">
           <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
             <div>
@@ -50,7 +47,12 @@ const { showBriefing = true, showFaq = true } = Astro.props;
                 aria-describedby="brief-sender-error"
                 class="field-line"
               />
-              <span id="brief-sender-error" data-error-for="sender" class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"></span>
+              <span
+                id="brief-sender-error"
+                role="alert"
+                data-error-for="sender"
+                class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"
+              ></span>
             </div>
 
             <div>
@@ -66,7 +68,12 @@ const { showBriefing = true, showFaq = true } = Astro.props;
                 aria-describedby="brief-contact-error"
                 class="field-line"
               />
-              <span id="brief-contact-error" data-error-for="contact" class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"></span>
+              <span
+                id="brief-contact-error"
+                role="alert"
+                data-error-for="contact"
+                class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"
+              ></span>
             </div>
           </div>
 
@@ -82,20 +89,25 @@ const { showBriefing = true, showFaq = true } = Astro.props;
               aria-describedby="brief-notes-error"
               class="field-line resize-y"
             ></textarea>
-            <span id="brief-notes-error" data-error-for="notes" class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"></span>
+            <span
+              id="brief-notes-error"
+              role="alert"
+              data-error-for="notes"
+              class="mt-1.5 block min-h-4 font-mono text-[11px] text-status-critical"
+            ></span>
           </div>
 
           <div class="flex flex-wrap items-center gap-6 pt-2">
             <button
               type="submit"
-              class="btn-hardware inline-flex min-h-12 items-center whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.05em] text-ink-light hover:bg-oxide-hover"
+              class="btn-hardware inline-flex min-h-12 items-center whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
             >
               {SITE.primaryCta}
             </button>
 
             <a
               href={`mailto:${SITE.email}?subject=L⁰%20labs%20briefing`}
-              class="link-draw font-mono text-xs text-ink-dark-muted hover:text-oxide"
+              class="link-draw min-h-11 font-mono text-xs text-ink-dark-muted hover:text-oxide"
             >
               <span>or write directly: {SITE.email}</span>
             </a>
@@ -103,8 +115,9 @@ const { showBriefing = true, showFaq = true } = Astro.props;
 
           <div
             data-briefing-status
+            hidden
             aria-live="polite"
-            class="hidden border-l-2 border-status-deployed pl-4 font-mono text-xs leading-[1.6] text-status-deployed"
+            class="border-l-2 border-status-deployed pl-4 font-mono text-xs leading-[1.6] text-status-deployed"
           ></div>
         </form>
       </div>
@@ -152,9 +165,9 @@ const { showBriefing = true, showFaq = true } = Astro.props;
   <div class="mx-auto flex max-w-[1160px] flex-col justify-between gap-5 px-5 font-mono text-xs text-ink-dark-muted md:flex-row md:items-center md:px-6 tnum">
     <div>
       <span class="text-ink-dark">L⁰ labs</span>
-      <span class="mx-2 opacity-40">·</span>
+      <span aria-hidden="true" class="mx-2 opacity-40">·</span>
       <span>{SITE.motto}</span>
-      <span class="mx-2 hidden opacity-40 sm:inline">·</span>
+      <span aria-hidden="true" class="mx-2 hidden opacity-40 sm:inline">·</span>
       <span class="block sm:inline">{SITE.principal.city}, in &amp; global</span>
     </div>
 
@@ -163,7 +176,7 @@ const { showBriefing = true, showFaq = true } = Astro.props;
         type="button"
         data-inspect-toggle
         aria-pressed="false"
-        class="hover:text-oxide"
+        class="inline-flex min-h-11 items-center hover:text-oxide"
         title="toggle x-ray blueprint & telemetry hud (shift+x)"
       >
         [ inspect L⁰ ]
@@ -171,14 +184,14 @@ const { showBriefing = true, showFaq = true } = Astro.props;
       <button
         type="button"
         data-cmd-open
-        class="hover:text-oxide"
+        class="inline-flex min-h-11 items-center hover:text-oxide"
         title="command palette (ctrl+k or /)"
       >
         ⌘k
       </button>
-      <a href="/llms.txt" class="hover:text-oxide">llms.txt</a>
-      <a href="/sitemap-index.xml" class="hover:text-oxide">sitemap</a>
-      <span class="opacity-70">0 trackers</span>
+      <a href="/llms.txt" class="inline-flex min-h-11 items-center hover:text-oxide">llms.txt</a>
+      <a href="/sitemap-index.xml" class="inline-flex min-h-11 items-center hover:text-oxide">sitemap</a>
+      <span>0 trackers</span>
     </div>
   </div>
 </footer>

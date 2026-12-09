@@ -1,5 +1,4 @@
-# L⁰ Labs — Crawler & AI Citation Access Policy
-# Search engines and AI citation crawlers are explicitly welcomed.
+# L⁰ labs · crawler & ai citation access policy
 
 User-agent: *
 Allow: /

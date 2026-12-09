@@ -1,18 +1,18 @@
-# L⁰ Labs — Brand Identity Bible (v3.0 · Industrial Monolith)
+# L⁰ labs — brand identity bible (v3.2 · unboxed monolith)
 
 **Status:** Canonical Brand Specification  
-**Archetype:** Signed Architecture (One-Principal Independent Engineering Lab)  
-**Primary Motto:** *Zero layers. Pure signal.*  
-**Operational Cadence:** *Diagnose the core. Engineer the system. Verify the proof.*  
-**Secondary Statement:** *Quiet systems. Undeniable proof.*  
-**Principal & Founder:** Sahl
+**Archetype:** signed architecture (one-principal independent engineering lab)  
+**Primary Motto:** *zero layers. pure signal.*  
+**Operational Cadence:** *diagnose the core. engineer the system. verify the proof.*  
+**Secondary Statement:** *quiet systems. undeniable proof.*  
+**Principal & Founder:** sahl
 
 ---
 
 ## 00 / Brand Foundation
 
 ### What L⁰ Labs Is
-**L⁰ Labs (Level0 Labs)** is an independent engineering lab operated directly by its founder and backed by deterministic internal automation. We design and engineer hardened digital infrastructure, security baselines, offline-first industrial software, and applied local-first intelligence systems.
+**L⁰ labs (level0 labs)** is an independent software and systems engineering lab operated directly by its founder and backed by AI-assisted workflows and automated verification. We design and engineer custom applications, operational automations, offline-first industrial software, security baselines, and high-craft digital platforms.
 
 We exist for organizations that have outgrown generic templates, noisy marketing agencies, and black-box IT vendors.
 
@@ -39,8 +39,8 @@ How a solo-led agency projects high-status mystery *and* wins high-trust B2B con
 1. **The Monolithic Front Door (`L⁰ Labs`):**
    - Public surfaces (homepage, navigation, visual assets, `/lab` instruments) lead with the **work, method, and proof**—not personal hype, selfies, or freelancer tropes.
    - Tone is calm, understated, slightly subterranean, and selective. Zero popups, zero hype countdowns, zero "Book a Free Growth Call!" noise.
-2. **The Signed Accountability Layer (`Sahl — Principal & Founder, L⁰ Labs`):**
-   - On `/about`, every numbered proposal (`BRIEF // L⁰-XXX`), every client Verification Ledger, business cards, and direct WhatsApp/phone conversations, the work is signed clearly by **Sahl**.
+2. **The Signed Accountability Layer (`sahl · principal & founder, L⁰ labs`):**
+   - On `/#about`, every numbered proposal (`brief // L⁰-xxx`), every client Verification Ledger, business cards, and direct WhatsApp/phone conversations, the work is signed clearly by **sahl**.
    - Clients experience the prestige of a specialized research lab upfront and the immediate clarity of speaking directly to the architect who owns the outcome.
 
 ---
@@ -51,12 +51,12 @@ L⁰ Labs is **one parent brand**—never four competing sub-brands or four sepa
 
 | Index | Discipline | Status | Core Deliverables |
 | :--- | :--- | :--- | :--- |
-| `00` | **Digital Infrastructure** | `ACTIVE` | High-craft commercial websites (manufacturing, bullion/retail, B2B), conversion calculators, Cloudflare edge deployment, technical SEO/GEO/AEO, Google Business Profile optimization. |
-| `01` | **Security** | `ACTIVE` | Infrastructure & application baseline audits, architecture hardening sprints, access/header/exposure remediation, protocol & threat-surface analysis. |
-| `02` | **Industrial Systems** | `ACTIVE` | Offline-first field applications (Android/Flutter + SQLite), Crockford Base32 QR traceability, thermal printer pipelines (TSC/Zebra), CAD/workflow plugins. |
-| `03` | **Applied Lab** | `R&D` | Browser-native WASM data/diagnostic instruments, local-first AI agents, internal automation tooling, original IP prototypes. |
+| `00` | **software & automation** | `active` | Custom web/desktop/mobile applications, internal operations tools, API integrations, AI-assisted workflow automations, local agents. |
+| `01` | **industrial & field systems** | `active` | Offline-first field applications (Android/Flutter + SQLite), Crockford Base32 QR traceability, thermal printer pipelines (TSC/Zebra), CAD/desktop plugins. |
+| `02` | **security & hardening** | `active` | Software & infrastructure baseline audits, architecture hardening sprints, CSP/HSTS/access remediation, client-owned verification ledgers. |
+| `03` | **digital platforms & lab** | `active` | High-craft commercial web platforms, live conversion calculators, Cloudflare edge deployment, SEO/AEO/GEO, policy-compliant GBP, browser-native WASM utilities. |
 
-**Homepage Allocation Rule:** Lead with clear plain-English value for active buyers (`00` Digital Infrastructure, `01` Security, `02` Industrial Systems), while showcasing `03` Applied Lab as live working proof that L⁰ Labs operates deeper than standard agencies.
+**Homepage Allocation Rule:** Present `/` as 5 calm, unboxed beats leading with full-spectrum software & automation, linking seamlessly into `/field-log` and `/lab` for deep technical proof.
 
 ---
 
@@ -74,8 +74,8 @@ The `L⁰` mark is a precision geometric typographic lockup:
 ### Canonical Asset Files (`brand/assets/`)
 - `l0-mark.svg` — Monochrome Graphite (`#111315`) mark for Archival Chalk, paper, invoices, and stamps.
 - `l0-mark-light.svg` — Monochrome Archival Chalk (`#EFECE4`) mark for Void/Machined Graphite digital surfaces.
-- `l0-wordmark-dark.svg` — Horizontal `L⁰ LABS` lockup for light dossiers and print.
-- `l0-wordmark-light.svg` — Horizontal `L⁰ LABS` lockup for dark web headers and presentations.
+- `l0-wordmark-dark.svg` — Horizontal `L⁰ | level0 labs` lockup for light dossiers and print.
+- `l0-wordmark-light.svg` — Horizontal `L⁰ | level0 labs` lockup for dark web headers and presentations.
 - `favicon.svg` — High-contrast `32×32` dark monolith icon (`#0E1012` tile, Chalk `L`, Forged Oxide `#D06B4D` superscript `0`).
 
 ---
@@ -95,8 +95,8 @@ Full machine-readable tokens live in [DESIGN.md](file:///c:/Users/sahl/Desktop/l
 
 ## 05 / Brand Applications & Physical Presence
 
-1. **Website (`web/`):** Dark Monolith canvas, zero cookies/trackers, sub-50KB static payload, live capacity strip from `ops/CAPACITY.json`, `[INSPECT L⁰]` blueprint X-ray toggle, and `/lab` browser-local utilities.
-2. **Client Proposals (`BRIEF // L⁰-XXX`):** Archival Chalk print-ready HTML/PDF dossiers containing Observed Reality, Architecture & Deliverables, In-Scope/Out-of-Scope Boundaries, Verification Criteria, and Fixed Investment.
+1. **Website (`web/`):** Unboxed 3-route Astro 5 monolith (`/`, `/field-log`, `/lab`), zero cookies/trackers, live capacity from `ops/CAPACITY.json`, `[ inspect L⁰ ]` X-ray HUD (`Shift+X`), `⌘k` palette, and `/lab` browser-local utilities.
+2. **Client Proposals (`brief // L⁰-xxx`):** Archival Chalk print-ready HTML/PDF dossiers containing Observed Reality, Architecture & Deliverables, In-Scope/Out-of-Scope Boundaries, Verification Criteria, and Fixed Investment.
 3. **Verification Ledgers:** Delivered at project close so the client owns reproducible before-and-after proof forever.
 4. **Physical Business Card (Local High-Trust Meetings):**
    - **Front:** Heavy matte Graphite (`#17191C`), centered `L⁰` mark in subtle gloss/emboss or Chalk ink, tiny coordinate/index footer. Zero clutter.

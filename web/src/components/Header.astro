@@ -1,5 +1,7 @@
 ---
-import { CAPACITY, SITE } from '../data/site';
+import { SITE } from '../data/site';
+import BrandMark from './BrandMark.astro';
+import CapacityLine from './CapacityLine.astro';
 
 interface Props {
   activePath?: '/' | '/field-log' | '/lab';
@@ -20,34 +22,17 @@ const navLinks = [
   class="site-header sticky top-0 z-50 h-[68px] border-b border-border-dark/60 bg-void/85 backdrop-blur-md"
 >
   <div class="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-6 px-5 md:px-6">
-    <!-- Brand Mark -->
     <a
       href="/"
       class="group inline-flex min-h-11 items-center gap-3 text-ink-dark transition-colors hover:text-oxide"
-      aria-label="L⁰ labs — home"
+      aria-label="L⁰ labs · home"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 120 120"
-        width="26"
-        height="26"
-        aria-hidden="true"
-        class="shrink-0"
-      >
-        <path d="M18 18 H34 V86 H74 V102 H18 Z" fill="currentColor" />
-        <path
-          fill-rule="evenodd"
-          clip-rule="evenodd"
-          d="M90 18 C97.732 18 104 24.268 104 32 V48 C104 55.732 97.732 62 90 62 C82.268 62 76 55.732 76 48 V32 C76 24.268 82.268 18 90 18 Z M90 25.5 C86.41 25.5 83.5 28.41 83.5 32 V48 C83.5 51.59 86.41 54.5 90 54.5 C93.59 54.5 96.5 51.59 96.5 48 V32 C96.5 28.41 93.59 25.5 90 25.5 Z"
-          fill="#D06B4D"
-        />
-      </svg>
+      <BrandMark size={26} />
       <span class="font-sans text-sm font-medium tracking-[0.06em]">
         level0 labs
       </span>
     </a>
 
-    <!-- Desktop Indexed Architectural Navigation -->
     <nav aria-label="primary" class="hidden h-full items-center gap-8 md:flex">
       {
         navLinks.map((link) => {
@@ -62,9 +47,10 @@ const navLinks = [
               ]}
             >
               <span
+                aria-hidden="true"
                 class:list={[
                   'font-mono text-[11px] tnum transition-colors',
-                  isCurrent ? 'text-oxide' : 'text-ink-dark-muted/55',
+                  isCurrent ? 'text-oxide' : 'text-ink-dark-muted',
                 ]}
               >
                 {link.index}
@@ -76,7 +62,6 @@ const navLinks = [
       }
     </nav>
 
-    <!-- Desktop Actions + Mobile Animated Morph Trigger -->
     <div class="flex items-center gap-4">
       <button
         type="button"
@@ -96,7 +81,6 @@ const navLinks = [
         <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
       </a>
 
-      <!-- Mobile 2-line morphing machined menu button -->
       <button
         type="button"
         data-mobile-menu-toggle
@@ -112,7 +96,6 @@ const navLinks = [
   </div>
 </header>
 
-<!-- Full-Viewport Animated Obsidian Mobile Curtain Drawer -->
 <div
   id="mobile-drawer"
   data-mobile-drawer
@@ -123,18 +106,17 @@ const navLinks = [
 >
   <nav aria-label="mobile primary" class="divide-y divide-border-dark/60 border-y border-border-dark/60">
     {
-      navLinks.map((link, idx) => {
+      navLinks.map((link) => {
         const isCurrent = activePath === link.match;
         return (
           <a
             href={link.href}
             data-mobile-nav-link
             aria-current={isCurrent ? 'page' : undefined}
-            style={`--i: ${idx};`}
             class="mobile-drawer-item group flex min-h-[72px] items-baseline justify-between py-4"
           >
             <div class="flex items-baseline gap-4">
-              <span class="font-mono text-xs text-oxide tnum">{link.index}</span>
+              <span aria-hidden="true" class="font-mono text-xs text-oxide tnum">{link.index}</span>
               <span
                 class:list={[
                   'text-2xl font-medium tracking-[-0.02em] transition-colors',
@@ -153,11 +135,8 @@ const navLinks = [
     }
   </nav>
 
-  <div class="mobile-drawer-item space-y-5" style="--i: 4;">
-    <div class="inline-flex items-center gap-2 font-mono text-xs text-ink-dark-muted tnum">
-      <span class="signal-dot h-1.5 w-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
-      <span>{CAPACITY.slots.build_open} of {CAPACITY.slots.build_max} build slots open · {SITE.principal.city} / global</span>
-    </div>
+  <div class="mobile-drawer-item mobile-drawer-footer space-y-5">
+    <CapacityLine />
 
     <a
       href="/#briefing"
@@ -169,13 +148,13 @@ const navLinks = [
     </a>
 
     <div class="flex items-center justify-between pt-2 font-mono text-xs text-ink-dark-muted">
-      <a href={`mailto:${SITE.email}`} class="hover:text-oxide">{SITE.email}</a>
+      <a href={`mailto:${SITE.email}`} class="inline-flex min-h-11 items-center hover:text-oxide">{SITE.email}</a>
       <button
         type="button"
         data-inspect-toggle
         data-mobile-nav-link
         aria-pressed="false"
-        class="hover:text-oxide"
+        class="inline-flex min-h-11 items-center hover:text-oxide"
       >
         [ inspect L⁰ ]
       </button>

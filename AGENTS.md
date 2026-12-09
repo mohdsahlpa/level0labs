@@ -1,4 +1,4 @@
-# AGENTS.md — L⁰ Labs Company Monolith Contract
+# AGENTS.md — L⁰ labs company monolith contract
 
 > Binding operational contract for all AI agents and contributors working inside the `level0labs` monolith.
 > Read `.agents/memory/MEMORY.md` and `DESIGN.md` before modifying brand, copy, UI, or operational artifacts.
@@ -13,7 +13,7 @@
 - **Secondary Statement:** `quiet systems. undeniable proof.`
 - **Archetype:** **signed architecture** — one-principal independent engineering lab.
   - Front door (`web/`, public collateral): monolithic, restrained, work-first `L⁰ labs`.
-  - Direct trust layer (`/about`, `brief // L⁰-xxx` dossiers, verification ledgers, client calls/whatsapp): signed personally as **`sahl — principal & founder, L⁰ labs`**.
+  - Direct trust layer (`/#about`, `brief // L⁰-xxx` dossiers, verification ledgers, client calls/whatsapp): signed personally as **`sahl — principal & founder, L⁰ labs`**.
 - **Solo Reality Rule:** Everything is operated by one principal backed by custom automation. Never invent fake teams, fake offices, fake client logos, or inflated scale ("our global team of specialists").
 
 ---
@@ -24,10 +24,10 @@ Always use zero-indexed taxonomy across docs, web routes, briefs, and internal s
 
 | Index | Discipline | Status | Scope |
 | :--- | :--- | :--- | :--- |
-| `00` | **Digital Infrastructure** | `ACTIVE` | High-craft commercial websites, conversion systems, Cloudflare edge performance, SEO/GEO/AEO, GBP architecture |
-| `01` | **Security** | `ACTIVE` | Infrastructure & application baselines, hardening sprints, threat-surface reduction, protocol reviews |
-| `02` | **Industrial Systems** | `ACTIVE` | Offline-first field apps, Crockford QR traceability, thermal print integrations, CAD/workflow automation |
-| `03` | **Applied Lab** | `R&D` | Browser-native WASM instruments, local-first AI agents, original intellectual property |
+| `00` | **software & automation** | `active` | Custom web/desktop/mobile apps, internal operations tools, API integrations, AI-assisted workflow automations, local agents |
+| `01` | **industrial & field systems** | `active` | Offline-first field apps, Crockford QR traceability, thermal print pipelines, native CAD/desktop plugins |
+| `02` | **security & hardening** | `active` | Software & infrastructure baselines, hardening sprints, threat-surface reduction, protocol reviews |
+| `03` | **digital platforms & lab** | `active` | High-craft commercial web platforms, Cloudflare edge performance, SEO/GEO/AEO, GBP systems, browser-local WASM instruments |
 
 ---
 
@@ -70,10 +70,11 @@ This repository is a **single company monolith** designed so major subsystems ca
 
 ## 05 / Verification Gate
 
-Before committing changes to brand tokens, capacity config, or SVGs, run:
+Before committing changes to brand tokens, capacity config, SVGs, or `web/`, run:
 
 ```powershell
 python scripts/verify_monolith.py
+python scripts/verify_web.py
 ```
 
 All checks (YAML schema, token resolution, WCAG 2.2 AA contrast audit, SVG validity, JSON schemas) must pass with exit code `0`.

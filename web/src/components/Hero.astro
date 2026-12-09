@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import industrialSurface from '../assets/industrial-surface.jpg';
-import { CAPACITY, SITE } from '../data/site';
+import { SITE } from '../data/site';
+import CapacityLine from './CapacityLine.astro';
 ---
 
 <section
@@ -11,13 +12,11 @@ import { CAPACITY, SITE } from '../data/site';
   class="relative"
 >
   <div
-    class="mx-auto grid min-h-[calc(92dvh-64px)] max-w-[1160px] grid-cols-1 items-center gap-12 px-5 pt-14 pb-20 md:px-6 lg:grid-cols-12 lg:gap-14 lg:py-24"
+    class="mx-auto grid min-h-[calc(92dvh-68px)] max-w-[1160px] grid-cols-1 items-center gap-12 px-5 pt-14 pb-20 md:px-6 lg:grid-cols-12 lg:gap-14 lg:py-24"
   >
-    <!-- left column: open typographic authority, zero pill boxes -->
     <div class="flex flex-col items-start lg:col-span-7">
-      <div class="mb-7 inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-ink-dark-muted tnum">
-        <span class="signal-dot h-1.5 w-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
-        <span>{CAPACITY.slots.build_open} of {CAPACITY.slots.build_max} build slots open · {SITE.principal.city} / global</span>
+      <div class="mb-7">
+        <CapacityLine />
       </div>
 
       <h1
@@ -29,21 +28,20 @@ import { CAPACITY, SITE } from '../data/site';
       </h1>
 
       <p class="mt-7 max-w-[46ch] text-base leading-[1.65] text-ink-dark-muted sm:text-lg">
-        independent software &amp; systems lab engineering custom applications, workflow
-        automations, security baselines, and industrial tools — shipped fast through ai-assisted
-        execution.
+        independent engineering lab building custom software, workflow automations, industrial
+        tools, and hardened systems. scoped and shipped directly by the principal.
       </p>
 
       <div class="mt-10 flex flex-wrap items-center gap-7">
         <a
           href="#briefing"
-          class="btn-hardware inline-flex min-h-12 items-center whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.05em] text-ink-light hover:bg-oxide-hover"
+          class="btn-hardware inline-flex min-h-12 items-center whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
         >
           {SITE.primaryCta}
         </a>
         <a
           href="/field-log"
-          class="link-draw min-h-11 font-mono text-xs tracking-[0.05em] text-ink-dark hover:text-oxide"
+          class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
         >
           <span>selected work</span>
           <span aria-hidden="true">→</span>
@@ -51,12 +49,8 @@ import { CAPACITY, SITE } from '../data/site';
       </div>
     </div>
 
-    <!-- right column: borderless atmospheric steel plate fading seamlessly into Void Graphite -->
     <div class="lg:col-span-5">
-      <div
-        data-crosshair-field
-        class="group relative overflow-hidden"
-      >
+      <div data-crosshair-field class="group relative overflow-hidden">
         <div class="overflow-hidden">
           <Image
             src={industrialSurface}
@@ -70,14 +64,8 @@ import { CAPACITY, SITE } from '../data/site';
           />
         </div>
 
-        <!-- seamless edge dissolve into #0E1012 so there is no harsh box boundary -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0"
-          style="background: radial-gradient(ellipse at 52% 46%, transparent 32%, #0E1012 94%), linear-gradient(to top, #0E1012 0%, transparent 28%), linear-gradient(to bottom, #0E1012 0%, transparent 18%);"
-        ></div>
+        <div aria-hidden="true" class="hero-edge-dissolve pointer-events-none absolute inset-0"></div>
 
-        <!-- whisper-subtle optical crosshairs: appear only on active hover -->
         <div
           aria-hidden="true"
           data-crosshair-x
@@ -91,7 +79,7 @@ import { CAPACITY, SITE } from '../data/site';
         <span
           aria-hidden="true"
           data-crosshair-readout
-          class="pointer-events-none absolute right-2 bottom-2 hidden font-mono text-[10px] tracking-[0.08em] text-oxide/80 opacity-0 transition-opacity duration-300 group-hover:opacity-100 tnum lg:inline"
+          class="pointer-events-none absolute right-2 bottom-2 hidden font-mono text-[10px] tracking-[0.08em] text-oxide opacity-0 transition-opacity duration-300 group-hover:opacity-100 tnum lg:inline"
         >
           x:0000 · y:0000
         </span>

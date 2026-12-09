@@ -15,13 +15,13 @@
 - **Inbound (High-Signal Mystique):** Publish **1 deep technical Field Note per month** (architecture teardown, industrial UX study, security baseline breakdown, or browser-local WASM tool release). Skip daily social media churn.
 
 ### Stage 01 — Briefing & Diagnostic (Filter Fast)
-- Every qualified lead enters via one door: **`INITIATE A BRIEFING`** (short 4-field scoping form or direct WhatsApp escalation).
+- Every qualified lead enters via one door: **`initiate a briefing`** (`/#briefing` 3-field underline intake or direct email `brief@level0labs.com`).
 - Generate a numbered Archival Chalk proposal in under 15 minutes using:
   ```powershell
-  python scripts/new_brief.py --client "Company Name" --discipline "00" --scope "Manufacturing Web & GBP System"
+  python scripts/new_brief.py --client "acme forgings" --discipline 00 --scope "custom order automation system"
   ```
-- Export `brief.html` to PDF (`Ctrl+P` → Save as PDF) and send as `BRIEF // L⁰-XXX`.
-- **Rule:** Never write custom software or deep architectures for free during pre-sales. If discovery requires real technical investigation, sell **`L⁰ / DIAGNOSTIC`** first.
+- Export `brief.html` to PDF (`Ctrl+P` → Save as PDF) and send as `brief // L⁰-xxx`.
+- **Rule:** Never build custom software for free during pre-sales. If discovery requires real technical investigation, sell **`L⁰ / diagnostic`** first.
 
 ### Stage 02 — Fixed-Scope Build (Zero Scope Creep)
 - Cap concurrent builds strictly via `ops/CAPACITY.json` (default max: **2 active builds**).
@@ -44,6 +44,6 @@
 
 | Block | Focus | Target Allocation |
 | :--- | :--- | :--- |
-| **Mon – Thu (Deep Core)** | Active client `L⁰ / BUILD` & `L⁰ / DIAGNOSTIC` execution | ~70% |
-| **Friday AM (Pipeline & Ops)** | Run 1 `mfg-prospect-intel` outreach wave, send `BRIEF // L⁰-XXX` dossiers, update `ops/CAPACITY.json`, commit monolith changes | ~15% |
-| **Friday PM / Weekend Lab** | `03 / APPLIED LAB` R&D, `/lab` WASM instruments, or monthly Field Note | ~15% |
+| **Mon – Thu (Deep Core)** | Active client `L⁰ / build` & `L⁰ / diagnostic` execution | ~70% |
+| **Friday AM (Pipeline & Ops)** | Run 1 `mfg-prospect-intel` outreach wave, send `brief // L⁰-xxx` dossiers, update `ops/CAPACITY.json`, commit monolith changes | ~15% |
+| **Friday PM / Weekend Lab** | `03 / digital platforms & lab` WASM tools, internal automation IP, or monthly Field Note | ~15% |

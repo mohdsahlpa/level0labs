@@ -1,5 +1,5 @@
 ---
-import { DISCIPLINES } from '../data/site';
+import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
 ---
 
 <section
@@ -17,19 +17,15 @@ import { DISCIPLINES } from '../data/site';
         what we engineer.
       </h2>
       <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
-        any serious software, automation, or system — engineered cleanly by one principal amplified
-        by ai-assisted workflows and deterministic verification.
+        custom applications, shop-floor tools, security baselines, and edge platforms. scoped and
+        built directly by one principal.
       </p>
     </div>
 
-    <!-- unboxed spotlight index rows: pure typography + 1px hairlines, zero cards -->
-    <div class="spotlight-list mt-14 border-t border-border-dark/80" data-discipline-list>
+    <div class="spotlight-list mt-14 border-t border-border-dark/80">
       {
         DISCIPLINES.map((d) => (
-          <div
-            data-spotlight-item
-            class="border-b border-border-dark/80"
-          >
+          <div data-spotlight-item class="border-b border-border-dark/80">
             <button
               type="button"
               data-discipline-trigger
@@ -57,7 +53,6 @@ import { DISCIPLINES } from '../data/site';
 
             <div
               id={`discipline-panel-${d.index}`}
-              data-discipline-panel
               hidden
               class="pb-8 pl-0 sm:pl-14"
             >
@@ -74,10 +69,18 @@ import { DISCIPLINES } from '../data/site';
                       </li>
                     ))}
                   </ul>
-                  <div class="mt-5 font-mono text-xs text-ink-dark-muted">
-                    status: <span class={d.status === 'active' ? 'text-status-deployed' : 'text-status-rd'}>{d.status}</span>
-                    <span class="mx-2 opacity-40">·</span>
-                    <a href="/field-log" class="link-draw text-ink-dark hover:text-oxide">
+                  <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-dark-muted">
+                    <span>
+                      status:{' '}
+                      <span class={d.status === 'active' ? 'text-status-deployed' : 'text-status-rd'}>
+                        {d.status}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" class="opacity-40">·</span>
+                    <a
+                      href={`/field-log#${fieldLogAnchorId(d.proofRef)}`}
+                      class="link-draw min-h-11 text-ink-dark hover:text-oxide"
+                    >
                       <span>inspect {d.proofRef}</span>
                       <span aria-hidden="true">→</span>
                     </a>

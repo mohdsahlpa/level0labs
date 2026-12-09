@@ -11,8 +11,8 @@
 | **Primary Motto** | `zero layers. pure signal.` | hero lockup, github/org bio, dossier headers, email sign-off. |
 | **Operational Cadence** | `diagnose the core. engineer the system. verify the proof.` | homepage sub-statement, proposal methodology headers, `/about`. |
 | **Secondary Brand Statement** | `quiet systems. undeniable proof.` | print collateral, business cards, social bios, closing statements. |
-| **Short Description (1 sentence)** | `independent engineering lab building hardened digital infrastructure, industrial software, and applied local-first systems.` | meta descriptions, directories, introductions. |
-| **Extended Description (2 sentences)** | `L⁰ labs is a solo-principal engineering practice operating directly from level 0 — eliminating agency layers to deliver verifiable web infrastructure, security baselines, and industrial software. every engagement ships with explicit boundaries and client-owned proof.` | proposals, `/about`, partner introductions. |
+| **Short Description (1 sentence)** | `independent software and systems engineering lab building custom applications, workflow automations, industrial tools, and hardened web platforms.` | meta descriptions, directories, introductions. |
+| **Extended Description (2 sentences)** | `L⁰ labs is a solo-principal engineering practice operating directly from level 0, eliminating agency layers to ship custom software, automations, security baselines, and industrial systems. every engagement closes with explicit boundaries and client-owned proof.` | proposals, `/#about`, partner introductions. |
 
 > **Strict Lowercase Rule (ADR-0002):** Uppercase is reserved exclusively for the `L` in `L⁰` (`L⁰`, `L⁰ labs`, `L⁰-001`). Every other visible brand word, heading, badge, button, and label stays lowercase.
 
@@ -34,11 +34,11 @@
 
 | Generic / Old v1.0 Copy | Upgraded L⁰ Labs Copy (v3.0) |
 | :--- | :--- |
-| *"Start at the fundamentals."* | *"Zero layers. Pure signal."* |
-| *"Contact us to discuss how we can help grow your business."* | *"Initiate a briefing. Active capacity: 1 of 2 build slots open."* |
-| *"View our work"* | *"Inspect the Field Log"* |
-| *"We build high-converting websites and boost your Google rankings."* | *"We engineer fast, verifiable commercial websites and policy-compliant Google Business Profiles built for industrial and high-trust buyers."* |
-| *"Comprehensive cybersecurity solutions for modern enterprises."* | *"Fixed-scope security baselines and hardening sprints—closed with a reproducible Verification Ledger you own."* |
+| *"Start at the fundamentals."* | *"zero layers. pure signal."* |
+| *"Contact us to discuss how we can help grow your business."* | *"initiate a briefing. 1 of 2 build slots open."* |
+| *"View our work"* | *"inspect field log"* |
+| *"We build high-converting websites and boost your Google rankings."* | *"we engineer custom software, workflow automations, industrial tools, and hardened commercial platforms."* |
+| *"Comprehensive cybersecurity solutions for modern enterprises."* | *"fixed-scope security baselines and hardening sprints, closed with a verification ledger you own."* |
 
 ---
 

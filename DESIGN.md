@@ -34,12 +34,6 @@ typography:
     fontWeight: 600
     lineHeight: 1.04
     letterSpacing: -0.03em
-  display-accent:
-    fontFamily: Instrument Serif
-    fontSize: 64px
-    fontWeight: 400
-    lineHeight: 1.04
-    letterSpacing: -0.01em
   headline-lg:
     fontFamily: Instrument Sans
     fontSize: 40px
@@ -169,11 +163,11 @@ components:
     padding: 12px
 ---
 
-# L⁰ Labs — Industrial Monolith Design Specification
+# L⁰ labs — industrial monolith design specification
 
 ## Overview
 
-**L⁰ Labs** is an independent, solo-principal engineering lab operating under the **Signed Architecture** model (*Zero layers. Pure signal.*). Its aesthetic unites two physical references: a **dark, precision-machined instrument enclosure** (Void Graphite) for its digital presence, and **archival engineering dossiers** (Archival Chalk) for technical briefs, audits, and print artifacts.
+**L⁰ labs** is an independent, solo-principal software and systems engineering lab operating under the **signed architecture** model (*zero layers. pure signal.*). Its aesthetic unites two physical references: a **dark, precision-machined instrument enclosure** (void graphite) for its digital presence, and **archival engineering dossiers** (archival chalk) for technical briefs, audits, and print artifacts.
 
 The visual system is deliberately quiet, subterranean, and exact. It communicates technical mastery through restraint, hairline geometry, honest telemetry, and readable structure—never through neon cyber tropes, marketing bloat, or decorative gradients.
 
@@ -183,7 +177,7 @@ The visual system is deliberately quiet, subterranean, and exact. It communicate
 - **Void Graphite (`surface-void`, `#0E1012`):** Primary dark canvas for the website, hero monolith, and navigation. Never pure `#000000`.
 - **Machined Graphite (`surface-graphite`, `#17191C`):** Secondary dark surface for dossier cards, lab instruments, and drawers.
 - **Elevated Graphite (`surface-elevated`, `#1F2227`):** Subtle stepped surface for badges, code wells, and interactive hover states.
-- **Archival Chalk (`surface-chalk`, `#EFECE4`):** Primary light surface for client proposals (`BRIEF // L⁰-XXX`), verification ledgers, business card reverse, and reading-heavy documentation.
+- **Archival Chalk (`surface-chalk`, `#EFECE4`):** Primary light surface for client proposals (`brief // L⁰-xxx`), verification ledgers, business card reverse, and reading-heavy documentation.
 - **Spec Paper (`surface-paper`, `#F7F5EF`):** Clean card/table infill inside Archival Chalk documents.
 
 ### Ink & Accent Discipline
@@ -204,7 +198,7 @@ Status colors communicate lifecycle reality only—never decoration:
 Typography pairs crisp architectural sans-serif clarity with monospace instrument precision under a **strict lowercase casing rule**:
 - **Strict Lowercase Rule (Signature Brand Mechanic):** Uppercase is reserved **exclusively** for the `L` in the `L⁰` mark (`L⁰`, `L⁰ labs`). Every wordmark, headline, nav item, button, badge, dossier index, and label stays lowercase. CSS `text-transform: uppercase` and Tailwind `uppercase` are banned across the brand system.
 - **Display & UI (`Instrument Sans`):** Tight tracking (`-0.03em` on hero) for clean, authoritative lowercase headlines and body copy without developer-template clichés.
-- **Telemetry & Indexing (`IBM Plex Mono`):** Always rendered with `font-variant-numeric: tabular-nums` (`tnum`) for zero-indexed headers (`00 / digital infrastructure`), dossier IDs (`brief // L⁰-001`), status tags (`[deployed]`), coordinates, and payload readouts.
+- **Telemetry & Indexing (`IBM Plex Mono`):** Always rendered with `font-variant-numeric: tabular-nums` (`tnum`) for zero-indexed headers (`00 / software & automation`), dossier IDs (`brief // L⁰-001`), status tags (`[deployed]`), coordinates, and payload readouts.
 
 ## Layout
 
@@ -218,7 +212,7 @@ Typography pairs crisp architectural sans-serif clarity with monospace instrumen
 **Zero drop-shadow bloat.** Depth is established solely through:
 1. **Tonal stepping** (`#0E1012` → `#17191C` → `#1F2227` on dark; `#EFECE4` → `#F7F5EF` on light).
 2. **1px structural hairlines** (`border-dark` `#2A2E35` / `border-light` `#D8D4C9`).
-3. **Subtle blueprint registration marks** (`+` corner ticks or `[INSPECT L⁰]` grid lines) that clarify hierarchy without visual noise.
+3. **Subtle blueprint registration marks** (`+` corner ticks or `[ inspect L⁰ ]` grid lines) that clarify hierarchy without visual noise.
 
 ## Shapes
 
@@ -229,7 +223,7 @@ Typography pairs crisp architectural sans-serif clarity with monospace instrumen
 
 - **Primary Action (Dark):** Forged Oxide (`#D06B4D`) fill with deep Graphite (`#111315`) monospace lowercase label, `2px` radius, minimum `44px` height, visible `2px` focus ring. One dominant primary action per viewport.
 - **Secondary Action (Dark):** Machined Graphite (`#17191C`) fill with `1px` `border-dark-strong` outline and Chalk text.
-- **Field Log Card:** Structured 3-zone dossier row/card: top monospace metadata (`L⁰-001 · 02 / industrial systems · [field prototype]`), middle plain-English summary, bottom scope & verification line.
+- **Field Log Card:** Structured 3-zone dossier row/card: top monospace metadata (`L⁰-001 · 01 / industrial & field systems · [field prototype]`), middle plain-English summary, bottom scope & verification line.
 - **Telemetry Strip:** Compact `36px`–`40px` monospaced bar showing honest live facts (`L⁰ // status: operational · capacity: 1/2 slots · 0 trackers`).
 - **X-Ray Toggle (`[ inspect L⁰ ]`):** Optional signature interaction revealing grid overlays, payload size, and security posture on the live site.
 
