@@ -3,33 +3,33 @@ import capacityData from '../../../ops/CAPACITY.json';
 export const CAPACITY = capacityData;
 
 export const SITE = {
-  name: 'L⁰ Labs',
-  legalName: 'Level0 Labs',
+  name: 'L⁰ labs',
+  legalName: 'level0 labs',
   url: 'https://level0labs.com',
   email: 'brief@level0labs.com',
   whatsappNumber: '910000000000', // Replace with published business WhatsApp digits before production deploy
-  motto: 'Zero layers. Pure signal.',
-  cadence: 'Diagnose the core. Engineer the system. Verify the proof.',
-  secondaryStatement: 'Quiet systems. Undeniable proof.',
-  title: 'L⁰ Labs — Independent Engineering, Security & Industrial Systems',
+  motto: 'zero layers. pure signal.',
+  cadence: 'diagnose the core. engineer the system. verify the proof.',
+  secondaryStatement: 'quiet systems. undeniable proof.',
+  title: 'L⁰ labs — independent engineering, security & industrial systems',
   description:
-    'Solo-principal engineering lab building fast commercial websites, security baselines, and offline-first industrial software. Zero layers. Pure signal.',
+    'solo-principal engineering lab building fast commercial websites, security baselines, and offline-first industrial software. zero layers. pure signal.',
   principal: {
-    name: 'Sahl',
-    title: 'Principal & Founder',
-    city: 'Thrissur',
-    region: 'Kerala',
+    name: 'sahl',
+    title: 'principal & founder',
+    city: 'thrissur',
+    region: 'kerala',
     country: 'IN',
-    coordinates: '10.5276°N 76.2144°E',
+    coordinates: '10.5276°n 76.2144°e',
   },
-  primaryCta: 'Initiate a briefing',
+  primaryCta: 'initiate a briefing',
 } as const;
 
 export interface Discipline {
   index: string;
   slug: string;
   name: string;
-  status: 'ACTIVE' | 'R&D';
+  status: 'active' | 'r&d';
   summary: string;
   idealFor: string;
   deliverables: string[];
@@ -40,62 +40,62 @@ export const DISCIPLINES: Discipline[] = [
   {
     index: '00',
     slug: 'digital-infrastructure',
-    name: 'Digital Infrastructure',
-    status: 'ACTIVE',
+    name: 'digital infrastructure',
+    status: 'active',
     summary:
-      'High-craft commercial websites, conversion utilities, Cloudflare edge performance, technical SEO/AEO/GEO, and policy-compliant Google Business Profile systems.',
-    idealFor: 'Manufacturers, exporters, and high-trust B2B/retail businesses outgrowing slow templates.',
+      'high-craft commercial websites, conversion utilities, cloudflare edge performance, technical seo/aeo/geo, and policy-compliant google business profile systems.',
+    idealFor: 'manufacturers, exporters, and high-trust b2b/retail businesses outgrowing slow templates.',
     deliverables: [
-      'Static-edge Astro + Cloudflare Pages builds (sub-50KB target, zero plugin bloat)',
-      'Structured buyer spec sheets, live calculators, and low-friction WhatsApp/RFQ paths',
-      'Schema-complete SEO, AEO, GEO (/llms.txt + JSON-LD) & policy-compliant GBP setup',
+      'static-edge astro + cloudflare pages builds (sub-50kb target, zero plugin bloat)',
+      'structured buyer spec sheets, live calculators, and low-friction whatsapp/rfq paths',
+      'schema-complete seo, aeo, geo (/llms.txt + json-ld) & policy-compliant gbp setup',
     ],
-    proofRef: 'L0-002',
+    proofRef: 'L⁰-002',
   },
   {
     index: '01',
     slug: 'security',
-    name: 'Security',
-    status: 'ACTIVE',
+    name: 'security',
+    status: 'active',
     summary:
-      'Scoped web and infrastructure security baselines, architecture hardening sprints, access/header remediation, and reproducible threat-surface reduction.',
-    idealFor: 'SMBs and engineering teams wanting concrete fixes instead of 90-page compliance slide decks.',
+      'scoped web and infrastructure security baselines, architecture hardening sprints, access/header remediation, and reproducible threat-surface reduction.',
+    idealFor: 'smbs and engineering teams wanting concrete fixes instead of 90-page compliance slide decks.',
     deliverables: [
-      'Level 0 Security & Architecture Baseline with prioritized remediation plan',
-      'CSP, HSTS, TLS, access control, and deployment exposure hardening',
-      'Client-owned Verification Ledger with reproducible before-and-after checks',
+      'level 0 security & architecture baseline with prioritized remediation plan',
+      'csp, hsts, tls, access control, and deployment exposure hardening',
+      'client-owned verification ledger with reproducible before-and-after checks',
     ],
-    proofRef: 'L0-004',
+    proofRef: 'L⁰-004',
   },
   {
     index: '02',
     slug: 'industrial-systems',
-    name: 'Industrial Systems',
-    status: 'ACTIVE',
+    name: 'industrial systems',
+    status: 'active',
     summary:
-      'Offline-first shop-floor software, Crockford Base32 QR material traceability, direct thermal label printing, and CAD workflow automation plugins.',
-    idealFor: 'Forging plants, manufacturing floors, and engineering teams operating under harsh physical constraints.',
+      'offline-first shop-floor software, crockford base32 qr material traceability, direct thermal label printing, and cad workflow automation plugins.',
+    idealFor: 'forging plants, manufacturing floors, and engineering teams operating under harsh physical constraints.',
     deliverables: [
-      'Offline-first Android/Flutter + local SQLite field trackers (WCAG-AAA gloved touch UX)',
-      'Error-resistant Crockford-32 QR encoding + direct TSC/Zebra thermal label pipelines',
-      'Native C#/.NET AutoCAD plugins and custom legacy workflow bridges',
+      'offline-first android/flutter + local sqlite field trackers (wcag-aaa gloved touch ux)',
+      'error-resistant crockford-32 qr encoding + direct tsc/zebra thermal label pipelines',
+      'native c#/.net autocad plugins and custom legacy workflow bridges',
     ],
-    proofRef: 'L0-001',
+    proofRef: 'L⁰-001',
   },
   {
     index: '03',
     slug: 'applied-lab',
-    name: 'Applied Lab',
-    status: 'R&D',
+    name: 'applied lab',
+    status: 'r&d',
     summary:
-      'Browser-native WebAssembly (WASM) instruments, local-first AI agents, and zero-cloud utilities engineered to run entirely on client hardware.',
-    idealFor: 'Internal IP development and select R&D collaborations requiring zero external data leakage.',
+      'browser-native webassembly (wasm) instruments, local-first ai agents, and zero-cloud utilities engineered to run entirely on client hardware.',
+    idealFor: 'internal ip development and select r&d collaborations requiring zero external data leakage.',
     deliverables: [
-      'Client-side DuckDB-WASM / OPFS data inspection and transformation tools',
-      'Local ONNX / Piper voice and inference agents with zero cloud dependency',
-      'Public zero-login utilities shipped directly inside the L⁰ Lab drawer',
+      'client-side duckdb-wasm / opfs data inspection and transformation tools',
+      'local onnx / piper voice and inference agents with zero cloud dependency',
+      'public zero-login utilities shipped directly inside the L⁰ lab drawer',
     ],
-    proofRef: 'L0-004',
+    proofRef: 'L⁰-004',
   },
 ];
 
@@ -103,7 +103,7 @@ export interface FieldLogItem {
   id: string;
   title: string;
   discipline: string;
-  status: 'DEPLOYED' | 'FIELD PROTOTYPE' | 'PROTOTYPE' | 'INTERNAL R&D';
+  status: 'deployed' | 'field prototype' | 'prototype' | 'internal r&d';
   attribution: string;
   summary: string;
   constraints: string;
@@ -114,58 +114,58 @@ export interface FieldLogItem {
 
 export const FIELD_LOG: FieldLogItem[] = [
   {
-    id: 'L0-001',
-    title: 'Offline-First Steel Forging QR Traceability',
-    discipline: '02 / INDUSTRIAL SYSTEMS',
-    status: 'FIELD PROTOTYPE',
-    attribution: 'Industrial Forging Floor Pilot',
+    id: 'L⁰-001',
+    title: 'offline-first steel forging qr traceability',
+    discipline: '02 / industrial systems',
+    status: 'field prototype',
+    attribution: 'industrial forging floor pilot',
     summary:
-      'Offline Android material tracking and 2x2-inch thermal label pipeline engineered for spotty factory Wi-Fi and gloved operators.',
+      'offline android material tracking and 2x2-inch thermal label pipeline engineered for spotty factory wi-fi and gloved operators.',
     constraints:
-      'Zero cloud dependency on shop floor, 56dp high-contrast dark UI targets, and unambiguous Crockford Base32 serial tags.',
-    verification: 'Tested live QR scan legibility, offline SQLite persistence, and direct TSC/Zebra thermal print output.',
-    stack: ['Flutter', 'SQLite', 'Crockford-32 QR', 'TSC / Zebra Print'],
+      'zero cloud dependency on shop floor, 56dp high-contrast dark ui targets, and unambiguous crockford base32 serial tags.',
+    verification: 'tested live qr scan legibility, offline sqlite persistence, and direct tsc/zebra thermal print output.',
+    stack: ['flutter', 'sqlite', 'crockford-32 qr', 'tsc / zebra print'],
     imageKey: 'forging',
   },
   {
-    id: 'L0-002',
-    title: 'Live Bullion Rate & Bilingual Conversion Architecture',
-    discipline: '00 / DIGITAL INFRASTRUCTURE',
-    status: 'DEPLOYED',
-    attribution: 'Regional Precious Metals & Bullion Desk (Calicut)',
+    id: 'L⁰-002',
+    title: 'live bullion rate & bilingual conversion architecture',
+    discipline: '00 / digital infrastructure',
+    status: 'deployed',
+    attribution: 'regional precious metals & bullion desk (calicut)',
     summary:
-      'Conversion-engineered bullion and pledged-gold digital system combining instant rate visibility, bilingual EN/Malayalam clarity, and structured WhatsApp rate-locks.',
+      'conversion-engineered bullion and pledged-gold digital system combining instant rate visibility, bilingual en/malayalam clarity, and structured whatsapp rate-locks.',
     constraints:
-      'Sub-second mobile load for showroom/Instagram traffic, transparent tabular pricing, and Cloudflare edge SEO/GEO/AEO.',
-    verification: 'Verified zero-CLS mobile calculator rendering, live edge headers, and Google Business Profile alignment.',
-    stack: ['Cloudflare Pages', 'Live Rate Estimators', 'SEO / GEO / AEO', 'WhatsApp Funnel'],
+      'sub-second mobile load for showroom/instagram traffic, transparent tabular pricing, and cloudflare edge seo/geo/aeo.',
+    verification: 'verified zero-cls mobile calculator rendering, live edge headers, and google business profile alignment.',
+    stack: ['cloudflare pages', 'live rate estimators', 'seo / geo / aeo', 'whatsapp funnel'],
     imageKey: 'steel',
   },
   {
-    id: 'L0-003',
-    title: 'Generative Floor-Plan AutoCAD .NET Plugin',
-    discipline: '02 / INDUSTRIAL SYSTEMS',
-    status: 'PROTOTYPE',
-    attribution: 'CAD Workflow Automation Build',
+    id: 'L⁰-003',
+    title: 'generative floor-plan autocad .net plugin',
+    discipline: '02 / industrial systems',
+    status: 'prototype',
+    attribution: 'cad workflow automation build',
     summary:
-      'Native AutoCAD plugin reading closed plot-boundary polylines and generating structured room layouts directly as editable CAD entities.',
+      'native autocad plugin reading closed plot-boundary polylines and generating structured room layouts directly as editable cad entities.',
     constraints:
-      'Multi-targeted across .NET 8 and .NET Framework 4.8 to run cleanly across both modern and legacy AutoCAD installations.',
-    verification: 'Validated native polyline ingestion, layer isolation, and deterministic mock/live API fallback inside AutoCAD.',
-    stack: ['C#', '.NET 8 / net48', 'AutoCAD .NET API', 'WPF MVVM'],
+      'multi-targeted across .net 8 and .net framework 4.8 to run cleanly across both modern and legacy autocad installations.',
+    verification: 'validated native polyline ingestion, layer isolation, and deterministic mock/live api fallback inside autocad.',
+    stack: ['c#', '.net 8 / net48', 'autocad .net api', 'wpf mvvm'],
   },
   {
-    id: 'L0-004',
-    title: 'Browser-Native WASM Data & Local ONNX Voice Engines',
-    discipline: '03 / APPLIED LAB',
-    status: 'INTERNAL R&D',
-    attribution: 'L⁰ Labs Internal IP',
+    id: 'L⁰-004',
+    title: 'browser-native wasm data & local onnx voice engines',
+    discipline: '03 / applied lab',
+    status: 'internal r&d',
+    attribution: 'L⁰ labs internal ip',
     summary:
-      'Zero-backend browser data wrangling using DuckDB-WASM/OPFS alongside a local Python voice agent powered by ONNX Runtime and Piper TTS.',
+      'zero-backend browser data wrangling using duckdb-wasm/opfs alongside a local python voice agent powered by onnx runtime and piper tts.',
     constraints:
-      'Strict local execution so sensitive files and voice streams never touch third-party APIs or incur recurring server costs.',
-    verification: 'Benchmarked client-side streaming I/O and local audio inference loops in isolated test environments.',
-    stack: ['DuckDB-WASM', 'OPFS', 'ONNX Runtime', 'Piper TTS', 'Litestar'],
+      'strict local execution so sensitive files and voice streams never touch third-party apis or incur recurring server costs.',
+    verification: 'benchmarked client-side streaming i/o and local audio inference loops in isolated test environments.',
+    stack: ['duckdb-wasm', 'opfs', 'onnx runtime', 'piper tts', 'litestar'],
   },
 ];
 
@@ -183,48 +183,48 @@ export interface OfferTier {
 export const OFFERS: OfferTier[] = [
   {
     index: '00',
-    code: 'L⁰ / DIAGNOSTIC',
-    name: 'Technical Teardown & Architecture Spec',
-    duration: '3–5 Days · Fixed Fee',
-    cadenceStep: 'Diagnose the core',
+    code: 'L⁰ / diagnostic',
+    name: 'technical teardown & architecture spec',
+    duration: '3–5 days · fixed fee',
+    cadenceStep: 'diagnose the core',
     summary:
-      'Measured inspection of your current website, security exposure, or shop-floor workflow before committing to a full build.',
+      'measured inspection of your current website, security exposure, or shop-floor workflow before committing to a full build.',
     deliverables: [
-      'Archival Chalk BRIEF // L⁰-XXX with verified observed facts',
-      'Prioritized architecture, conversion, or hardening specification',
-      'Explicit In-Scope / Out-of-Scope build estimate (credited if you proceed)',
+      'archival chalk brief // L⁰-xxx with verified observed facts',
+      'prioritized architecture, conversion, or hardening specification',
+      'explicit in-scope / out-of-scope build estimate (credited if you proceed)',
     ],
-    boundary: 'Scoped technical review—distinct from formal third-party ISO/SOC2 certification.',
+    boundary: 'scoped technical review — distinct from formal third-party iso/soc2 certification.',
   },
   {
     index: '01',
-    code: 'L⁰ / BUILD',
-    name: 'Fixed-Scope System Delivery',
-    duration: '2–4 Weeks · Fixed Scope',
-    cadenceStep: 'Engineer the system',
+    code: 'L⁰ / build',
+    name: 'fixed-scope system delivery',
+    duration: '2–4 weeks · fixed scope',
+    cadenceStep: 'engineer the system',
     summary:
-      'Direct end-to-end engineering by the principal—commercial web infrastructure, security hardening sprint, or custom industrial software.',
+      'direct end-to-end engineering by the principal — commercial web infrastructure, security hardening sprint, or custom industrial software.',
     deliverables: [
-      'Production deployment on client-owned accounts (Cloudflare Pages / Repo)',
-      'Zero-bloat performance, WCAG 2.2 AA accessibility, and SEO/AEO/GEO baseline',
-      'Signed Client Verification Ledger with reproducible before-and-after proof',
+      'production deployment on client-owned accounts (cloudflare pages / repo)',
+      'zero-bloat performance, wcag 2.2 aa accessibility, and seo/aeo/geo baseline',
+      'signed client verification ledger with reproducible before-and-after proof',
     ],
-    boundary: '50% on acceptance to lock a build slot · 50% on Verification Ledger handoff.',
+    boundary: '50% on acceptance to lock a build slot · 50% on verification ledger handoff.',
   },
   {
     index: '02',
-    code: 'L⁰ / RETAINER',
-    name: 'Direct Principal Engineering Partner',
-    duration: 'Monthly · Max 2–3 Clients',
-    cadenceStep: 'Verify the proof',
+    code: 'L⁰ / retainer',
+    name: 'direct principal engineering partner',
+    duration: 'monthly · max 2–3 clients',
+    cadenceStep: 'verify the proof',
     summary:
-      'Quiet ongoing technical stewardship for completed build clients—security hygiene, iterative utilities, and priority engineering access.',
+      'quiet ongoing technical stewardship for completed build clients — security hygiene, iterative utilities, and priority engineering access.',
     deliverables: [
-      'Scheduled security header, dependency, and performance verification',
-      'Iterative feature builds, internal automations, and catalog updates',
-      'Direct principal communication with zero ticket queues or junior handoffs',
+      'scheduled security header, dependency, and performance verification',
+      'iterative feature builds, internal automations, and catalog updates',
+      'direct principal communication with zero ticket queues or junior handoffs',
     ],
-    boundary: 'Available exclusively after completing a Diagnostic or Build engagement.',
+    boundary: 'available exclusively after completing a diagnostic or build engagement.',
   },
 ];
 
@@ -235,49 +235,49 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'What does L⁰ Labs build?',
+    question: 'what does L⁰ labs build?',
     answer:
-      'L⁰ Labs builds fast, hardened commercial websites and policy-compliant Google Business Profile systems for manufacturers and B2B businesses, executes fixed-scope security baselines and hardening sprints, and engineers offline-first industrial software such as QR traceability apps and CAD plugins.',
+      'L⁰ labs builds fast, hardened commercial websites and policy-compliant google business profile systems for manufacturers and b2b businesses, executes fixed-scope security baselines and hardening sprints, and engineers offline-first industrial software such as qr traceability apps and cad plugins.',
   },
   {
-    question: 'Why hire a solo-principal engineering lab instead of a larger agency?',
+    question: 'why hire a solo-principal engineering lab instead of a larger agency?',
     answer:
-      'Larger agencies hand clients from sales account managers to junior developers, losing technical accuracy at every layer. At L⁰ Labs, Sahl handles diagnosis, architecture, implementation, and verification directly—capping active builds at two engagements at a time to protect craft.',
+      'larger agencies hand clients from sales account managers to junior developers, losing technical accuracy at every layer. at L⁰ labs, sahl handles diagnosis, architecture, implementation, and verification directly — capping active builds at two engagements at a time to protect craft.',
   },
   {
-    question: 'Who owns the code, domain, and hosting after launch?',
+    question: 'who owns the code, domain, and hosting after launch?',
     answer:
-      'You own 100% of the source repository, domain, and deployment accounts such as Cloudflare Pages. Every engagement closes with a Client Verification Ledger documenting before-and-after metrics and reproducible checks—with zero vendor lock-in.',
+      'you own 100% of the source repository, domain, and deployment accounts such as cloudflare pages. every engagement closes with a client verification ledger documenting before-and-after metrics and reproducible checks — with zero vendor lock-in.',
   },
   {
-    question: 'Do you guarantee Google #1 rankings or a specific number of leads?',
+    question: 'do you guarantee google #1 rankings or a specific number of leads?',
     answer:
-      'No. L⁰ Labs engineers technically clean, fast, schema-complete websites and policy-compliant Google Business Profiles backed by real facts, and never makes unverified ranking or lead-count guarantees.',
+      'no. L⁰ labs engineers technically clean, fast, schema-complete websites and policy-compliant google business profiles backed by real facts, and never makes unverified ranking or lead-count guarantees.',
   },
   {
-    question: 'Where does L⁰ Labs operate?',
+    question: 'where does L⁰ labs operate?',
     answer:
-      'L⁰ Labs is based in Thrissur, Kerala, India, working closely with manufacturers and commercial businesses across Kerala, Coimbatore, Chennai, and Bengaluru, alongside remote B2B engagements worldwide.',
+      'L⁰ labs is based in thrissur, kerala, india, working closely with manufacturers and commercial businesses across kerala, coimbatore, chennai, and bengaluru, alongside remote b2b engagements worldwide.',
   },
 ];
 
 export const COMPARISON_ROWS = [
   {
-    dimension: 'Who does the work',
-    agency: 'Sales rep pitches; junior team builds',
-    freelancer: 'Solo generalist, ad-hoc process',
-    l0: 'Principal engineer (Sahl) from Day 1 to verification',
+    dimension: 'who does the work',
+    agency: 'sales rep pitches; junior team builds',
+    freelancer: 'solo generalist, ad-hoc process',
+    l0: 'principal engineer (sahl) from day 1 to verification',
   },
   {
-    dimension: 'Stack & maintenance',
-    agency: 'Heavy CMS plugins & recurring retainer lock-in',
-    freelancer: 'Inconsistent templates & fragile hosting',
-    l0: 'Static edge / offline-first systems you own outright',
+    dimension: 'stack & maintenance',
+    agency: 'heavy cms plugins & recurring retainer lock-in',
+    freelancer: 'inconsistent templates & fragile hosting',
+    l0: 'static edge / offline-first systems you own outright',
   },
   {
-    dimension: 'Proof at handoff',
-    agency: 'Vanity slide deck & vague claims',
-    freelancer: 'Live link only',
-    l0: 'Signed Verification Ledger with reproducible checks',
+    dimension: 'proof at handoff',
+    agency: 'vanity slide deck & vague claims',
+    freelancer: 'live link only',
+    l0: 'signed verification ledger with reproducible checks',
   },
 ] as const;

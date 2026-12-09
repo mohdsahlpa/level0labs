@@ -78,8 +78,7 @@
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
   padding: 12px 18px;
   border-radius: 2px;
   transition: top 160ms var(--ease-machined);

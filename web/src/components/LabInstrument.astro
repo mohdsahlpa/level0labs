@@ -9,30 +9,28 @@
 >
   <div class="mx-auto max-w-[1160px] px-5 md:px-6">
     <div class="max-w-[64ch]" data-reveal>
-      <span class="mb-3 block font-mono text-xs tracking-[0.1em] uppercase text-oxide tnum">
-        04 // APPLIED LAB INSTRUMENT
+      <span class="mb-3 block font-mono text-xs tracking-[0.08em] text-oxide tnum">
+        04 // applied lab instrument
       </span>
       <h2
         id="lab-heading"
         class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[40px]"
       >
-        Working proof, running locally in your browser.
+        working proof, running locally in your browser.
       </h2>
       <p class="mt-4 text-base leading-[1.6] text-ink-dark-muted">
-        Agencies claim engineering depth with slide decks. L⁰ Labs ships working client-side
-        instruments. Test our Crockford Base32 industrial serial tag generator below—derived from
+        agencies claim engineering depth with slide decks. L⁰ labs ships working client-side
+        instruments. test our crockford base32 industrial serial tag generator below — derived from
         our steel forging traceability work, running with zero backend upload.
       </p>
     </div>
 
-    <!-- Layout Family 4: Asymmetric 2-Tile Workbench (exactly 2 cells, zero empty slots) -->
     <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12" data-reveal>
-      <!-- Tile 1 (7 cols): Live Browser-Local Controls -->
       <div class="rounded-[4px] border border-border-dark bg-graphite p-6 lg:col-span-7">
         <div class="flex items-center justify-between border-b border-border-dark pb-4 font-mono text-xs tnum">
-          <span class="text-ink-dark">LAB-01 // CROCKFORD-32 SERIAL TAG GENERATOR</span>
+          <span class="text-ink-dark">lab-01 // crockford-32 serial tag generator</span>
           <span class="rounded-[2px] border border-border-dark-strong bg-elevated px-2 py-0.5 text-[11px] text-status-deployed">
-            [LOCAL · 0 NETWORK]
+            [local · 0 network]
           </span>
         </div>
 
@@ -40,26 +38,26 @@
           <div>
             <label
               for="lab-prefix"
-              class="block font-mono text-[11px] tracking-[0.06em] uppercase text-ink-dark-muted"
+              class="block font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted"
             >
-              Plant / Batch Prefix
+              plant / batch prefix
             </label>
             <input
               id="lab-prefix"
               name="prefix"
               type="text"
               maxlength="6"
-              value="SIFL"
-              class="mt-2 min-h-11 w-full rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-sm uppercase text-ink-dark"
+              value="sifl"
+              class="mt-2 min-h-11 w-full rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-sm lowercase text-ink-dark"
             />
           </div>
 
           <div>
             <label
               for="lab-start"
-              class="block font-mono text-[11px] tracking-[0.06em] uppercase text-ink-dark-muted"
+              class="block font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted"
             >
-              Start Sequence
+              start sequence
             </label>
             <input
               id="lab-start"
@@ -75,9 +73,9 @@
           <div>
             <label
               for="lab-count"
-              class="block font-mono text-[11px] tracking-[0.06em] uppercase text-ink-dark-muted"
+              class="block font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted"
             >
-              Batch Size (1–12)
+              batch size (1–12)
             </label>
             <input
               id="lab-count"
@@ -91,53 +89,50 @@
           </div>
         </form>
 
-        <!-- Output Batch Table -->
         <div class="mt-5 rounded-[2px] border border-border-dark bg-void p-4">
           <div class="flex items-center justify-between font-mono text-[11px] text-ink-dark-muted">
-            <span>GENERATED TAGS (EXCLUDES I, L, O, U + MOD-37 CHECK)</span>
-            <span data-lab-status aria-live="polite" class="text-oxide">READY</span>
+            <span>generated tags (excludes i, l, o, u + mod-37 check)</span>
+            <span data-lab-status aria-live="polite" class="text-oxide">ready</span>
           </div>
           <pre
             data-lab-output
             class="mt-3 max-h-40 overflow-y-auto font-mono text-xs leading-[1.7] text-ink-dark tnum"
-          >SIFL-00010K-T
-SIFL-00010M-V
-SIFL-00010N-W
-SIFL-00010P-X
-SIFL-00010Q-Y</pre>
+          >sifl-00010k-t
+sifl-00010m-v
+sifl-00010n-w
+sifl-00010p-x
+sifl-00010q-y</pre>
         </div>
 
         <div class="mt-4 flex flex-wrap gap-3">
           <button
             type="button"
             data-lab-copy
-            class="btn-hardware inline-flex min-h-11 items-center rounded-[2px] border border-border-dark-strong bg-elevated px-4 font-mono text-xs tracking-[0.06em] uppercase text-ink-dark hover:border-oxide hover:text-oxide"
+            class="btn-hardware inline-flex min-h-11 items-center rounded-[2px] border border-border-dark-strong bg-elevated px-4 font-mono text-xs tracking-[0.04em] text-ink-dark hover:border-oxide hover:text-oxide"
           >
-            Copy Batch CSV
+            copy batch csv
           </button>
           <button
             type="button"
             data-lab-download
-            class="btn-hardware inline-flex min-h-11 items-center rounded-[2px] border border-border-dark-strong bg-void px-4 font-mono text-xs tracking-[0.06em] uppercase text-ink-dark-muted hover:border-oxide hover:text-ink-dark"
+            class="btn-hardware inline-flex min-h-11 items-center rounded-[2px] border border-border-dark-strong bg-void px-4 font-mono text-xs tracking-[0.04em] text-ink-dark-muted hover:border-oxide hover:text-ink-dark"
           >
-            Download 2x2 Label SVG
+            download 2x2 label svg
           </button>
         </div>
       </div>
 
-      <!-- Tile 2 (5 cols): Live Thermal Label Print Preview (Archival Chalk Plate) -->
       <div class="flex flex-col justify-between rounded-[4px] border border-border-dark bg-graphite p-6 lg:col-span-5">
         <div>
-          <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.08em] uppercase text-ink-dark-muted">
-            <span>THERMAL LABEL PREVIEW · 2x2 IN</span>
-            <span class="tnum">WCAG AAA</span>
+          <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.05em] text-ink-dark-muted">
+            <span>thermal label preview · 2x2 in</span>
+            <span class="tnum">wcag aaa</span>
           </div>
 
           <div
             data-lab-svg-wrap
             class="mt-4 flex items-center justify-center rounded-[2px] border border-border-dark bg-void p-6"
           >
-            <!-- Initial SSR deterministic preview updated live by monolith-runtime.ts -->
             <svg
               data-lab-label-svg
               xmlns="http://www.w3.org/2000/svg"
@@ -145,21 +140,21 @@ SIFL-00010Q-Y</pre>
               width="210"
               height="210"
               role="img"
-              aria-label="Generated industrial thermal serial label preview"
+              aria-label="generated industrial thermal serial label preview"
             >
               <rect width="240" height="240" fill="#EFECE4" />
               <rect x="10" y="10" width="220" height="220" fill="none" stroke="#111315" stroke-width="2" />
-              <text x="22" y="34" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#111315">L⁰ TRACE // THERMAL 2x2</text>
+              <text x="22" y="34" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#111315">L⁰ trace // thermal 2x2</text>
               <line x1="10" y1="44" x2="230" y2="44" stroke="#111315" stroke-width="1" />
               <g data-lab-matrix transform="translate(56, 56)"></g>
               <line x1="10" y1="192" x2="230" y2="192" stroke="#111315" stroke-width="1" />
-              <text data-lab-serial-text x="120" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#111315">SIFL-00010K-T</text>
+              <text data-lab-serial-text x="120" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#111315">sifl-00010k-t</text>
             </svg>
           </div>
         </div>
 
         <p class="mt-4 font-mono text-[11px] leading-[1.6] text-ink-dark-muted">
-          Crockford Base32 eliminates ambiguous characters (`I`, `L`, `O`, `U`) so grease-stained
+          crockford base32 eliminates ambiguous characters (i, l, o, u) so grease-stained
           forging tags stay human-readable and checksum-verifiable offline.
         </p>
       </div>

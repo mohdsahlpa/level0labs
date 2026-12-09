@@ -9,22 +9,20 @@ import { DISCIPLINES } from '../data/site';
   class="border-b border-border-dark py-20 md:py-28"
 >
   <div class="mx-auto max-w-[1160px] px-5 md:px-6">
-    <!-- Clean stacked heading (no eyebrow per Eyebrow Restraint rule) -->
     <div class="max-w-[65ch]" data-reveal>
       <h2
         id="disciplines-heading"
         class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[40px]"
       >
-        Four zero-indexed disciplines under one principal.
+        four zero-indexed disciplines under one principal.
       </h2>
       <p class="mt-4 text-base leading-[1.6] text-ink-dark-muted">
-        L⁰ Labs operates across commercial digital infrastructure, security baselines, offline
-        industrial software, and browser-native R&amp;D—keeping one unified engineering standard
+        L⁰ labs operates across commercial digital infrastructure, security baselines, offline
+        industrial software, and browser-native r&amp;d — keeping one unified engineering standard
         from metal to interface.
       </p>
     </div>
 
-    <!-- Layout Family 1: Full-width 1px hairline interactive index rows -->
     <div class="mt-12 border-t border-border-dark" data-discipline-list>
       {
         DISCIPLINES.map((d, idx) => (
@@ -40,7 +38,7 @@ import { DISCIPLINES } from '../data/site';
               class="flex w-full min-h-[76px] items-center justify-between gap-4 py-5 text-left"
             >
               <div class="flex flex-wrap items-baseline gap-4 md:gap-8">
-                <span class="font-mono text-sm font-medium tracking-[0.08em] text-oxide tnum">
+                <span class="font-mono text-sm font-medium tracking-[0.06em] text-oxide tnum">
                   {d.index}
                 </span>
                 <span class="text-xl font-medium tracking-[-0.015em] text-ink-dark md:text-2xl">
@@ -48,8 +46,8 @@ import { DISCIPLINES } from '../data/site';
                 </span>
                 <span
                   class:list={[
-                    'rounded-[2px] border border-border-dark-strong bg-elevated px-2 py-0.5 font-mono text-[11px] tracking-[0.06em] tnum',
-                    d.status === 'ACTIVE' ? 'text-status-deployed' : 'text-status-rd',
+                    'rounded-[2px] border border-border-dark-strong bg-elevated px-2 py-0.5 font-mono text-[11px] tracking-[0.05em] tnum',
+                    d.status === 'active' ? 'text-status-deployed' : 'text-status-rd',
                   ]}
                 >
                   [{d.status}]
@@ -74,12 +72,12 @@ import { DISCIPLINES } from '../data/site';
                 <div class="lg:col-span-5">
                   <p class="text-sm leading-[1.65] text-ink-dark">{d.summary}</p>
                   <p class="mt-4 font-mono text-xs leading-[1.6] text-ink-dark-muted">
-                    <span class="text-oxide">IDEAL BUYER:</span> {d.idealFor}
+                    <span class="text-oxide">ideal buyer:</span> {d.idealFor}
                   </p>
                 </div>
                 <div class="border-t border-border-dark pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-                  <div class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-dark-muted">
-                    Concrete Deliverables
+                  <div class="font-mono text-[11px] tracking-[0.06em] text-ink-dark-muted">
+                    concrete deliverables
                   </div>
                   <ul class="mt-3 space-y-2.5 text-sm text-ink-dark">
                     {d.deliverables.map((item) => (
@@ -90,12 +88,12 @@ import { DISCIPLINES } from '../data/site';
                     ))}
                   </ul>
                   <div class="mt-5 flex items-center justify-between border-t border-border-dark pt-4 font-mono text-xs">
-                    <span class="text-ink-dark-muted tnum">REFERENCE ARTIFACT: {d.proofRef}</span>
+                    <span class="text-ink-dark-muted tnum">reference artifact: {d.proofRef}</span>
                     <a
                       href="#field-log"
                       class="text-oxide underline-offset-4 hover:underline"
                     >
-                      Inspect in Field Log →
+                      inspect in field log →
                     </a>
                   </div>
                 </div>

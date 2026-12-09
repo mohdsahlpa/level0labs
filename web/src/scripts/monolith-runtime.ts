@@ -1,7 +1,7 @@
 import Lenis from 'lenis';
 
-const CROCKFORD_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const CROCKFORD_CHECK = '0123456789ABCDEFGHJKMNPQRSTVWXYZ*~$=U';
+const CROCKFORD_ALPHABET = '0123456789abcdefghjkmnpqrstvwxyz';
+const CROCKFORD_CHECK = '0123456789abcdefghjkmnpqrstvwxyz*~$=u';
 
 function encodeCrockford32(value: number, width = 6): string {
   let n = Math.max(0, Math.floor(value));
@@ -14,7 +14,7 @@ function encodeCrockford32(value: number, width = 6): string {
 }
 
 function crockfordTag(prefix: string, seq: number): string {
-  const cleanPrefix = (prefix.replace(/[^a-zA-Z0-9]/g, '').toUpperCase() || 'L0').slice(0, 6);
+  const cleanPrefix = (prefix.replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'L⁰').slice(0, 6);
   const body = encodeCrockford32(seq, 6);
   const check = CROCKFORD_CHECK[seq % 37];
   return `${cleanPrefix}-${body}-${check}`;
@@ -62,9 +62,9 @@ function initMonolith(): void {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-  // 1. Styled DevTools Console Dossier
+  // 1. styled devtools console dossier (strict lowercase, only L in L⁰ uppercase)
   console.log(
-    '%c L⁰ LABS %c ZERO LAYERS. PURE SIGNAL. \n%cStatic Cloudflare Pages edge build · 0 cookies · 0 third-party trackers.\nInspecting source before hiring? Good instinct.\nDirect principal line: brief@level0labs.com',
+    '%c L⁰ labs %c zero layers. pure signal. \n%cstatic cloudflare pages edge build · 0 cookies · 0 third-party trackers.\ninspecting source before hiring? good instinct.\ndirect principal line: brief@level0labs.com',
     'background:#0E1012;color:#EFECE4;font-weight:700;padding:4px 8px;border:1px solid #3E434C;',
     'background:#D06B4D;color:#111315;font-weight:700;padding:4px 8px;',
     'color:#969A94;font-family:monospace;line-height:1.6;'
@@ -172,7 +172,7 @@ function initMonolith(): void {
           if (xBar) xBar.style.transform = `translate3d(${lx.toFixed(1)}px, 0, 0)`;
           if (yBar) yBar.style.transform = `translate3d(0, ${ly.toFixed(1)}px, 0)`;
           if (readout) {
-            readout.textContent = `X:${String(Math.round(lx)).padStart(4, '0')} · Y:${String(Math.round(ly)).padStart(4, '0')}`;
+            readout.textContent = `x:${String(Math.round(lx)).padStart(4, '0')} · y:${String(Math.round(ly)).padStart(4, '0')}`;
           }
           pendingFrame = false;
         });
@@ -214,7 +214,7 @@ function initMonolith(): void {
   if (!reducedMotion) {
     document.querySelectorAll<HTMLElement>('[data-decode]').forEach((el) => {
       const target = el.getAttribute('data-decode') || el.textContent || '';
-      const chars = '0123456789ABCDEF-';
+      const chars = '0123456789abcdef-';
       el.addEventListener('mouseenter', () => {
         let frame = 0;
         const total = 8;
@@ -266,8 +266,8 @@ function initMonolith(): void {
     const cookieEl = document.querySelector<HTMLElement>('[data-hud-cookies]');
     if (transferEl) {
       const kb = navEntry && navEntry.transferSize > 0
-        ? `${(navEntry.transferSize / 1024).toFixed(1)} KB`
-        : `${(document.documentElement.outerHTML.length / 1024).toFixed(1)} KB (DOM)`;
+        ? `${(navEntry.transferSize / 1024).toFixed(1)} kb`
+        : `${(document.documentElement.outerHTML.length / 1024).toFixed(1)} kb (dom)`;
       transferEl.textContent = kb;
     }
     if (domEl) {
@@ -390,13 +390,13 @@ function initMonolith(): void {
     }
     if (action === 'whoami' && cmdOutput) {
       cmdOutput.textContent =
-        'Sahl — Principal & Founder, L⁰ Labs\nArchetype: Signed Architecture (Solo-Principal Lab)\nLocation: Thrissur, Kerala, IN (10.5276°N 76.2144°E) · Global Remote\nMotto: Zero layers. Pure signal.';
+        'sahl — principal & founder, L⁰ labs\narchetype: signed architecture (solo-principal lab)\nlocation: thrissur, kerala, in (10.5276°n 76.2144°e) · global remote\nmotto: zero layers. pure signal.';
       cmdOutput.hidden = false;
       return;
     }
     if (action === 'copy-email' && cmdOutput) {
       navigator.clipboard?.writeText('brief@level0labs.com').catch(() => {});
-      cmdOutput.textContent = '[COPIED] brief@level0labs.com';
+      cmdOutput.textContent = '[copied] brief@level0labs.com';
       cmdOutput.hidden = false;
     }
   }
@@ -462,7 +462,7 @@ function initMonolith(): void {
 
   function refreshLab(): void {
     if (!labForm) return;
-    const prefix = (labForm.elements.namedItem('prefix') as HTMLInputElement)?.value || 'SIFL';
+    const prefix = (labForm.elements.namedItem('prefix') as HTMLInputElement)?.value || 'sifl';
     const startRaw = Number((labForm.elements.namedItem('start') as HTMLInputElement)?.value || 1042);
     const countRaw = Number((labForm.elements.namedItem('count') as HTMLInputElement)?.value || 5);
     const start = Number.isFinite(startRaw) ? Math.max(1, Math.min(999999, Math.floor(startRaw))) : 1042;
@@ -473,7 +473,7 @@ function initMonolith(): void {
     const first = currentTags[0];
     if (labMatrix) labMatrix.innerHTML = renderDeterministicMatrix(first);
     if (labSerialText) labSerialText.textContent = first;
-    if (labStatus) labStatus.textContent = `${count} TAGS · CLIENT-SIDE`;
+    if (labStatus) labStatus.textContent = `${count} tags · client-side`;
   }
 
   if (labForm) {
@@ -482,7 +482,7 @@ function initMonolith(): void {
     labCopy?.addEventListener('click', () => {
       const csv = ['sequence,crockford_tag', ...currentTags.map((t, i) => `${i + 1},${t}`)].join('\n');
       navigator.clipboard?.writeText(csv).catch(() => {});
-      if (labStatus) labStatus.textContent = 'COPIED CSV TO CLIPBOARD';
+      if (labStatus) labStatus.textContent = 'copied csv to clipboard';
     });
     labDownload?.addEventListener('click', () => {
       if (!labSvg || !currentTags[0]) return;
@@ -493,7 +493,7 @@ function initMonolith(): void {
       a.download = `${currentTags[0].toLowerCase()}-label.svg`;
       a.click();
       URL.revokeObjectURL(url);
-      if (labStatus) labStatus.textContent = `EXPORTED ${currentTags[0]}.svg`;
+      if (labStatus) labStatus.textContent = `exported ${currentTags[0]}.svg`;
     });
   }
 
@@ -515,22 +515,22 @@ function initMonolith(): void {
         if (el) el.textContent = msg;
       };
 
-      setErr('name', name ? '' : 'Enter your name.');
-      setErr('organization', org ? '' : 'Enter your organization or business name.');
-      setErr('notes', notes.length >= 10 ? '' : 'Provide at least a brief summary (10+ characters).');
+      setErr('name', name ? '' : 'enter your name.');
+      setErr('organization', org ? '' : 'enter your organization or business name.');
+      setErr('notes', notes.length >= 10 ? '' : 'provide at least a brief summary (10+ characters).');
 
       if (!name || !org || notes.length < 10) {
         briefingStatus.hidden = true;
         return;
       }
 
-      const subject = encodeURIComponent(`L⁰ Briefing // ${org} (${discipline})`);
+      const subject = encodeURIComponent(`L⁰ briefing // ${org.toLowerCase()} (${discipline})`);
       const body = encodeURIComponent(
-        `Name: ${name}\nOrganization: ${org}\nDiscipline: ${discipline}\nContainer: ${tier}\n\nScope Summary:\n${notes}`
+        `name: ${name}\norganization: ${org}\ndiscipline: ${discipline}\ncontainer: ${tier}\n\nscope summary:\n${notes}`
       );
       const mailtoHref = `mailto:brief@level0labs.com?subject=${subject}&body=${body}`;
       briefingStatus.innerHTML =
-        `[BRIEF PACKAGED] Zero third-party trackers used. Opening your mail client—or <a href="${mailtoHref}" class="underline">click here to dispatch directly to brief@level0labs.com</a>.`;
+        `[brief packaged] zero third-party trackers used. opening your mail client — or <a href="${mailtoHref}" class="underline">click here to dispatch directly to brief@level0labs.com</a>.`;
       briefingStatus.hidden = false;
       window.location.href = mailtoHref;
     });

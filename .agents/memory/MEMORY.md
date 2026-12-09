@@ -7,9 +7,9 @@
 
 ## Project
 - [project] Brand archetype: Signed Architecture (monolithic L⁰ Labs front door + personally signed by Sahl) → brand-identity.md
-- [project] Primary motto: "Zero layers. Pure signal." | Cadence: "Diagnose the core. Engineer the system. Verify the proof." → brand-identity.md
-- [project] Visual system: Industrial Monolith (Void Graphite #0E1012 + Forged Oxide #D06B4D) x Archival Chalk (#EFECE4) dossiers → brand-identity.md
-- [project] Typography: Instrument Sans + rare italic Instrument Serif + IBM Plex Mono (tabular-nums) → brand-identity.md
+- [project] Primary motto: "zero layers. pure signal." | Cadence: "diagnose the core. engineer the system. verify the proof." → brand-identity.md
+- [project] Visual system: industrial monolith (void graphite #0E1012 + forged oxide #D06B4D) x archival chalk (#EFECE4) dossiers → brand-identity.md
+- [project] Strict lowercase casing rule: uppercase reserved ONLY for the L in L⁰; zero CSS uppercase anywhere → brand-identity.md
 - [project] Zero-indexed disciplines: 00 Digital Infrastructure, 01 Security, 02 Industrial Systems, 03 Applied Lab → solo-operations.md
 - [project] Solo offer ladder: L⁰ Diagnostic (3-5d), L⁰ Build (2-4w), L⁰ Retainer (max 2-3 clients) → solo-operations.md
 - [project] Tech stack: Astro + Tailwind CSS v4 + Cloudflare Pages (zero-tracker, static-first) + Python ops scripts → tech-standards.md

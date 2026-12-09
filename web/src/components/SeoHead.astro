@@ -52,7 +52,7 @@ const jsonLdGraph = {
       knowsAbout: DISCIPLINES.map((d) => `${d.name}: ${d.summary}`),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'L⁰ Labs Engineering Engagements',
+        name: 'L⁰ labs engineering engagements',
         itemListElement: OFFERS.map((offer) => ({
           '@type': 'Offer',
           name: `${offer.code} — ${offer.name}`,
@@ -109,7 +109,7 @@ const jsonLdGraph = {
     {
       '@type': 'ItemList',
       '@id': `${SITE.url}/#field-log`,
-      name: 'L⁰ Labs Field Log — Verified Deployments & Prototypes',
+      name: 'L⁰ labs field log — verified deployments & prototypes',
       itemListElement: FIELD_LOG.map((entry, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
@@ -163,7 +163,7 @@ const jsonLdGraph = {
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="L⁰ Labs — Zero layers. Pure signal." />
+<meta property="og:image:alt" content="L⁰ labs — zero layers. pure signal." />
 <meta property="og:locale" content="en_US" />
 
 <!-- Twitter / X -->

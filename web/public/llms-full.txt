@@ -1,76 +1,76 @@
-# L⁰ Labs (Level0 Labs) — Complete Machine-Readable Reference
+# L⁰ labs (level0 labs) — complete machine-readable reference
 
-> Zero layers. Pure signal. Diagnose the core. Engineer the system. Verify the proof.
+> zero layers. pure signal. diagnose the core. engineer the system. verify the proof.
 
-- **Entity Name:** L⁰ Labs (also known as Level0 Labs)
-- **Website:** https://level0labs.com
-- **Principal & Founder:** Sahl
-- **Location:** Thrissur, Kerala, India
-- **Service Area:** Thrissur, Ernakulam, Palakkad, Calicut, Kerala, Coimbatore, Chennai, Bengaluru, and Global Remote B2B
-- **Contact:** brief@level0labs.com
-- **Privacy Posture:** Static Cloudflare Pages edge delivery, zero cookies, zero third-party ad/analytics trackers.
-- **Last Updated:** 2026-12-09
-
----
-
-## 00 / Operating Philosophy (Signed Architecture)
-
-L⁰ Labs is a one-principal independent engineering practice backed by deterministic internal automation. The principal who inspects the problem on Day 1 is the exact engineer who architects, builds, hardens, and verifies the deliverable.
-
-What L⁰ Labs explicitly refuses to do:
-1. Invent fake team headcounts, fake client logo walls, or inflated scale claims.
-2. Promise guaranteed search engine rankings, guaranteed lead volumes, or fake reviews.
-3. Present a technical security review or hardening sprint as a formal third-party ISO/SOC2 certification audit.
-4. Lock clients into proprietary hosting, opaque retainers, or fragile CMS plugin stacks.
+- **entity name:** L⁰ labs (also known as level0 labs)
+- **website:** https://level0labs.com
+- **principal & founder:** sahl
+- **location:** thrissur, kerala, india
+- **service area:** thrissur, ernakulam, palakkad, calicut, kerala, coimbatore, chennai, bengaluru, and global remote b2b
+- **contact:** brief@level0labs.com
+- **privacy posture:** static cloudflare pages edge delivery, zero cookies, zero third-party ad/analytics trackers.
+- **last updated:** 2026-12-09
 
 ---
 
-## 01 / Zero-Indexed Disciplines
+## 00 / operating philosophy (signed architecture)
 
-### 00 / Digital Infrastructure (`ACTIVE`)
-Commercial websites, conversion-focused B2B manufacturing and bullion/retail portals, Cloudflare Pages static-edge builds, technical SEO/AEO/GEO architecture, and policy-compliant Google Business Profile setup and optimization.
+L⁰ labs is a one-principal independent engineering practice backed by deterministic internal automation. the principal who inspects the problem on day 1 is the exact engineer who architects, builds, hardens, and verifies the deliverable.
 
-### 01 / Security (`ACTIVE`)
-Scoped web and infrastructure security baselines, HTTP/TLS/CSP header hardening, access control and deployment exposure reviews, and reproducible Verification Ledgers.
-
-### 02 / Industrial Systems (`ACTIVE`)
-Offline-first shop-floor software (Flutter/Android + local SQLite), Crockford Base32 QR serial traceability, direct thermal label printing (TSC/Zebra), high-contrast gloved-hand industrial UX, and C#/.NET AutoCAD automation plugins.
-
-### 03 / Applied Lab (`R&D`)
-Browser-native WebAssembly (WASM) utilities, local-first AI agents (ONNX/Piper), and zero-cloud internal tools.
+what L⁰ labs explicitly refuses to do:
+1. invent fake team headcounts, fake client logo walls, or inflated scale claims.
+2. promise guaranteed search engine rankings, guaranteed lead volumes, or fake reviews.
+3. present a technical security review or hardening sprint as a formal third-party iso/soc2 certification audit.
+4. lock clients into proprietary hosting, opaque retainers, or fragile cms plugin stacks.
 
 ---
 
-## 02 / Productized Engagement Containers
+## 01 / zero-indexed disciplines
 
-1. **L⁰ / DIAGNOSTIC (3–5 Days · Fixed Fee):** Deep audit of an existing website, infrastructure posture, or operational workflow. Delivered as an Archival Chalk brief (`BRIEF // L⁰-XXX`) with concrete observed facts, architecture spec, and prioritized fix plan.
-2. **L⁰ / BUILD (2–4 Weeks · Fixed Scope):** End-to-end delivery of a commercial web system, security hardening sprint, or industrial application. Closed with full client ownership transfer and a reproducible Verification Ledger.
-3. **L⁰ / RETAINER (Monthly · Capped at 2–3 Clients):** Quiet ongoing technical partner for past build clients covering security hygiene, performance upkeep, and custom workflow automation.
+### 00 / digital infrastructure (`active`)
+commercial websites, conversion-focused b2b manufacturing and bullion/retail portals, cloudflare pages static-edge builds, technical seo/aeo/geo architecture, and policy-compliant google business profile setup and optimization.
+
+### 01 / security (`active`)
+scoped web and infrastructure security baselines, http/tls/csp header hardening, access control and deployment exposure reviews, and reproducible verification ledgers.
+
+### 02 / industrial systems (`active`)
+offline-first shop-floor software (flutter/android + local sqlite), crockford base32 qr serial traceability, direct thermal label printing (tsc/zebra), high-contrast gloved-hand industrial ux, and c#/.net autocad automation plugins.
+
+### 03 / applied lab (`r&d`)
+browser-native webassembly (wasm) utilities, local-first ai agents (onnx/piper), and zero-cloud internal tools.
 
 ---
 
-## 03 / Field Log (Verified Artifacts & Honest Lifecycle Tags)
+## 02 / productized engagement containers
 
-- **L0-001 · Offline-First Steel Forging QR Traceability** (`02 / INDUSTRIAL SYSTEMS`, `[FIELD PROTOTYPE]`): Offline Android/Flutter + SQLite material tracking with Crockford Base32 serial tags, WCAG-AAA dark industrial UI (56dp gloved-hand targets), and 2x2-inch thermal label printing.
-- **L0-002 · Live Bullion Rate & Bilingual Conversion Architecture** (`00 / DIGITAL INFRASTRUCTURE`, `[DEPLOYED]`): High-trust gold/silver bullion and pledged-gold conversion architecture engineered for Calicut retail buyers with live tabular rate estimators, EN/Malayalam clarity, and Cloudflare SEO/GEO/AEO.
-- **L0-003 · Generative Floor-Plan AutoCAD .NET Plugin** (`02 / INDUSTRIAL SYSTEMS`, `[PROTOTYPE]`): Multi-target C# (`.NET 8` & `.NET Framework 4.8`) AutoCAD plugin reading plot boundary polylines and rendering AI-assisted native CAD room entities and annotations.
-- **L0-004 · Local-First WASM Data & ONNX Voice Engines** (`03 / APPLIED LAB`, `[INTERNAL R&D]`): Zero-cloud browser data wrangling (DuckDB-WASM/OPFS) and local Python/ONNX/Piper voice agent prototypes built to run without external API lock-in.
+1. **L⁰ / diagnostic (3–5 days · fixed fee):** deep audit of an existing website, infrastructure posture, or operational workflow. delivered as an archival chalk brief (`brief // L⁰-xxx`) with concrete observed facts, architecture spec, and prioritized fix plan.
+2. **L⁰ / build (2–4 weeks · fixed scope):** end-to-end delivery of a commercial web system, security hardening sprint, or industrial application. closed with full client ownership transfer and a reproducible verification ledger.
+3. **L⁰ / retainer (monthly · capped at 2–3 clients):** quiet ongoing technical partner for past build clients covering security hygiene, performance upkeep, and custom workflow automation.
 
 ---
 
-## 04 / Frequently Asked Questions
+## 03 / field log (verified artifacts & honest lifecycle tags)
 
-**Q: What does L⁰ Labs build?**
-A: L⁰ Labs builds fast, hardened commercial websites and Google Business Profile systems for manufacturers and B2B businesses, executes fixed-scope security baselines and hardening sprints, and engineers offline-first industrial software such as QR traceability tools and CAD plugins.
+- **L⁰-001 · offline-first steel forging qr traceability** (`02 / industrial systems`, `[field prototype]`): offline android/flutter + sqlite material tracking with crockford base32 serial tags, wcag-aaa dark industrial ui (56dp gloved-hand targets), and 2x2-inch thermal label printing.
+- **L⁰-002 · live bullion rate & bilingual conversion architecture** (`00 / digital infrastructure`, `[deployed]`): high-trust gold/silver bullion and pledged-gold conversion architecture engineered for calicut retail buyers with live tabular rate estimators, en/malayalam clarity, and cloudflare seo/geo/aeo.
+- **L⁰-003 · generative floor-plan autocad .net plugin** (`02 / industrial systems`, `[prototype]`): multi-target c# (`.net 8` & `.net framework 4.8`) autocad plugin reading plot boundary polylines and rendering ai-assisted native cad room entities and annotations.
+- **L⁰-004 · browser-native wasm data & local onnx voice engines** (`03 / applied lab`, `[internal r&d]`): zero-cloud browser data wrangling (duckdb-wasm/opfs) and local python/onnx/piper voice agent prototypes built to run without external api lock-in.
 
-**Q: Why work with a solo-principal engineering lab instead of a larger agency?**
-A: Larger agencies pass clients from sales reps to junior developers, losing technical accuracy at every handoff. At L⁰ Labs, Sahl handles diagnosis, architecture, implementation, and verification directly, capping active builds at two engagements at a time to protect quality.
+---
 
-**Q: Who owns the source code, domain, and hosting after delivery?**
-A: The client owns 100% of the source repository, domain, and deployment accounts (such as Cloudflare Pages). Every build closes with a client-owned Verification Ledger documenting before-and-after measurements and reproducible checks.
+## 04 / frequently asked questions
 
-**Q: Does L⁰ Labs guarantee Google #1 rankings or a specific number of leads?**
-A: No. L⁰ Labs builds technically sound, fast, schema-complete websites and policy-compliant Google Business Profiles grounded in verifiable facts, and never makes unsubstantiated ranking or lead-count guarantees.
+**q: what does L⁰ labs build?**
+a: L⁰ labs builds fast, hardened commercial websites and policy-compliant google business profile systems for manufacturers and b2b businesses, executes fixed-scope security baselines and hardening sprints, and engineers offline-first industrial software such as qr traceability apps and cad plugins.
 
-**Q: Where does L⁰ Labs operate?**
-A: L⁰ Labs is anchored in Thrissur, Kerala, India, working directly with manufacturers and commercial businesses across Kerala, Coimbatore, Chennai, and Bengaluru, as well as remote B2B clients worldwide.
+**q: why hire a solo-principal engineering lab instead of a larger agency?**
+a: larger agencies hand clients from sales account managers to junior developers, losing technical accuracy at every layer. at L⁰ labs, sahl handles diagnosis, architecture, implementation, and verification directly — capping active builds at two engagements at a time to protect craft.
+
+**q: who owns the code, domain, and hosting after launch?**
+a: you own 100% of the source repository, domain, and deployment accounts such as cloudflare pages. every engagement closes with a client verification ledger documenting before-and-after metrics and reproducible checks — with zero vendor lock-in.
+
+**q: do you guarantee google #1 rankings or a specific number of leads?**
+a: no. L⁰ labs engineers technically clean, fast, schema-complete websites and policy-compliant google business profiles backed by real facts, and never makes unverified ranking or lead-count guarantees.
+
+**q: where does L⁰ labs operate?**
+a: L⁰ labs is based in thrissur, kerala, india, working closely with manufacturers and commercial businesses across kerala, coimbatore, chennai, and bengaluru, alongside remote b2b engagements worldwide.

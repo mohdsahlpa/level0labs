@@ -20,10 +20,10 @@ BRIEFS_DIR = ROOT / "ops" / "briefs"
 TEMPLATES_DIR = ROOT / "templates"
 
 DISCIPLINES = {
-    "00": "00 / DIGITAL INFRASTRUCTURE",
-    "01": "01 / SECURITY",
-    "02": "02 / INDUSTRIAL SYSTEMS",
-    "03": "03 / APPLIED LAB",
+    "00": "00 / digital infrastructure",
+    "01": "01 / security",
+    "02": "02 / industrial systems",
+    "03": "03 / applied lab",
 }
 
 
@@ -60,10 +60,10 @@ def main() -> int:
         choices=sorted(DISCIPLINES.keys()),
         help="Zero-indexed discipline (00, 01, 02, 03)",
     )
-    parser.add_argument("--tier", default="L⁰ / BUILD", help="Engagement tier (e.g., L⁰ / DIAGNOSTIC, L⁰ / BUILD)")
-    parser.add_argument("--timeline", default="2–3 Weeks", help="Estimated delivery window")
-    parser.add_argument("--investment", default="INR [TBD]", help="Fixed investment string")
-    parser.add_argument("--status", default="DRAFT", help="Brief status (DRAFT / ISSUED)")
+    parser.add_argument("--tier", default="L⁰ / build", help="Engagement tier (e.g., L⁰ / diagnostic, L⁰ / build)")
+    parser.add_argument("--timeline", default="2–3 weeks", help="Estimated delivery window")
+    parser.add_argument("--investment", default="inr [tbd]", help="Fixed investment string")
+    parser.add_argument("--status", default="draft", help="Brief status (draft / issued)")
     args = parser.parse_args()
 
     num = next_brief_number()
@@ -74,13 +74,13 @@ def main() -> int:
 
     replacements = {
         "BRIEF_ID": brief_id,
-        "CLIENT_NAME": args.client.strip(),
-        "SCOPE_TITLE": args.scope.strip(),
+        "CLIENT_NAME": args.client.strip().lower(),
+        "SCOPE_TITLE": args.scope.strip().lower(),
         "DISCIPLINE_LABEL": DISCIPLINES[args.discipline],
         "ENGAGEMENT_TIER": args.tier.strip(),
-        "TIMELINE": args.timeline.strip(),
-        "INVESTMENT": args.investment.strip(),
-        "BRIEF_STATUS": args.status.strip().upper(),
+        "TIMELINE": args.timeline.strip().lower(),
+        "INVESTMENT": args.investment.strip().lower(),
+        "BRIEF_STATUS": args.status.strip().lower(),
         "DATE": datetime.date.today().isoformat(),
     }
 

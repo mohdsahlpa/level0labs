@@ -62,22 +62,22 @@ f_hero = load_font(sans_bold, 66)
 f_sub = load_font(mono_reg, 21)
 f_meta = load_font(mono_reg, 17)
 
-draw.text((166, 94), "LEVEL0 LABS // INDEPENDENT ENGINEERING LAB", fill=(150, 154, 148), font=f_label)
+draw.text((166, 94), "level0 labs // independent engineering lab", fill=(150, 154, 148), font=f_label)
 
 # Oxide rule
 draw.rectangle([72, 186, 144, 190], fill=(208, 107, 77))
 
-# Headline
-draw.text((72, 216), "Zero layers.", fill=(239, 236, 228), font=f_hero)
-draw.text((72, 294), "Pure signal.", fill=(208, 107, 77), font=f_hero)
+# Headline (strict lowercase — only the L⁰ mark uses uppercase L)
+draw.text((72, 216), "zero layers.", fill=(239, 236, 228), font=f_hero)
+draw.text((72, 294), "pure signal.", fill=(208, 107, 77), font=f_hero)
 
 # Cadence
-draw.text((72, 404), "Diagnose the core. Engineer the system.", fill=(239, 236, 228), font=f_sub)
-draw.text((72, 434), "Verify the proof.", fill=(150, 154, 148), font=f_sub)
+draw.text((72, 404), "diagnose the core. engineer the system.", fill=(239, 236, 228), font=f_sub)
+draw.text((72, 434), "verify the proof.", fill=(150, 154, 148), font=f_sub)
 
 # Footer telemetry
 draw.line([(72, 520), (632, 520)], fill=(42, 46, 53), width=1)
-draw.text((72, 540), "00 INFRASTRUCTURE · 01 SECURITY · 02 INDUSTRIAL · 03 LAB", fill=(150, 154, 148), font=f_meta)
+draw.text((72, 540), "00 infrastructure · 01 security · 02 industrial · 03 lab", fill=(150, 154, 148), font=f_meta)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 img.save(OUT, format="PNG", optimize=True)

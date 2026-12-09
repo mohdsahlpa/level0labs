@@ -2,11 +2,11 @@
 import { SITE } from '../data/site';
 
 const navLinks = [
-  { href: '#disciplines', label: 'Disciplines' },
-  { href: '#field-log', label: 'Field Log' },
-  { href: '#offers', label: 'Offers' },
-  { href: '#lab', label: 'Lab' },
-  { href: '#principal', label: 'Principal' },
+  { href: '#disciplines', label: 'disciplines' },
+  { href: '#field-log', label: 'field log' },
+  { href: '#offers', label: 'offers' },
+  { href: '#lab', label: 'lab' },
+  { href: '#principal', label: 'principal' },
 ];
 ---
 
@@ -18,7 +18,7 @@ const navLinks = [
     <a
       href="#top"
       class="inline-flex min-h-11 items-center gap-3 text-ink-dark transition-colors hover:text-oxide"
-      aria-label="L⁰ Labs — Return to top"
+      aria-label="L⁰ labs — return to top"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -36,12 +36,12 @@ const navLinks = [
           fill="#D06B4D"
         />
       </svg>
-      <span class="font-sans text-sm font-semibold tracking-[0.14em] uppercase">
-        LEVEL0 LABS
+      <span class="font-sans text-sm font-semibold tracking-[0.08em]">
+        level0 labs
       </span>
     </a>
 
-    <nav aria-label="Primary" class="hidden items-center gap-7 lg:flex">
+    <nav aria-label="primary" class="hidden items-center gap-7 lg:flex">
       {
         navLinks.map((link) => (
           <a
@@ -58,26 +58,26 @@ const navLinks = [
       <button
         type="button"
         data-cmd-open
-        class="btn-hardware hidden min-h-11 items-center gap-1.5 rounded-[2px] border border-border-dark bg-graphite px-3 font-mono text-[11px] tracking-[0.08em] text-ink-dark-muted hover:border-border-dark-strong hover:text-ink-dark md:inline-flex"
-        aria-label="Open L⁰ command palette"
-        title="Command Palette (Ctrl+K or /)"
+        class="btn-hardware hidden min-h-11 items-center gap-1.5 rounded-[2px] border border-border-dark bg-graphite px-3 font-mono text-[11px] tracking-[0.06em] text-ink-dark-muted hover:border-border-dark-strong hover:text-ink-dark md:inline-flex"
+        aria-label="open L⁰ command palette"
+        title="command palette (ctrl+k or /)"
       >
-        <span class="tnum">⌘K</span>
+        <span class="tnum">⌘k</span>
       </button>
 
       <button
         type="button"
         data-inspect-toggle
         aria-pressed="false"
-        class="btn-hardware hidden min-h-11 items-center rounded-[2px] border border-border-dark-strong bg-graphite px-3 font-mono text-[11px] tracking-[0.08em] text-ink-dark hover:border-oxide hover:text-oxide sm:inline-flex"
-        title="Toggle X-Ray Blueprint & Telemetry HUD (Shift+X)"
+        class="btn-hardware hidden min-h-11 items-center rounded-[2px] border border-border-dark-strong bg-graphite px-3 font-mono text-[11px] tracking-[0.06em] text-ink-dark hover:border-oxide hover:text-oxide sm:inline-flex"
+        title="toggle x-ray blueprint & telemetry hud (shift+x)"
       >
-        [ INSPECT L⁰ ]
+        [ inspect L⁰ ]
       </button>
 
       <a
         href="#briefing"
-        class="btn-hardware inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-[2px] bg-oxide px-4 font-mono text-xs font-medium tracking-[0.06em] uppercase text-ink-light hover:bg-oxide-hover"
+        class="btn-hardware inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-[2px] bg-oxide px-4 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
       >
         {SITE.primaryCta}
       </a>
@@ -87,27 +87,27 @@ const navLinks = [
         data-mobile-menu-toggle
         aria-expanded="false"
         aria-controls="mobile-nav"
-        aria-label="Toggle navigation menu"
+        aria-label="toggle navigation menu"
         class="btn-hardware inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border-dark bg-graphite font-mono text-xs text-ink-dark lg:hidden"
       >
-        MENU
+        menu
       </button>
     </div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- mobile navigation drawer -->
   <div
     id="mobile-nav"
     hidden
     class="border-b border-border-dark bg-graphite px-5 py-4 lg:hidden"
   >
-    <nav aria-label="Mobile Primary" class="flex flex-col gap-1">
+    <nav aria-label="mobile primary" class="flex flex-col gap-1">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
             data-mobile-nav-link
-            class="flex min-h-11 items-center border-b border-border-dark/60 py-2 font-mono text-xs tracking-[0.08em] uppercase text-ink-dark hover:text-oxide"
+            class="flex min-h-11 items-center border-b border-border-dark/60 py-2 font-mono text-xs tracking-[0.06em] text-ink-dark hover:text-oxide"
           >
             {link.label}
           </a>
@@ -118,16 +118,16 @@ const navLinks = [
           type="button"
           data-inspect-toggle
           aria-pressed="false"
-          class="btn-hardware flex min-h-11 flex-1 items-center justify-center rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-[11px] tracking-[0.08em] text-ink-dark"
+          class="btn-hardware flex min-h-11 flex-1 items-center justify-center rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-[11px] tracking-[0.06em] text-ink-dark"
         >
-          [ INSPECT L⁰ ]
+          [ inspect L⁰ ]
         </button>
         <button
           type="button"
           data-cmd-open
-          class="btn-hardware flex min-h-11 flex-1 items-center justify-center rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-[11px] tracking-[0.08em] text-ink-dark-muted"
+          class="btn-hardware flex min-h-11 flex-1 items-center justify-center rounded-[2px] border border-border-dark-strong bg-void px-3 font-mono text-[11px] tracking-[0.06em] text-ink-dark-muted"
         >
-          COMMAND (/)
+          command (/)
         </button>
       </div>
     </nav>

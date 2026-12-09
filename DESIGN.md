@@ -1,7 +1,7 @@
 ---
 version: "3.0"
-name: L0 Labs Industrial Monolith
-description: Dual-surface visual design system for L⁰ Labs — Void Graphite outer digital presence paired with Archival Chalk technical dossiers, Forged Oxide signals, and Instrument + IBM Plex Mono typography.
+name: L⁰ labs industrial monolith
+description: dual-surface visual design system for L⁰ labs — void graphite outer digital presence paired with archival chalk technical dossiers, forged oxide signals, instrument sans + ibm plex mono typography, and strict lowercase casing (uppercase reserved solely for the L mark).
 colors:
   surface-void: "#0E1012"
   surface-graphite: "#17191C"
@@ -201,10 +201,10 @@ Status colors communicate lifecycle reality only—never decoration:
 
 ## Typography
 
-Typography pairs crisp architectural sans-serif clarity with monospace instrument precision and rare editorial contrast:
-- **Display & UI (`Instrument Sans`):** Tight tracking (`-0.03em` on hero) for clean, authoritative headlines and body text without developer-template clichés.
-- **Editorial Emphasis (`Instrument Serif`, Italic):** Used *sparingly*—maximum 1–2 focal words in a hero or manifesto statement (e.g., *"Quiet systems. *Undeniable* proof."*) to create unmistakable, bespoke agency mystique. Never used for UI controls, body copy, or technical tables.
-- **Telemetry & Indexing (`IBM Plex Mono`):** Always rendered with `font-variant-numeric: tabular-nums` (`tnum`) for zero-indexed headers (`00 / DIGITAL INFRASTRUCTURE`), dossier IDs (`BRIEF // L⁰-001`), status tags (`[DEPLOYED]`), coordinates, and payload readouts.
+Typography pairs crisp architectural sans-serif clarity with monospace instrument precision under a **strict lowercase casing rule**:
+- **Strict Lowercase Rule (Signature Brand Mechanic):** Uppercase is reserved **exclusively** for the `L` in the `L⁰` mark (`L⁰`, `L⁰ labs`). Every wordmark, headline, nav item, button, badge, dossier index, and label stays lowercase. CSS `text-transform: uppercase` and Tailwind `uppercase` are banned across the brand system.
+- **Display & UI (`Instrument Sans`):** Tight tracking (`-0.03em` on hero) for clean, authoritative lowercase headlines and body copy without developer-template clichés.
+- **Telemetry & Indexing (`IBM Plex Mono`):** Always rendered with `font-variant-numeric: tabular-nums` (`tnum`) for zero-indexed headers (`00 / digital infrastructure`), dossier IDs (`brief // L⁰-001`), status tags (`[deployed]`), coordinates, and payload readouts.
 
 ## Layout
 
@@ -227,17 +227,18 @@ Typography pairs crisp architectural sans-serif clarity with monospace instrumen
 
 ## Components
 
-- **Primary Action (Dark):** Forged Oxide (`#D06B4D`) fill with deep Graphite (`#111315`) monospace uppercase label, `2px` radius, minimum `44px` height, visible `2px` focus ring. One dominant primary action per viewport.
+- **Primary Action (Dark):** Forged Oxide (`#D06B4D`) fill with deep Graphite (`#111315`) monospace lowercase label, `2px` radius, minimum `44px` height, visible `2px` focus ring. One dominant primary action per viewport.
 - **Secondary Action (Dark):** Machined Graphite (`#17191C`) fill with `1px` `border-dark-strong` outline and Chalk text.
-- **Field Log Card:** Structured 3-zone dossier row/card: top monospace metadata (`L⁰-001 · 02 / INDUSTRIAL SYSTEMS · [FIELD PROTOTYPE]`), middle plain-English summary, bottom scope & verification line.
-- **Telemetry Strip:** Compact `36px`–`40px` monospaced bar showing honest live facts (`L⁰ // STATUS: OPERATIONAL · CAPACITY: 1/2 SLOTS · 0 TRACKERS`).
-- **X-Ray Toggle (`[INSPECT L⁰]`):** Optional signature interaction revealing grid overlays, payload size, and security posture on the live site.
+- **Field Log Card:** Structured 3-zone dossier row/card: top monospace metadata (`L⁰-001 · 02 / industrial systems · [field prototype]`), middle plain-English summary, bottom scope & verification line.
+- **Telemetry Strip:** Compact `36px`–`40px` monospaced bar showing honest live facts (`L⁰ // status: operational · capacity: 1/2 slots · 0 trackers`).
+- **X-Ray Toggle (`[ inspect L⁰ ]`):** Optional signature interaction revealing grid overlays, payload size, and security posture on the live site.
 
 ## Do's and Don'ts
 
 - **Do** preserve the dark-digital / chalk-dossier duality so every touchpoint feels intentional.
 - **Do** verify every new text/background pair against WCAG 2.2 AA (`>= 4.5:1` body, `>= 3.0:1` large text/UI) via `scripts/verify_monolith.py`.
-- **Do** keep `Instrument Serif` italic emphasis strictly under 2 words per hero statement.
+- **Do** enforce strict lowercase across all brand typography, reserving uppercase solely for the `L` in `L⁰`.
+- **Don't** apply `text-transform: uppercase` or write all-caps headers, badges, or buttons anywhere in the brand system.
 - **Don't** place `#D06B4D` (Forged Oxide) as small body text on Archival Chalk (`#EFECE4`); always use `#A8482B` (Deep Oxide) on light surfaces.
 - **Don't** use glowing neon borders, frosted glassmorphism blobs, purple/cyan AI gradients, or stock photography of fake teams or hooded hackers.
 - **Don't** bake taglines into the `L⁰` logo mark or let the superscript zero resemble a degree symbol (`L°`).

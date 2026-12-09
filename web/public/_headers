@@ -5,9 +5,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:
-  X-L0-Signal: Zero layers. Pure signal.
-  X-L0-Architecture: Signed / Solo-Principal
-  X-L0-Principal: Sahl
+  X-L0-Signal: zero layers. pure signal.
+  X-L0-Architecture: signed / solo-principal
+  X-L0-Principal: sahl
   X-L0-Trackers: 0
 
 /_astro/*

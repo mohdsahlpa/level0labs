@@ -4,10 +4,10 @@ import industrialSurface from '../assets/industrial-surface.jpg';
 import { FIELD_LOG } from '../data/site';
 
 const statusColorMap = {
-  DEPLOYED: 'text-status-deployed',
-  'FIELD PROTOTYPE': 'text-status-prototype',
-  PROTOTYPE: 'text-status-prototype',
-  'INTERNAL R&D': 'text-status-rd',
+  deployed: 'text-status-deployed',
+  'field prototype': 'text-status-prototype',
+  prototype: 'text-status-prototype',
+  'internal r&d': 'text-status-rd',
 } as const;
 ---
 
@@ -20,27 +20,26 @@ const statusColorMap = {
   <div class="mx-auto max-w-[1160px] px-5 md:px-6">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
       <div class="max-w-[60ch]">
-        <span class="mb-3 block font-mono text-xs tracking-[0.1em] uppercase text-oxide tnum">
-          02 // FIELD LOG
+        <span class="mb-3 block font-mono text-xs tracking-[0.08em] text-oxide tnum">
+          02 // field log
         </span>
         <h2
           id="field-log-heading"
           class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[40px]"
         >
-          Documented builds, labeled without exaggeration.
+          documented builds, labeled without exaggeration.
         </h2>
         <p class="mt-4 text-base leading-[1.6] text-ink-dark-muted">
-          Every artifact carries its honest maturity state—production deployment, field prototype,
-          or internal R&amp;D—alongside the physical constraints solved and how it was verified.
+          every artifact carries its honest maturity state — production deployment, field prototype,
+          or internal r&amp;d — alongside the physical constraints solved and how it was verified.
         </p>
       </div>
 
-      <!-- Accessible horizontal track controls -->
       <div class="flex items-center gap-2">
         <button
           type="button"
           data-track-prev
-          aria-label="Scroll Field Log backward"
+          aria-label="scroll field log backward"
           class="btn-hardware inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border-dark-strong bg-graphite px-3 font-mono text-sm text-ink-dark hover:border-oxide hover:text-oxide"
         >
           ←
@@ -48,7 +47,7 @@ const statusColorMap = {
         <button
           type="button"
           data-track-next
-          aria-label="Scroll Field Log forward"
+          aria-label="scroll field log forward"
           class="btn-hardware inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border-dark-strong bg-graphite px-3 font-mono text-sm text-ink-dark hover:border-oxide hover:text-oxide"
         >
           →
@@ -56,25 +55,23 @@ const statusColorMap = {
       </div>
     </div>
 
-    <!-- Layout Family 2: Snap-Scroll Horizontal Dossier Track (Keyboard & Touch Safe) -->
     <div
       data-field-track
       tabindex="0"
-      aria-label="L⁰ Labs Field Log Dossiers"
+      aria-label="L⁰ labs field log dossiers"
       class="l0-track mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 focus-visible:outline-oxide"
     >
       {
         FIELD_LOG.map((entry) => (
           <article class="flex w-[88vw] max-w-[520px] shrink-0 snap-start flex-col justify-between rounded-[4px] border border-border-dark bg-graphite p-6 transition-colors duration-200 hover:border-border-dark-strong sm:w-[460px]">
             <div>
-              <!-- Dossier top metadata bar -->
               <div class="flex items-center justify-between gap-3 border-b border-border-dark pb-4 font-mono text-xs tnum">
                 <span class="font-medium text-oxide" data-decode={entry.id}>
                   {entry.id}
                 </span>
                 <span
                   class:list={[
-                    'rounded-[2px] border border-border-dark-strong bg-elevated px-2 py-0.5 text-[11px] tracking-[0.06em]',
+                    'rounded-[2px] border border-border-dark-strong bg-elevated px-2 py-0.5 text-[11px] tracking-[0.04em]',
                     statusColorMap[entry.status],
                   ]}
                 >
@@ -82,25 +79,24 @@ const statusColorMap = {
                 </span>
               </div>
 
-              <!-- Visual Schematic / Artifact Plate -->
               <div class="mt-4 overflow-hidden rounded-[2px] border border-border-dark bg-void">
-                {entry.id === 'L0-001' ? (
+                {entry.id === 'L⁰-001' ? (
                   <div class="relative aspect-[16/9] w-full overflow-hidden">
                     <Image
                       src={industrialSurface}
-                      alt="Precision machined steel blocks representing offline forging material traceability hardware"
+                      alt="precision machined steel blocks representing offline forging material traceability hardware"
                       width={640}
                       height={360}
                       loading="lazy"
                       class="h-full w-full object-cover opacity-75 grayscale-[20%]"
                     />
                     <div class="absolute inset-0 bg-gradient-to-tr from-void/90 via-void/30 to-transparent" />
-                    <div class="absolute bottom-3 left-3 rounded-[2px] border border-border-dark-strong bg-void/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-ink-dark tnum">
-                      SQLITE OFFLINE → CROCKFORD-32 QR → 2x2 THERMAL
+                    <div class="absolute bottom-3 left-3 rounded-[2px] border border-border-dark-strong bg-void/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.05em] text-ink-dark tnum">
+                      sqlite offline → crockford-32 qr → 2x2 thermal
                     </div>
                   </div>
-                ) : entry.id === 'L0-002' ? (
-                  <svg viewBox="0 0 480 270" class="aspect-[16/9] w-full" role="img" aria-label="Edge conversion architecture diagram">
+                ) : entry.id === 'L⁰-002' ? (
+                  <svg viewBox="0 0 480 270" class="aspect-[16/9] w-full" role="img" aria-label="edge conversion architecture diagram">
                     <rect width="480" height="270" fill="#0E1012" />
                     <g stroke="#2A2E35" stroke-width="1">
                       <line x1="0" y1="90" x2="480" y2="90" />
@@ -113,16 +109,16 @@ const statusColorMap = {
                     <rect x="336" y="108" width="116" height="54" rx="2" fill="#17191C" stroke="#52B088" />
                     <path d="M144 135 H182 M298 135 H336" stroke="#D06B4D" stroke-width="1.5" />
                     <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#EFECE4" text-anchor="middle">
-                      <text x="86" y="131">LIVE RATES</text>
-                      <text x="86" y="147" fill="#969A94">EDGE CACHE</text>
-                      <text x="240" y="131">ESTIMATOR</text>
-                      <text x="240" y="147" fill="#D06B4D">EN / MALAYALAM</text>
-                      <text x="394" y="131">RATE LOCK</text>
-                      <text x="394" y="147" fill="#52B088">WHATSAPP SLIP</text>
+                      <text x="86" y="131">live rates</text>
+                      <text x="86" y="147" fill="#969A94">edge cache</text>
+                      <text x="240" y="131">estimator</text>
+                      <text x="240" y="147" fill="#D06B4D">en / malayalam</text>
+                      <text x="394" y="131">rate lock</text>
+                      <text x="394" y="147" fill="#52B088">whatsapp slip</text>
                     </g>
                   </svg>
-                ) : entry.id === 'L0-003' ? (
-                  <svg viewBox="0 0 480 270" class="aspect-[16/9] w-full" role="img" aria-label="AutoCAD polyline to room entities schematic">
+                ) : entry.id === 'L⁰-003' ? (
+                  <svg viewBox="0 0 480 270" class="aspect-[16/9] w-full" role="img" aria-label="autocad polyline to room entities schematic">
                     <rect width="480" height="270" fill="#0E1012" />
                     <rect x="36" y="34" width="180" height="202" fill="none" stroke="#3E434C" stroke-dasharray="4 4" />
                     <rect x="256" y="34" width="188" height="202" fill="#17191C" stroke="#D06B4D" />
@@ -130,33 +126,33 @@ const statusColorMap = {
                     <line x1="348" y1="34" x2="348" y2="236" stroke="#3E434C" />
                     <path d="M216 135 H256" stroke="#D06B4D" stroke-width="1.5" />
                     <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#969A94">
-                      <text x="52" y="56">PLOT POLYLINE</text>
-                      <text x="52" y="220">.NET 8 / net48</text>
-                      <text x="270" y="56" fill="#EFECE4">NATIVE CAD LAYERS</text>
-                      <text x="270" y="148">ROOM_01</text>
-                      <text x="362" y="148">ROOM_02</text>
+                      <text x="52" y="56">plot polyline</text>
+                      <text x="52" y="220">.net 8 / net48</text>
+                      <text x="270" y="56" fill="#EFECE4">native cad layers</text>
+                      <text x="270" y="148">room_01</text>
+                      <text x="362" y="148">room_02</text>
                     </g>
                   </svg>
                 ) : (
-                  <svg viewBox="0 0 480 270" class="aspect-[16/9] w-full" role="img" aria-label="Local-first WASM and ONNX architecture schematic">
+                  <svg viewBox="0 0 480 270" class="aspect-[16/9] w-full" role="img" aria-label="local-first wasm and onnx architecture schematic">
                     <rect width="480" height="270" fill="#0E1012" />
                     <rect x="34" y="42" width="412" height="186" rx="2" fill="#17191C" stroke="#2A2E35" />
                     <rect x="56" y="84" width="172" height="106" rx="2" fill="#0E1012" stroke="#8CA6C2" />
                     <rect x="252" y="84" width="172" height="106" rx="2" fill="#0E1012" stroke="#D06B4D" />
                     <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#EFECE4">
-                      <text x="56" y="66" fill="#969A94">CLIENT HARDWARE BOUNDARY // ZERO CLOUD UPLOAD</text>
-                      <text x="72" y="114">DUCKDB-WASM</text>
-                      <text x="72" y="134" fill="#969A94">OPFS STREAMING I/O</text>
-                      <text x="72" y="168" fill="#8CA6C2">BROWSER SANDBOX</text>
-                      <text x="268" y="114">LOCAL VOICE AGENT</text>
-                      <text x="268" y="134" fill="#969A94">ONNX + PIPER TTS</text>
-                      <text x="268" y="168" fill="#D06B4D">OFFLINE INFERENCE</text>
+                      <text x="56" y="66" fill="#969A94">client hardware boundary // zero cloud upload</text>
+                      <text x="72" y="114">duckdb-wasm</text>
+                      <text x="72" y="134" fill="#969A94">opfs streaming i/o</text>
+                      <text x="72" y="168" fill="#8CA6C2">browser sandbox</text>
+                      <text x="268" y="114">local voice agent</text>
+                      <text x="268" y="134" fill="#969A94">onnx + piper tts</text>
+                      <text x="268" y="168" fill="#D06B4D">offline inference</text>
                     </g>
                   </svg>
                 )}
               </div>
 
-              <div class="mt-5 font-mono text-[11px] tracking-[0.06em] text-ink-dark-muted">
+              <div class="mt-5 font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted">
                 {entry.discipline} · {entry.attribution}
               </div>
               <h3 class="mt-1.5 text-xl font-medium tracking-[-0.015em] text-ink-dark">
@@ -166,11 +162,11 @@ const statusColorMap = {
 
               <dl class="mt-4 space-y-2 border-t border-border-dark pt-4 text-xs leading-[1.6]">
                 <div>
-                  <dt class="inline font-mono text-ink-dark">CONSTRAINTS: </dt>
+                  <dt class="inline font-mono text-ink-dark">constraints: </dt>
                   <dd class="inline text-ink-dark-muted">{entry.constraints}</dd>
                 </div>
                 <div>
-                  <dt class="inline font-mono text-oxide">VERIFIED: </dt>
+                  <dt class="inline font-mono text-oxide">verified: </dt>
                   <dd class="inline text-ink-dark-muted">{entry.verification}</dd>
                 </div>
               </dl>

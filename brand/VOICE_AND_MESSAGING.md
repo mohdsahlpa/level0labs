@@ -4,15 +4,17 @@
 
 ---
 
-## 00 / Official Motto Hierarchy
+## 00 / official motto hierarchy
 
 | Slot | Line | Where to Use |
 | :--- | :--- | :--- |
-| **Primary Motto** | `Zero layers. Pure signal.` | Hero lockup, GitHub/org bio, dossier headers, email sign-off. |
-| **Operational Cadence** | `Diagnose the core. Engineer the system. Verify the proof.` | Homepage sub-statement, proposal methodology headers, `/about`. |
-| **Secondary Brand Statement** | `Quiet systems. Undeniable proof.` | Print collateral, business cards, social bios, closing statements. |
-| **Short Description (1 sentence)** | `Independent engineering lab building hardened digital infrastructure, industrial software, and applied local-first systems.` | Meta descriptions, directories, introductions. |
-| **Extended Description (2 sentences)** | `L⁰ Labs is a solo-principal engineering practice operating directly from Level 0—eliminating agency layers to deliver verifiable web infrastructure, security baselines, and industrial software. Every engagement ships with explicit boundaries and client-owned proof.` | Proposals, `/about`, partner introductions. |
+| **Primary Motto** | `zero layers. pure signal.` | hero lockup, github/org bio, dossier headers, email sign-off. |
+| **Operational Cadence** | `diagnose the core. engineer the system. verify the proof.` | homepage sub-statement, proposal methodology headers, `/about`. |
+| **Secondary Brand Statement** | `quiet systems. undeniable proof.` | print collateral, business cards, social bios, closing statements. |
+| **Short Description (1 sentence)** | `independent engineering lab building hardened digital infrastructure, industrial software, and applied local-first systems.` | meta descriptions, directories, introductions. |
+| **Extended Description (2 sentences)** | `L⁰ labs is a solo-principal engineering practice operating directly from level 0 — eliminating agency layers to deliver verifiable web infrastructure, security baselines, and industrial software. every engagement ships with explicit boundaries and client-owned proof.` | proposals, `/about`, partner introductions. |
+
+> **Strict Lowercase Rule (ADR-0002):** Uppercase is reserved exclusively for the `L` in `L⁰` (`L⁰`, `L⁰ labs`, `L⁰-001`). Every other visible brand word, heading, badge, button, and label stays lowercase.
 
 ---
 
@@ -51,17 +53,17 @@ Never use these words in L⁰ Labs web copy, proposals, or Field Notes:
 
 ### Formal Proposals & Technical Dossiers
 ```text
-Prepared & Signed By
-Sahl
-Principal & Founder, L⁰ Labs
-Zero layers. Pure signal.
+prepared & signed by
+sahl
+principal & founder, L⁰ labs
+zero layers. pure signal.
 ```
 
 ### Email & Direct Outreach Sign-off
 ```text
-Sahl
-Principal & Founder — L⁰ Labs
-Zero layers. Pure signal.
+sahl
+principal & founder — L⁰ labs
+zero layers. pure signal.
 level0labs.com
 ```
 

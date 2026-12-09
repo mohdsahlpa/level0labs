@@ -29,5 +29,6 @@ updated: 2026-12-09
   - Void Graphite `#0E1012`, Machined Graphite `#17191C`, Elevated `#1F2227`
   - Archival Chalk `#EFECE4`, Spec Paper `#F7F5EF`
   - Forged Oxide `#D06B4D` (dark surfaces), Deep Oxide `#A8482B` (light Chalk surfaces — WCAG AA compliant)
-- **Typography:** `Instrument Sans` + restrained italic `Instrument Serif` (max 1–2 focal words in hero) + `IBM Plex Mono` (`tnum`).
+- **Typography:** `Instrument Sans` + `IBM Plex Mono` (`tnum`).
+- **Strict Lowercase Rule:** Uppercase is reserved exclusively for the `L` in `L⁰` (`L⁰`, `L⁰ labs`, `L⁰-001`). All other brand text, wordmarks, headings, badges, buttons, and UI labels remain lowercase; never use CSS `text-transform: uppercase`.
 - **Mark:** `L⁰` with custom narrow oval superscript zero (`~0.62:1` aspect ratio) so it never reads as `L°` (degree symbol).

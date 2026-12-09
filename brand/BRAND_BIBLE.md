@@ -86,10 +86,10 @@ Full machine-readable tokens live in [DESIGN.md](file:///c:/Users/sahl/Desktop/l
 
 - **Outer Digital Shell (Dark Monolith):** Void Graphite (`#0E1012`), Machined Graphite (`#17191C`), Elevated Graphite (`#1F2227`), 1px Hairline Borders (`#2A2E35`), Chalk Text (`#EFECE4`), Muted Ash (`#969A94`), Forged Oxide Signal (`#D06B4D`).
 - **Inner Client Artifacts (Archival Dossier):** Archival Chalk (`#EFECE4`), Spec Paper (`#F7F5EF`), 1px Hairline Borders (`#D8D4C9`), Deep Ink (`#111315`), Slate Ink (`#525651`), Deep Oxide Accent (`#A8482B`, WCAG AA calibrated for light paper).
-- **Typography:**
+- **Typography & Casing Rule (ADR-0002):**
   - `Instrument Sans` — Primary geometric grotesque for headlines & interface.
-  - `Instrument Serif` *(Italic only)* — Maximum 1–2 focal emphasis words in hero/manifesto statements.
-  - `IBM Plex Mono` (`tnum`) — Indices (`00`–`03`), coordinates, dossier numbers (`BRIEF // L⁰-001`), badges (`[DEPLOYED]`), code, and tabular metrics.
+  - `IBM Plex Mono` (`tnum`) — Indices (`00`–`03`), coordinates, dossier numbers (`brief // L⁰-001`), badges (`[deployed]`), code, and tabular metrics.
+  - **Strict Lowercase Rule:** Uppercase is reserved exclusively for the `L` in `L⁰` (`L⁰`, `L⁰ labs`, `L⁰-001`). Never use CSS `text-transform: uppercase` or all-caps headings, badges, or buttons anywhere in the brand system.
 
 ---
 

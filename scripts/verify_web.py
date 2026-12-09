@@ -168,6 +168,18 @@ def main() -> int:
     else:
         print("[PASS] /llms.txt & /llms-full.txt GEO spec verified")
 
+    # 8. ADR-0002 Strict Lowercase Brand Rule (zero CSS uppercase in web/src/)
+    src_dir = ROOT / "web" / "src"
+    uppercase_hits: list[str] = []
+    for src_file in list(src_dir.rglob("*.astro")) + list(src_dir.rglob("*.css")):
+        content = src_file.read_text(encoding="utf-8")
+        if re.search(r"text-transform\s*:\s*uppercase|\buppercase\b", content):
+            uppercase_hits.append(str(src_file.relative_to(ROOT)))
+    if uppercase_hits:
+        errors.append(f"ADR-0002 violation — CSS uppercase found in: {uppercase_hits}")
+    else:
+        print("[PASS] ADR-0002 lowercase brand casing (0 CSS uppercase transforms in web/src/)")
+
     print("=" * 48)
     for w in warnings:
         print(f"[WARN] {w}")

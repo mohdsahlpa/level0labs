@@ -7,13 +7,13 @@
 
 ## 00 / Identity & Archetype
 
-- **Brand Name:** `L⁰ Labs` (full name: `Level0 Labs`)
-- **Primary Motto:** `Zero layers. Pure signal.`
-- **Operational Cadence:** `Diagnose the core. Engineer the system. Verify the proof.`
-- **Secondary Statement:** `Quiet systems. Undeniable proof.`
-- **Archetype:** **Signed Architecture** — One-Principal Independent Engineering Lab.
-  - Front door (`web/`, public collateral): Monolithic, restrained, work-first `L⁰ Labs`.
-  - Direct trust layer (`/about`, `BRIEF // L⁰-XXX` dossiers, verification ledgers, client calls/WhatsApp): Signed personally as **`Sahl — Principal & Founder, L⁰ Labs`**.
+- **Brand Name:** `L⁰ labs` (full name: `level0 labs`)
+- **Primary Motto:** `zero layers. pure signal.`
+- **Operational Cadence:** `diagnose the core. engineer the system. verify the proof.`
+- **Secondary Statement:** `quiet systems. undeniable proof.`
+- **Archetype:** **signed architecture** — one-principal independent engineering lab.
+  - Front door (`web/`, public collateral): monolithic, restrained, work-first `L⁰ labs`.
+  - Direct trust layer (`/about`, `brief // L⁰-xxx` dossiers, verification ledgers, client calls/whatsapp): signed personally as **`sahl — principal & founder, L⁰ labs`**.
 - **Solo Reality Rule:** Everything is operated by one principal backed by custom automation. Never invent fake teams, fake offices, fake client logos, or inflated scale ("our global team of specialists").
 
 ---
@@ -37,7 +37,7 @@ Always use zero-indexed taxonomy across docs, web routes, briefs, and internal s
 2. **Dual-Surface Polarity:**
    - **Outer Digital Surface:** Void Graphite (`#0E1012`) & Machined Graphite (`#17191C`) with Forged Oxide (`#D06B4D`) signal accents.
    - **Inner Client Artifacts (Dossiers, Briefs, Print, Reports):** Archival Chalk (`#EFECE4`) with Graphite Ink (`#111315`) and Deep Oxide (`#A8482B`) accents.
-3. **Typography:** `Instrument Sans` (display/UI) + restrained italic `Instrument Serif` (max 1–2 focal emphasis words in hero/manifesto lines) + `IBM Plex Mono` (`tabular-nums` for indices, coordinates, specs, and status badges).
+3. **Typography & Casing Rule (MANDATORY):** `Instrument Sans` (display/UI) + `IBM Plex Mono` (`tabular-nums` for indices, coordinates, specs, and status badges). **Strict Lowercase Rule:** Never use uppercase anywhere in brand copy, wordmarks, headings, buttons, badges, or UI labels — uppercase is reserved **exclusively** for the `L` in the `L⁰` mark (`L⁰`, `L⁰ labs`). Never apply CSS `text-transform: uppercase` or Tailwind `uppercase`.
 4. **Hard Visual Bans:** No neon cyber-glow, no purple/violet gradients, no hooded hackers, no glowing padlocks, no decorative circuit boards, no drop-shadow bloat, no fake dashboards.
 5. **Accessibility:** WCAG 2.2 AA minimum (4.5:1 normal text, 3.0:1 large text/UI). Every color pair must pass `scripts/verify_monolith.py`.
 
@@ -46,7 +46,7 @@ Always use zero-indexed taxonomy across docs, web routes, briefs, and internal s
 ## 03 / Copywriting & Epistemic Integrity
 
 - **Voice:** Quiet, declarative, technically precise, commercially clear. Sound like a principal systems engineer who understands business constraints—never a marketing hype agency.
-- **Radical Honesty:** Label every project with its true maturity: `[DEPLOYED]`, `[FIELD PROTOTYPE]`, `[PROTOTYPE]`, `[INTERNAL R&D]`.
+- **Radical Honesty:** Label every project with its true maturity: `[deployed]`, `[field prototype]`, `[prototype]`, `[internal r&d]`.
 - **No Unverified Guarantees:** Never promise guaranteed search rankings, guaranteed lead counts, or formal third-party compliance certifications unless substantiated.
 - **No AI Slop:** Ban "delve", "leverage", "game-changer", "seamless", "cutting-edge", "empower", "unlock your potential", "in today's fast-paced world".
 
