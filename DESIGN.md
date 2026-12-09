@@ -223,7 +223,7 @@ Typography pairs crisp architectural sans-serif clarity with monospace instrumen
 
 - **Primary Action (Dark):** Forged Oxide (`#D06B4D`) fill with deep Graphite (`#111315`) monospace lowercase label, `2px` radius, minimum `44px` height, visible `2px` focus ring. One dominant primary action per viewport.
 - **Secondary Action (Dark):** Machined Graphite (`#17191C`) fill with `1px` `border-dark-strong` outline and Chalk text.
-- **Field Log Card:** Structured 3-zone dossier row/card: top monospace metadata (`L⁰-001 · 01 / industrial & field systems · [field prototype]`), middle plain-English summary, bottom scope & verification line.
+- **Field Log Card:** Structured 3-zone dossier row/card: top monospace metadata (`L⁰-001 · 02 / industrial & field systems · [field prototype]`), middle plain-English summary, bottom scope & verification line.
 - **Telemetry Strip:** Compact `36px`–`40px` monospaced bar showing honest live facts (`L⁰ // status: operational · capacity: 1/2 slots · 0 trackers`).
 - **X-Ray Toggle (`[ inspect L⁰ ]`):** Optional signature interaction revealing grid overlays, payload size, and security posture on the live site.
 

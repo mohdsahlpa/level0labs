@@ -46,4 +46,4 @@
 | :--- | :--- | :--- |
 | **Mon – Thu (Deep Core)** | Active client `L⁰ / build` & `L⁰ / diagnostic` execution | ~70% |
 | **Friday AM (Pipeline & Ops)** | Run 1 `mfg-prospect-intel` outreach wave, send `brief // L⁰-xxx` dossiers, update `ops/CAPACITY.json`, commit monolith changes | ~15% |
-| **Friday PM / Weekend Lab** | `03 / digital platforms & lab` WASM tools, internal automation IP, or monthly Field Note | ~15% |
+| **Friday PM / Weekend Lab** | `03 / security & applied lab` WASM tools, internal automation IP, or monthly Field Note | ~15% |
