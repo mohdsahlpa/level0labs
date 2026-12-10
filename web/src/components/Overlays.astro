@@ -47,41 +47,21 @@ const depthNodes = [
   data-reality-lens
   hidden
   aria-live="polite"
-  aria-label="L⁰ reality lens inspection aperture"
+  aria-label="L⁰ archival lens"
   class="reality-lens font-mono tnum"
 >
-  <div class="reality-lens-glass" aria-hidden="true">
-    <div class="reality-lens-grid"></div>
-    <div class="reality-lens-crosshair-x"></div>
-    <div class="reality-lens-crosshair-y"></div>
-    <div class="reality-lens-aperture-dot"></div>
-    <span class="absolute top-1.5 left-2 text-[9px] font-medium tracking-[0.06em] text-oxide-light">
-      L⁰ // archival layer
-    </span>
-    <span data-lens-coords class="absolute top-1.5 right-2 text-[9px] text-ink-light">
-      x:0000 y:0000
-    </span>
-  </div>
+  <div class="reality-lens-glass" aria-hidden="true"></div>
 
-  <div data-lens-handle class="reality-lens-plate">
-    <div class="flex items-center justify-between gap-2 border-b border-ink-light/15 pb-1.5 text-[10px]">
-      <span data-lens-target class="truncate font-medium text-oxide-light">scanning surface...</span>
-      <button
-        type="button"
-        data-inspect-close
-        aria-label="close L⁰ reality lens"
-        class="reality-lens-close shrink-0 px-1 text-ink-light/70 hover:text-oxide-light"
-      >
-        [esc]
-      </button>
-    </div>
-    <div data-lens-spec class="mt-1.5 truncate text-[10px] text-ink-light/85">
-      0×0 px · instrument sans
-    </div>
-    <div class="mt-1 flex items-center justify-between gap-2 text-[9.5px] text-ink-light/70">
-      <span data-lens-metrics>0 cookies · 0 trackers</span>
-      <span data-lens-hint class="text-oxide-light">hold space / shift+x</span>
-    </div>
+  <div data-lens-handle class="reality-lens-plate text-[10px]">
+    <span data-lens-label class="truncate text-ink-light">L⁰ · 0 trackers</span>
+    <button
+      type="button"
+      data-inspect-close
+      aria-label="close L⁰ lens"
+      class="reality-lens-close inline-flex min-h-7 min-w-7 shrink-0 items-center justify-center text-oxide-light hover:text-ink-light"
+    >
+      ×
+    </button>
   </div>
 </aside>
 

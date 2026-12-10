@@ -1,7 +1,15 @@
-const LENS_WIDTH = 284;
-const GLASS_CENTER_Y = 77;
-const TOTAL_EST_HEIGHT = 236;
+const LENS_WIDTH = 232;
+const GLASS_CENTER_Y = 68;
+const TOTAL_EST_HEIGHT = 178;
 const VIEWPORT_PAD = 8;
+
+const SECTION_LABELS: Record<string, string> = {
+  '00': '00 · presence',
+  '01': '01 · disciplines',
+  '02': '02 · selected proof',
+  '03': '03 · signed architecture',
+  '04': '04 · briefing',
+};
 
 let lensActive = false;
 let spaceHeld = false;
@@ -11,26 +19,18 @@ let lastY = 0;
 let hasPointerCoords = false;
 let moveRaf = 0;
 
-function formatElementTag(el: Element | null): string {
-  if (!el) return 'void surface';
-  const tag = el.tagName.toLowerCase();
-  if (el.id) return `${tag}#${el.id.toLowerCase()}`;
-  const section = el.closest<HTMLElement>('[data-depth-index]');
-  const depth = section?.getAttribute('data-depth-index');
-  if (depth) return `${tag} · sec ${depth}`;
-  const fieldEntry = el.closest<HTMLElement>('[data-field-entry]');
-  if (fieldEntry?.id) return `${tag} · ${fieldEntry.id}`;
-  return tag;
-}
+function describeTarget(el: Element | null, isCoarse: boolean): string {
+  if (!el) return isCoarse ? 'drag to scan · 0 trackers' : 'L⁰ · 0 trackers';
 
-function getTransferLabel(): string {
-  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-  const kb =
-    nav && nav.transferSize > 0
-      ? (nav.transferSize / 1024).toFixed(1)
-      : (document.documentElement.outerHTML.length / 1024).toFixed(1);
-  const cookies = document.cookie ? document.cookie.split(';').filter(Boolean).length : 0;
-  return `${kb} kb · ${cookies} cookies · 0 trackers`;
+  const fieldEntry = el.closest<HTMLElement>('[data-field-entry]');
+  if (fieldEntry?.id) return `${fieldEntry.id.replace('l0', 'L⁰')} · verified record`;
+
+  const depth = el.closest<HTMLElement>('[data-depth-index]')?.getAttribute('data-depth-index');
+  if (depth && SECTION_LABELS[depth]) return SECTION_LABELS[depth];
+
+  if (el.closest('header')) return 'L⁰ · navigation';
+  if (el.closest('footer')) return 'L⁰ · 0 cookies · 0 trackers';
+  return isCoarse ? 'drag to scan · 0 trackers' : 'L⁰ · archival layer';
 }
 
 function positionAndInspect(cx: number, cy: number): void {
@@ -43,27 +43,13 @@ function positionAndInspect(cx: number, cy: number): void {
     Math.min(window.innerHeight - (TOTAL_EST_HEIGHT - GLASS_CENTER_Y) - VIEWPORT_PAD, cy)
   );
 
-  const left = clampedX - LENS_WIDTH / 2;
-  const top = clampedY - GLASS_CENTER_Y;
-  lens.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
-
-  const coordsEl = lens.querySelector<HTMLElement>('[data-lens-coords]');
-  if (coordsEl) {
-    coordsEl.textContent = `x:${String(Math.round(clampedX)).padStart(4, '0')} y:${String(Math.round(clampedY)).padStart(4, '0')}`;
-  }
+  lens.style.transform = `translate3d(${(clampedX - LENS_WIDTH / 2).toFixed(1)}px, ${(clampedY - GLASS_CENTER_Y).toFixed(1)}px, 0)`;
 
   const targetEl = document.elementFromPoint(clampedX, clampedY);
   const inspected = targetEl && !lens.contains(targetEl) ? targetEl : null;
-
-  const nameEl = lens.querySelector<HTMLElement>('[data-lens-target]');
-  const specEl = lens.querySelector<HTMLElement>('[data-lens-spec]');
-  if (nameEl) nameEl.textContent = formatElementTag(inspected);
-
-  if (specEl && inspected) {
-    const rect = inspected.getBoundingClientRect();
-    const cs = window.getComputedStyle(inspected);
-    const primaryFont = (cs.fontFamily.split(',')[0] || 'sans').replace(/['"]/g, '').trim().toLowerCase();
-    specEl.textContent = `${Math.round(rect.width)}×${Math.round(rect.height)} px · ${primaryFont} ${cs.fontSize}`;
+  const labelEl = lens.querySelector<HTMLElement>('[data-lens-label]');
+  if (labelEl) {
+    labelEl.textContent = describeTarget(inspected, lens.getAttribute('data-mode') === 'drag');
   }
 }
 
@@ -76,8 +62,6 @@ export function setRealityLens(active: boolean): void {
   lensActive = active;
   if (!active) spaceHeld = false;
 
-  document.body.classList.toggle('l0-xray', active);
-  document.body.classList.toggle('l0-lens-active', active);
   document
     .querySelectorAll<HTMLButtonElement>('[data-inspect-toggle]')
     .forEach((btn) => btn.setAttribute('aria-pressed', String(active)));
@@ -88,12 +72,6 @@ export function setRealityLens(active: boolean): void {
 
   const isCoarse = window.matchMedia('(pointer: coarse)').matches;
   lens.setAttribute('data-mode', isCoarse ? 'drag' : 'follow');
-
-  const metricsEl = lens.querySelector<HTMLElement>('[data-lens-metrics]');
-  if (metricsEl) metricsEl.textContent = getTransferLabel();
-
-  const hintEl = lens.querySelector<HTMLElement>('[data-lens-hint]');
-  if (hintEl) hintEl.textContent = isCoarse ? 'drag bar to scan' : 'hold space / shift+x';
 
   const startX = !isCoarse && hasPointerCoords ? lastX : window.innerWidth / 2;
   const startY = !isCoarse && hasPointerCoords ? lastY : window.innerHeight * 0.44;

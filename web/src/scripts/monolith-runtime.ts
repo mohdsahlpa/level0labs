@@ -19,7 +19,7 @@ import {
   setInspect,
   setMobileMenu,
 } from './overlays';
-import { bindRealityLensGlobals } from './reality-lens';
+import { bindRealityLensGlobals, isRealityLensActive } from './reality-lens';
 import { bindSurfaceGlobals, initMobileScrollSpotlight, syncScrollVernier } from './surface-fx';
 
 const DESKTOP_BREAKPOINT = 768;
@@ -64,7 +64,7 @@ function bindGlobalListeners(): void {
       setCmdOpen(true);
     } else if (!isTyping && e.shiftKey && e.key.toLowerCase() === 'x') {
       e.preventDefault();
-      setInspect(!document.body.classList.contains('l0-xray'));
+      setInspect(!isRealityLensActive());
     } else if (!isTyping && e.shiftKey && e.key.toLowerCase() === 'p' && briefModal && !briefModal.hidden) {
       e.preventDefault();
       flipBriefPolarity();
@@ -72,7 +72,7 @@ function bindGlobalListeners(): void {
       if (mobileDrawer?.getAttribute('data-state') === 'open') setMobileMenu(false, true, toggleScrollLock);
       else if (cmdModal && !cmdModal.hidden) setCmdOpen(false);
       else if (briefModal && !briefModal.hidden) setBriefOpen(false);
-      else if (document.body.classList.contains('l0-xray')) setInspect(false);
+      else if (isRealityLensActive()) setInspect(false);
     }
   });
 

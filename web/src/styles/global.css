@@ -284,33 +284,13 @@ html.js-motion [data-reveal="visible"] {
 .mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(5) { transition-delay: 282ms; }
 .mobile-drawer[data-state="open"] .mobile-drawer-footer { transition-delay: 330ms; }
 
-body.l0-xray::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  background-image:
-    linear-gradient(to right, rgba(208, 107, 77, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(208, 107, 77, 0.055) 1px, transparent 1px);
-  background-size: 96px 96px;
-}
-
-body.l0-xray section,
-body.l0-xray header,
-body.l0-xray footer,
-body.l0-xray article {
-  outline: 1px dashed rgba(208, 107, 77, 0.34);
-  outline-offset: -1px;
-}
-
-/* ── L⁰ Reality Lens (GPU Archival Chalk Optical Aperture) ──────────────── */
+/* ── L⁰ Reality Lens (Calm Archival Chalk Optical Aperture) ─────────────── */
 .reality-lens {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 80;
-  width: 284px;
+  width: 232px;
   pointer-events: none;
   will-change: transform;
   transform: translate3d(-400px, -400px, 0);
@@ -322,66 +302,54 @@ body.l0-xray article {
 
 .reality-lens-glass {
   position: relative;
-  height: 154px;
-  border: 1px solid #111315;
+  height: 136px;
+  border: 1px solid rgba(17, 19, 21, 0.85);
   border-bottom: 0;
   border-radius: 2px 2px 0 0;
   overflow: hidden;
-  /* Pure GPU color-space transform: Void Graphite #0E1012 -> Archival Chalk #EFECE4, Forged Oxide -> Deep Oxide #A8482B */
   -webkit-backdrop-filter: invert(0.93) hue-rotate(180deg) sepia(0.16) contrast(1.04);
   backdrop-filter: invert(0.93) hue-rotate(180deg) sepia(0.16) contrast(1.04);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
 }
 
-.reality-lens-grid {
+.reality-lens-glass::after {
+  content: "";
   position: absolute;
-  inset: 0;
+  inset: 7px;
+  pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(168, 72, 43, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(168, 72, 43, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.reality-lens-crosshair-x,
-.reality-lens-crosshair-y {
-  position: absolute;
-  background-color: rgba(168, 72, 43, 0.55);
-}
-
-.reality-lens-crosshair-x {
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  transform: translateX(-0.5px);
-}
-
-.reality-lens-crosshair-y {
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  transform: translateY(-0.5px);
-}
-
-.reality-lens-aperture-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  border: 1px solid #A8482B;
-  border-radius: 9999px;
-  transform: translate(-50%, -50%);
+    linear-gradient(to right, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
+    linear-gradient(to bottom, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
+    linear-gradient(to left, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
+    linear-gradient(to bottom, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
+    linear-gradient(to right, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
+    linear-gradient(to top, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
+    linear-gradient(to left, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
+    linear-gradient(to top, rgba(168, 72, 43, 0.65) 7px, transparent 7px);
+  background-size:
+    7px 1px, 1px 7px,
+    7px 1px, 1px 7px,
+    7px 1px, 1px 7px,
+    7px 1px, 1px 7px;
+  background-position:
+    0 0, 0 0,
+    100% 0, 100% 0,
+    0 100%, 0 100%,
+    100% 100%, 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .reality-lens-plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   background-color: var(--color-chalk);
   color: var(--color-ink-light);
-  border: 1px solid #111315;
+  border: 1px solid rgba(17, 19, 21, 0.85);
   border-radius: 0 0 2px 2px;
-  padding: 9px 11px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  padding: 6px 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
 }
 
 .reality-lens[data-mode="drag"] .reality-lens-plate {
@@ -396,10 +364,6 @@ body.l0-xray article {
 
 .reality-lens-close {
   pointer-events: auto;
-}
-
-body.l0-lens-active {
-  cursor: crosshair;
 }
 
 /* ── Machined Datum Field (B1 + B2) ─────────────────────────────────────── */
