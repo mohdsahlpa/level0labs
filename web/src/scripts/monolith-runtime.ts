@@ -19,6 +19,7 @@ import {
   setInspect,
   setMobileMenu,
 } from './overlays';
+import { bindSurfaceGlobals, initMobileScrollSpotlight, syncScrollVernier } from './surface-fx';
 
 const DESKTOP_BREAKPOINT = 768;
 const HEADER_SCROLL_THRESHOLD = 18;
@@ -102,6 +103,7 @@ function cleanupPage(): void {
 function initPage(): void {
   cleanupPage();
   bindGlobalListeners();
+  bindSurfaceGlobals();
   printConsoleDossier();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -112,9 +114,11 @@ function initPage(): void {
   initCrosshair(reducedMotion, isCoarse);
   initDisciplinesAndDecode(handles, reducedMotion);
   initFieldLogFilter(handles);
+  initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);
   initCrockfordLab();
   initBriefingForm();
+  syncScrollVernier();
 
   document
     .querySelector<HTMLElement>('[data-site-header]')

@@ -45,6 +45,7 @@ const featured = FIELD_LOG.slice(0, 2);
             <div class:list={['lg:col-span-7', idx === 1 && 'lg:order-2']}>
               <a
                 href={`/field-log#${fieldLogAnchorId(entry.id)}`}
+                data-proof-plate
                 class="group block overflow-hidden"
               >
                 <FieldLogVisual id={entry.id} interactive={true} />

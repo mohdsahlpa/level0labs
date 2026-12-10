@@ -13,7 +13,7 @@ const { id, showCaption = false, interactive = false } = Astro.props;
 
 {
   id === 'L⁰-001' ? (
-    <div class="relative overflow-hidden">
+    <div class="reticle-target cursor-datum relative overflow-hidden">
       <Image
         src={industrialSurface}
         alt="precision machined steel blocks representing offline forging material traceability hardware"
@@ -38,7 +38,7 @@ const { id, showCaption = false, interactive = false } = Astro.props;
   ) : id === 'L⁰-002' ? (
     <div
       class:list={[
-        'border-y border-border-dark/80 bg-graphite/35 py-3',
+        'reticle-target cursor-datum border-y border-border-dark/80 bg-graphite/35 py-3',
         interactive && 'transition-colors duration-300 group-hover:bg-graphite/60',
       ]}
     >
@@ -63,7 +63,7 @@ const { id, showCaption = false, interactive = false } = Astro.props;
       </svg>
     </div>
   ) : id === 'L⁰-003' ? (
-    <div class="border-y border-border-dark/80 bg-graphite/30 py-3">
+    <div class="reticle-target cursor-datum border-y border-border-dark/80 bg-graphite/30 py-3">
       <svg
         viewBox="0 0 640 320"
         class="aspect-[16/9] w-full"
@@ -85,7 +85,7 @@ const { id, showCaption = false, interactive = false } = Astro.props;
       </svg>
     </div>
   ) : (
-    <div class="border-y border-border-dark/80 bg-graphite/30 py-3">
+    <div class="reticle-target cursor-datum border-y border-border-dark/80 bg-graphite/30 py-3">
       <svg
         viewBox="0 0 640 320"
         class="aspect-[16/9] w-full"
