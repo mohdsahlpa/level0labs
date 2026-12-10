@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" role="img" aria-label="L⁰ labs horizontal wordmark dark">
   <title>L⁰ labs</title>
-  <!-- Compact L⁰ mark (only L is uppercase across the entire brand system) -->
-  <g transform="translate(8, 8) scale(0.54)">
-    <path d="M18 18 H34 V86 H74 V102 H18 Z" fill="#111315"/>
+  <!-- Compact L⁰ mark (raised mathematical exponent 0; only L is uppercase across the brand system) -->
+  <g transform="translate(12, 6) scale(0.56)">
+    <path d="M21 28 H37 V92 H77 V108 H21 Z" fill="#111315"/>
     <path fill-rule="evenodd" clip-rule="evenodd"
-          d="M90 18 C97.732 18 104 24.268 104 32 V48 C104 55.732 97.732 62 90 62 C82.268 62 76 55.732 76 48 V32 C76 24.268 82.268 18 90 18 Z
-             M90 25.5 C86.41 25.5 83.5 28.41 83.5 32 V48 C83.5 51.59 86.41 54.5 90 54.5 C93.59 54.5 96.5 51.59 96.5 48 V32 C96.5 28.41 93.59 25.5 90 25.5 Z"
+          d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z
+             M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"
           fill="#A8482B"/>
   </g>
   <!-- 1px Hairline divider -->
   <rect x="84" y="18" width="1" height="44" fill="#B9B4A7"/>
   <!-- Lowercase geometric wordmark -->
   <text x="102" y="42" fill="#111315" font-family="'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="600" letter-spacing="0.06em">level0 labs</text>
-  <text x="103" y="59" fill="#525651" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="500" letter-spacing="0.1em">zero layers · pure signal</text>
+  <text x="103" y="59" fill="#525651" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="500" letter-spacing="0.1em">zero layers. pure signal.</text>
 </svg>

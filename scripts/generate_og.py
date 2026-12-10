@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 1200x630 Void Graphite OpenGraph PNG for L⁰ labs."""
+"""Generate 1200x630 Void Graphite OpenGraph PNG for L⁰ labs with strict bounding-box guards."""
 
 from __future__ import annotations
 
@@ -11,6 +11,10 @@ OUT_PATH = ROOT / "web" / "public" / "og-image.png"
 PHOTO_PATH = ROOT / "web" / "src" / "assets" / "industrial-surface.jpg"
 
 WIDTH, HEIGHT = 1200, 630
+LEFT_X = 72
+CONTENT_MAX_X = 636  # 44px safe gutter before x=680 industrial plate
+CONTENT_MAX_Y = 582  # 16px safe padding inside y=598 outer border
+
 COLOR_VOID = (14, 16, 18)
 COLOR_CHALK = (239, 236, 228)
 COLOR_OXIDE = (208, 107, 77)
@@ -53,6 +57,23 @@ def crop_cover(src: Image.Image, target_w: int, target_h: int) -> Image.Image:
     return cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
 
 
+def draw_checked_text(
+    draw: ImageDraw.ImageDraw,
+    pos: tuple[int, int],
+    text: str,
+    fill: tuple[int, int, int],
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    max_x: int = CONTENT_MAX_X,
+    max_y: int = CONTENT_MAX_Y,
+) -> None:
+    bbox = draw.textbbox(pos, text, font=font)
+    if bbox[2] > max_x:
+        raise ValueError(f"OG text overflow X ({bbox[2]} > {max_x}): {text!r}")
+    if bbox[3] > max_y:
+        raise ValueError(f"OG text overflow Y ({bbox[3]} > {max_y}): {text!r}")
+    draw.text(pos, text, fill=fill, font=font)
+
+
 def main() -> int:
     img = Image.new("RGB", (WIDTH, HEIGHT), COLOR_VOID)
     draw = ImageDraw.Draw(img)
@@ -65,35 +86,45 @@ def main() -> int:
 
     draw.rectangle([32, 32, WIDTH - 32, HEIGHT - 32], outline=COLOR_BORDER, width=1)
 
-    ox, oy = 72, 76
+    ox, oy = LEFT_X, 74
+    # Architectural L (capline at oy + 12, matching 34% superscript overshoot)
     draw.polygon(
-        [(ox, oy), (ox + 14, oy), (ox + 14, oy + 58), (ox + 48, oy + 58), (ox + 48, oy + 72), (ox, oy + 72)],
+        [
+            (ox, oy + 12),
+            (ox + 14, oy + 12),
+            (ox + 14, oy + 70),
+            (ox + 50, oy + 70),
+            (ox + 50, oy + 84),
+            (ox, oy + 84),
+        ],
         fill=COLOR_CHALK,
     )
-    draw.rounded_rectangle([ox + 50, oy, ox + 74, oy + 38], radius=12, outline=COLOR_OXIDE, width=6)
+    # Raised mathematical exponent 0 (4px optical kiss over L foot tip)
+    draw.rounded_rectangle([ox + 46, oy, ox + 70, oy + 34], radius=12, outline=COLOR_OXIDE, width=7)
 
-    f_label = load_font(MONO_CANDIDATES, 20)
+    f_label = load_font(MONO_CANDIDATES, 19)
     f_hero = load_font(SANS_BOLD_CANDIDATES, 66)
     f_sub = load_font(MONO_CANDIDATES, 21)
-    f_meta = load_font(MONO_CANDIDATES, 17)
+    f_meta = load_font(MONO_CANDIDATES, 16)
 
-    draw.text((166, 94), "level0 labs // independent engineering lab", fill=COLOR_ASH, font=f_label)
-    draw.rectangle([72, 186, 144, 190], fill=COLOR_OXIDE)
-    draw.text((72, 216), "zero layers.", fill=COLOR_CHALK, font=f_hero)
-    draw.text((72, 294), "pure signal.", fill=COLOR_OXIDE, font=f_hero)
-    draw.text((72, 404), "diagnose the core. engineer the system.", fill=COLOR_CHALK, font=f_sub)
-    draw.text((72, 434), "verify the proof.", fill=COLOR_ASH, font=f_sub)
-    draw.line([(72, 520), (632, 520)], fill=COLOR_BORDER, width=1)
-    draw.text(
-        (72, 540),
-        "00 software · 01 websites & commerce · 02 industrial · 03 security & lab",
-        fill=COLOR_ASH,
-        font=f_meta,
-    )
+    draw_checked_text(draw, (164, 96), "level0 labs // independent engineering lab", COLOR_ASH, f_label)
+    draw.rectangle([LEFT_X, 186, LEFT_X + 72, 190], fill=COLOR_OXIDE)
+    draw_checked_text(draw, (LEFT_X, 214), "zero layers.", COLOR_CHALK, f_hero)
+    draw_checked_text(draw, (LEFT_X, 292), "pure signal.", COLOR_OXIDE, f_hero)
+    draw_checked_text(draw, (LEFT_X, 396), "diagnose the core. engineer the system.", COLOR_CHALK, f_sub)
+    draw_checked_text(draw, (LEFT_X, 426), "verify the proof.", COLOR_ASH, f_sub)
+
+    draw.line([(LEFT_X, 496), (CONTENT_MAX_X, 496)], fill=COLOR_BORDER, width=1)
+    # 2x2 aligned discipline index strictly inside LEFT_X..CONTENT_MAX_X
+    col_right = LEFT_X + 290
+    draw_checked_text(draw, (LEFT_X, 514), "00 software & automation", COLOR_ASH, f_meta, max_x=col_right - 12)
+    draw_checked_text(draw, (col_right, 514), "01 websites & commerce", COLOR_ASH, f_meta)
+    draw_checked_text(draw, (LEFT_X, 540), "02 industrial & field", COLOR_ASH, f_meta, max_x=col_right - 12)
+    draw_checked_text(draw, (col_right, 540), "03 security & applied lab", COLOR_ASH, f_meta)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT_PATH, format="PNG", optimize=True)
-    print(f"[OK] generated {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} kb)")
+    print(f"[OK] generated {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} kb · all text bounds verified)")
     return 0
 
 

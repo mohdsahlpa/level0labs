@@ -86,7 +86,7 @@
       color: var(--ink-muted);
       margin-bottom: 4px;
     }
-    .meta-val { font-size: 13px; font-weight: 600; }
+    .meta-val { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
     section { margin-bottom: 28px; }
     h2 {
       font-family: var(--font-mono);
@@ -113,6 +113,7 @@
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
+      overflow-wrap: anywhere;
     }
     th {
       font-family: var(--font-mono);
@@ -149,6 +150,15 @@
     .sig-name { font-size: 16px; font-weight: 600; }
     .sig-role { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
     .sig-motto { font-family: var(--font-mono); font-size: 11px; color: var(--oxide); letter-spacing: 0.06em; }
+    @media (max-width: 640px) {
+      .sheet { padding: 28px 20px; }
+      .doc-header { flex-wrap: wrap; }
+      .meta-box { text-align: left; }
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .meta-cell { border-bottom: 1px solid var(--border); }
+      .scope-grid { grid-template-columns: 1fr; }
+      .sig-block { flex-wrap: wrap; }
+    }
     @media print {
       body { background: var(--chalk); padding: 0; }
       .sheet { border: none; max-width: 100%; padding: 28px 32px; }
@@ -160,10 +170,10 @@
     <header class="doc-header">
       <div class="mark-row">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="42" height="42" aria-label="L0">
-          <path d="M18 18 H34 V86 H74 V102 H18 Z" fill="#111315"/>
+          <path d="M21 28 H37 V92 H77 V108 H21 Z" fill="#111315"/>
           <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M90 18 C97.732 18 104 24.268 104 32 V48 C104 55.732 97.732 62 90 62 C82.268 62 76 55.732 76 48 V32 C76 24.268 82.268 18 90 18 Z
-                   M90 25.5 C86.41 25.5 83.5 28.41 83.5 32 V48 C83.5 51.59 86.41 54.5 90 54.5 C93.59 54.5 96.5 51.59 96.5 48 V32 C96.5 28.41 93.59 25.5 90 25.5 Z"
+                d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z
+                   M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"
                 fill="#A8482B"/>
         </svg>
         <div>
