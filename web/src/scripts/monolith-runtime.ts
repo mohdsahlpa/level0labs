@@ -10,16 +10,16 @@ import {
   initRevealAndRail,
   initSmoothScroll,
 } from './interactions';
+import { cleanupFilaments, initLiquidFilaments } from './liquid-filaments';
+import { initPolarity, preservePolarityAcrossSwap, washPolarity } from './liquid-polarity';
 import {
   flipBriefPolarity,
   initOverlays,
   resetOverlays,
   setBriefOpen,
   setCmdOpen,
-  setInspect,
   setMobileMenu,
 } from './overlays';
-import { bindRealityLensGlobals, isRealityLensActive } from './reality-lens';
 import { bindSurfaceGlobals, initMobileScrollSpotlight, syncScrollVernier } from './surface-fx';
 
 const DESKTOP_BREAKPOINT = 768;
@@ -62,17 +62,14 @@ function bindGlobalListeners(): void {
     } else if (!isTyping && e.key === '/') {
       e.preventDefault();
       setCmdOpen(true);
-    } else if (!isTyping && e.shiftKey && e.key.toLowerCase() === 'x') {
+    } else if (!isTyping && e.shiftKey && e.key.toLowerCase() === 'p') {
       e.preventDefault();
-      setInspect(!isRealityLensActive());
-    } else if (!isTyping && e.shiftKey && e.key.toLowerCase() === 'p' && briefModal && !briefModal.hidden) {
-      e.preventDefault();
-      flipBriefPolarity();
+      if (briefModal && !briefModal.hidden) flipBriefPolarity();
+      else washPolarity();
     } else if (e.key === 'Escape') {
       if (mobileDrawer?.getAttribute('data-state') === 'open') setMobileMenu(false, true, toggleScrollLock);
       else if (cmdModal && !cmdModal.hidden) setCmdOpen(false);
       else if (briefModal && !briefModal.hidden) setBriefOpen(false);
-      else if (isRealityLensActive()) setInspect(false);
     }
   });
 
@@ -96,16 +93,21 @@ function bindGlobalListeners(): void {
   );
 }
 
-function cleanupPage(): void {
+function cleanupPage(e?: Event): void {
+  const swapEvent = e as (Event & { newDocument?: Document }) | undefined;
+  if (swapEvent?.newDocument) {
+    preservePolarityAcrossSwap(swapEvent.newDocument);
+  }
   resetOverlays(toggleScrollLock);
   cleanupInteractions(handles);
+  cleanupFilaments();
 }
 
 function initPage(): void {
   cleanupPage();
+  initPolarity();
   bindGlobalListeners();
   bindSurfaceGlobals();
-  bindRealityLensGlobals();
   printConsoleDossier();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,6 +118,7 @@ function initPage(): void {
   initCrosshair(reducedMotion, isCoarse);
   initDisciplinesAndDecode(handles, reducedMotion);
   initFieldLogFilter(handles);
+  initLiquidFilaments(reducedMotion);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);
   initCrockfordLab();

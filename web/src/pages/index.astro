@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import LiquidFilament from '../components/LiquidFilament.astro';
 import Disciplines from '../components/Disciplines.astro';
 import SelectedProof from '../components/SelectedProof.astro';
 import MethodAndPrincipal from '../components/MethodAndPrincipal.astro';
@@ -13,9 +14,13 @@ import Overlays from '../components/Overlays.astro';
   <Header activePath="/" />
   <main id="main">
     <Hero />
+    <LiquidFilament />
     <Disciplines />
+    <LiquidFilament />
     <SelectedProof />
+    <LiquidFilament />
     <MethodAndPrincipal />
+    <LiquidFilament />
     <BriefingAndFooter showBriefing={true} showFaq={true} />
   </main>
   <Overlays showRail={true} />

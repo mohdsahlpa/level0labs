@@ -63,7 +63,18 @@ const navLinks = [
       }
     </nav>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2 sm:gap-4">
+      <button
+        type="button"
+        data-polarity-wash
+        aria-pressed="false"
+        aria-label="switch surface polarity between void graphite and archival chalk"
+        title="wash polarity (shift+p)"
+        class="inline-flex h-11 w-11 items-center justify-center text-ink-dark-muted transition-colors hover:text-oxide"
+      >
+        <span class="polarity-orb" aria-hidden="true"></span>
+      </button>
+
       <button
         type="button"
         data-cmd-open
@@ -157,12 +168,13 @@ const navLinks = [
       <a href={`mailto:${SITE.email}`} class="inline-flex min-h-11 items-center hover:text-oxide">{SITE.email}</a>
       <button
         type="button"
-        data-inspect-toggle
+        data-polarity-wash
         data-mobile-nav-link
         aria-pressed="false"
-        class="inline-flex min-h-11 items-center hover:text-oxide"
+        class="inline-flex min-h-11 items-center gap-2 hover:text-oxide"
       >
-        [ L⁰ lens ]
+        <span class="polarity-orb" aria-hidden="true"></span>
+        <span data-polarity-label>chalk mode</span>
       </button>
     </div>
   </div>

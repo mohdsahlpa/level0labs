@@ -2,7 +2,7 @@ import type { PageHandles } from './interactions';
 
 const TAP_INTERACTIVE_SELECTOR = 'a, button, summary, [data-field-filter], [data-discipline-trigger]';
 const MOBILE_FOCUS_SELECTOR = '[data-spotlight-item], [data-proof-plate], [data-field-entry]';
-const TAP_FAILSAFE_MS = 320;
+const RIPPLE_FAILSAFE_MS = 420;
 const HAPTIC_MS = 8;
 
 let surfaceBound = false;
@@ -10,60 +10,32 @@ let surfaceBound = false;
 export function syncScrollVernier(): void {
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-  const rootStyle = document.documentElement.style;
-  rootStyle.setProperty('--l0-progress', progress.toFixed(4));
-  rootStyle.setProperty('--l0-hy', `${(26 + progress * 44).toFixed(1)}%`);
+  document.documentElement.style.setProperty('--l0-progress', progress.toFixed(4));
 }
 
-function spawnTapReticle(x: number, y: number): void {
-  const pulse = document.createElement('span');
-  pulse.className = 'tap-reticle';
-  pulse.setAttribute('aria-hidden', 'true');
-  pulse.style.left = `${x.toFixed(1)}px`;
-  pulse.style.top = `${y.toFixed(1)}px`;
-  document.body.appendChild(pulse);
+function spawnLiquidRipple(x: number, y: number): void {
+  const ripple = document.createElement('span');
+  ripple.className = 'liquid-ripple';
+  ripple.setAttribute('aria-hidden', 'true');
+  ripple.style.left = `${x.toFixed(1)}px`;
+  ripple.style.top = `${y.toFixed(1)}px`;
+  document.body.appendChild(ripple);
 
   let removed = false;
   const cleanup = () => {
     if (removed) return;
     removed = true;
-    pulse.remove();
+    ripple.remove();
   };
-  pulse.addEventListener('animationend', cleanup, { once: true });
-  window.setTimeout(cleanup, TAP_FAILSAFE_MS);
+  ripple.addEventListener('animationend', cleanup, { once: true });
+  window.setTimeout(cleanup, RIPPLE_FAILSAFE_MS);
 }
 
 export function bindSurfaceGlobals(): void {
   if (surfaceBound) return;
   surfaceBound = true;
 
-  let pointerRaf = 0;
   let scrollRaf = 0;
-  let px = -400;
-  let py = -400;
-
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType !== 'mouse') return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      px = e.clientX;
-      py = e.clientY;
-      if (pointerRaf) return;
-      pointerRaf = requestAnimationFrame(() => {
-        const root = document.documentElement;
-        root.style.setProperty('--l0-px', `${px.toFixed(1)}px`);
-        root.style.setProperty('--l0-py', `${py.toFixed(1)}px`);
-        root.classList.add('has-pointer');
-        pointerRaf = 0;
-      });
-    },
-    { passive: true }
-  );
-
-  document.documentElement.addEventListener('pointerleave', () => {
-    document.documentElement.classList.remove('has-pointer');
-  });
 
   window.addEventListener(
     'scroll',
@@ -90,7 +62,7 @@ export function bindSurfaceGlobals(): void {
       const isPrimaryBtn = target.classList.contains('btn-hardware');
       if (!isTouchLike && !isPrimaryBtn) return;
 
-      spawnTapReticle(e.clientX, e.clientY);
+      spawnLiquidRipple(e.clientX, e.clientY);
       if (e.pointerType === 'touch' && typeof navigator.vibrate === 'function') {
         try {
           navigator.vibrate(HAPTIC_MS);

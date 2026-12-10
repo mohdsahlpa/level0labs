@@ -29,11 +29,7 @@ const props = Astro.props;
     class="bg-void text-ink-dark antialiased selection:bg-oxide selection:text-ink-light"
     data-capacity={JSON.stringify(CAPACITY)}
   >
-    <div aria-hidden="true" class="datum-field">
-      <div class="datum-grain"></div>
-      <div class="datum-ticks"></div>
-      <div class="datum-loupe"></div>
-    </div>
+    <div aria-hidden="true" class="surface-grain"></div>
     <a href="#main" class="skip-link">skip to main content</a>
     <slot />
     <script>

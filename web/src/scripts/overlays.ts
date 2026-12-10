@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { SITE } from '../data/site';
-import { initRealityLensHandle, isRealityLensActive, setRealityLens } from './reality-lens';
+import { washPolarity } from './liquid-polarity';
 
 let lastFocused: HTMLElement | null = null;
 
@@ -12,10 +12,6 @@ function setBackgroundInert(isInert: boolean): void {
     if (isInert) el.setAttribute('inert', '');
     else el.removeAttribute('inert');
   }
-}
-
-export function setInspect(active: boolean): void {
-  setRealityLens(active);
 }
 
 export function setBriefOpen(open: boolean): void {
@@ -42,14 +38,14 @@ export function flipBriefPolarity(): void {
   const isChalk = sheet.getAttribute('data-polarity') === 'chalk';
   sheet.setAttribute('data-polarity', isChalk ? 'dark' : 'chalk');
   sheet.classList.toggle('bg-chalk', !isChalk);
-  sheet.classList.toggle('text-ink-light', !isChalk);
+  sheet.classList.toggle('text-[#111315]', !isChalk);
   sheet.classList.toggle('border-border-light-strong', !isChalk);
-  sheet.classList.toggle('bg-graphite', isChalk);
-  sheet.classList.toggle('text-ink-dark', isChalk);
-  sheet.classList.toggle('border-border-dark-strong', isChalk);
+  sheet.classList.toggle('bg-[#17191C]', isChalk);
+  sheet.classList.toggle('text-[#EFECE4]', isChalk);
+  sheet.classList.toggle('border-[#3E434C]', isChalk);
   sheet.querySelectorAll<HTMLElement>('[data-brief-accent]').forEach((el) => {
     el.classList.toggle('text-oxide-light', !isChalk);
-    el.classList.toggle('text-oxide', isChalk);
+    el.classList.toggle('text-[#D06B4D]', isChalk);
   });
 }
 
@@ -114,9 +110,9 @@ function executeCommand(action: string, output: HTMLElement | null): void {
     navigate(action.slice(6));
     return;
   }
-  if (action === 'inspect') {
+  if (action === 'polarity') {
     setCmdOpen(false);
-    setInspect(!isRealityLensActive());
+    washPolarity();
     return;
   }
   if (action === 'brief') {
@@ -187,11 +183,14 @@ function bindCommandPalette(): void {
 }
 
 export function initOverlays(onScrollLock?: (locked: boolean) => void): void {
-  document.querySelectorAll<HTMLButtonElement>('[data-inspect-toggle]').forEach((btn) =>
-    btn.addEventListener('click', () => setInspect(!isRealityLensActive()))
+  document.querySelectorAll<HTMLButtonElement>('[data-polarity-wash]').forEach((btn) =>
+    btn.addEventListener('click', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const ox = e.clientX > 0 ? e.clientX : rect.left + rect.width / 2;
+      const oy = e.clientY > 0 ? e.clientY : rect.top + rect.height / 2;
+      washPolarity(ox, oy);
+    })
   );
-  document.querySelector<HTMLButtonElement>('[data-inspect-close]')?.addEventListener('click', () => setInspect(false));
-  initRealityLensHandle();
 
   document.querySelectorAll<HTMLButtonElement>('[data-brief-open]').forEach((btn) =>
     btn.addEventListener('click', () => setBriefOpen(true))
@@ -219,7 +218,6 @@ export function initOverlays(onScrollLock?: (locked: boolean) => void): void {
 }
 
 export function resetOverlays(onScrollLock?: (locked: boolean) => void): void {
-  setInspect(false);
   setMobileMenu(false, false, onScrollLock);
   setBackgroundInert(false);
   lastFocused = null;

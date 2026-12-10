@@ -43,28 +43,6 @@ const depthNodes = [
   )
 }
 
-<aside
-  data-reality-lens
-  hidden
-  aria-live="polite"
-  aria-label="L⁰ archival lens"
-  class="reality-lens font-mono tnum"
->
-  <div class="reality-lens-glass" aria-hidden="true"></div>
-
-  <div data-lens-handle class="reality-lens-plate text-[10px]">
-    <span data-lens-label class="truncate text-ink-light">L⁰ · 0 trackers</span>
-    <button
-      type="button"
-      data-inspect-close
-      aria-label="close L⁰ lens"
-      class="reality-lens-close inline-flex min-h-7 min-w-7 shrink-0 items-center justify-center text-oxide-light hover:text-ink-light"
-    >
-      ×
-    </button>
-  </div>
-</aside>
-
 <div
   data-brief-modal
   hidden
@@ -76,7 +54,7 @@ const depthNodes = [
   <div
     data-brief-sheet
     data-polarity="chalk"
-    class="max-h-[88dvh] w-full max-w-[740px] overflow-y-auto rounded-[2px] border border-border-light-strong bg-chalk p-6 text-ink-light transition-colors duration-200 md:p-9"
+    class="max-h-[88dvh] w-full max-w-[740px] overflow-y-auto rounded-[2px] border border-border-light-strong bg-chalk p-6 text-[#111315] transition-colors duration-200 md:p-9"
   >
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-current/20 pb-3 font-mono text-xs tnum">
       <div>
@@ -179,7 +157,7 @@ const depthNodes = [
         data-cmd-input
         type="text"
         autocomplete="off"
-        placeholder="type: home, field log, security, lab, inspect, capacity, whoami..."
+        placeholder="type: home, field log, security, lab, polarity, capacity, whoami..."
         class="ml-3 min-h-11 flex-1 bg-transparent font-mono text-xs text-ink-dark placeholder:text-ink-dark-muted focus:outline-none"
       />
       <button
@@ -204,8 +182,8 @@ const depthNodes = [
       <button type="button" data-cmd-action="route:/lab" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
         <span>open /lab (applied lab · ongoing dev)</span><span class="text-ink-dark-muted">route</span>
       </button>
-      <button type="button" data-cmd-action="inspect" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>toggle [ L⁰ lens ] archival reality loupe</span><span class="text-oxide">space / shift+x</span>
+      <button type="button" data-cmd-action="polarity" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
+        <span>wash polarity (void graphite ⇄ archival chalk)</span><span class="text-oxide">shift+p</span>
       </button>
       <button type="button" data-cmd-action="brief" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
         <span>open sample brief // L⁰-000 (chalk)</span><span class="text-ink-dark-muted">dossier</span>

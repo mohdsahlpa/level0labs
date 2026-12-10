@@ -28,6 +28,44 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   --ease-machined: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Archival Chalk Dual-Polarity Mode (WCAG 2.2 AA verified pairs) ─────── */
+html[data-polarity="chalk"] {
+  --color-void: #EFECE4;
+  --color-graphite: #F7F5EF;
+  --color-elevated: #E6E2D8;
+
+  --color-ink-dark: #111315;
+  --color-ink-dark-muted: #525651;
+  --color-ink-light: #EFECE4;
+
+  --color-oxide: #A8482B;
+  --color-oxide-hover: #8F3B21;
+
+  --color-border-dark: #D8D4C9;
+  --color-border-dark-strong: #B9B4A7;
+
+  --color-status-deployed: #1F6B4E;
+  --color-status-prototype: #8A5A12;
+  --color-status-rd: #2E5278;
+  --color-status-critical: #A12B2B;
+}
+
+/* Radial liquid polarity wash via native View Transitions */
+html.polarity-transitioning::view-transition-old(root),
+html.polarity-transitioning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.polarity-transitioning::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.polarity-transitioning::view-transition-new(root) {
+  z-index: 9999;
 }
 
 @layer base {
@@ -218,7 +256,7 @@ html.js-motion [data-reveal="visible"] {
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(14, 16, 18, 0.96);
+  background-color: color-mix(in srgb, var(--color-void) 94%, transparent);
   border-bottom-color: var(--color-border-dark-strong);
 }
 
@@ -247,7 +285,7 @@ html.js-motion [data-reveal="visible"] {
   position: fixed;
   inset: 0;
   z-index: 45;
-  background-color: rgba(14, 16, 18, 0.98);
+  background-color: color-mix(in srgb, var(--color-void) 97%, transparent);
   backdrop-filter: blur(14px);
   opacity: 0;
   pointer-events: none;
@@ -284,221 +322,68 @@ html.js-motion [data-reveal="visible"] {
 .mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(5) { transition-delay: 282ms; }
 .mobile-drawer[data-state="open"] .mobile-drawer-footer { transition-delay: 330ms; }
 
-/* ── L⁰ Reality Lens (Calm Archival Chalk Optical Aperture) ─────────────── */
-.reality-lens {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 80;
-  width: 232px;
-  pointer-events: none;
-  will-change: transform;
-  transform: translate3d(-400px, -400px, 0);
-}
-
-.reality-lens[hidden] {
-  display: none;
-}
-
-.reality-lens-glass {
-  position: relative;
-  height: 136px;
-  border: 1px solid rgba(17, 19, 21, 0.85);
-  border-bottom: 0;
-  border-radius: 2px 2px 0 0;
-  overflow: hidden;
-  -webkit-backdrop-filter: invert(0.93) hue-rotate(180deg) sepia(0.16) contrast(1.04);
-  backdrop-filter: invert(0.93) hue-rotate(180deg) sepia(0.16) contrast(1.04);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
-}
-
-.reality-lens-glass::after {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
-    linear-gradient(to bottom, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
-    linear-gradient(to left, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
-    linear-gradient(to bottom, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
-    linear-gradient(to right, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
-    linear-gradient(to top, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
-    linear-gradient(to left, rgba(168, 72, 43, 0.65) 7px, transparent 7px),
-    linear-gradient(to top, rgba(168, 72, 43, 0.65) 7px, transparent 7px);
-  background-size:
-    7px 1px, 1px 7px,
-    7px 1px, 1px 7px,
-    7px 1px, 1px 7px,
-    7px 1px, 1px 7px;
-  background-position:
-    0 0, 0 0,
-    100% 0, 100% 0,
-    0 100%, 0 100%,
-    100% 100%, 100% 100%;
-  background-repeat: no-repeat;
-}
-
-.reality-lens-plate {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  background-color: var(--color-chalk);
-  color: var(--color-ink-light);
-  border: 1px solid rgba(17, 19, 21, 0.85);
-  border-radius: 0 0 2px 2px;
-  padding: 6px 10px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
-}
-
-.reality-lens[data-mode="drag"] .reality-lens-plate {
-  pointer-events: auto;
-  touch-action: none;
-  cursor: grab;
-}
-
-.reality-lens[data-mode="drag"] .reality-lens-plate:active {
-  cursor: grabbing;
-}
-
-.reality-lens-close {
-  pointer-events: auto;
-}
-
-/* ── Machined Datum Field (B1 + B2) ─────────────────────────────────────── */
-.datum-field {
+/* ── Subtle Surface Grain & 1px Scroll Hairline ─────────────────────────── */
+.surface-grain {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
-}
-
-.datum-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.028;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 140px 140px;
 }
 
-.datum-ticks,
-.datum-loupe {
-  position: absolute;
-  inset: 0;
-  background-size: 64px 64px;
-  background-position: center top;
-}
-
-.datum-ticks {
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 28.5v7M28.5 32h7' stroke='%23EFECE4' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-}
-
-.datum-loupe {
-  opacity: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 27.5v9M27.5 32h9' stroke='%23D06B4D' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  transition: opacity 280ms var(--ease-machined);
-  will-change: opacity;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html.has-pointer .datum-loupe {
-    opacity: 0.34;
-    -webkit-mask-image: radial-gradient(
-      260px circle at var(--l0-px, -400px) var(--l0-py, -400px),
-      #000 0%,
-      rgba(0, 0, 0, 0.38) 48%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      260px circle at var(--l0-px, -400px) var(--l0-py, -400px),
-      #000 0%,
-      rgba(0, 0, 0, 0.38) 48%,
-      transparent 100%
-    );
-  }
-}
-
-@media (pointer: coarse) {
-  .datum-loupe {
-    opacity: 0.24;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent calc(var(--l0-hy, 38%) - 18%),
-      #000 var(--l0-hy, 38%),
-      transparent calc(var(--l0-hy, 38%) + 18%)
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent calc(var(--l0-hy, 38%) - 18%),
-      #000 var(--l0-hy, 38%),
-      transparent calc(var(--l0-hy, 38%) + 18%)
-    );
-  }
-}
-
-/* ── Precision 1px Vernier Scroll Hairline (B3) ─────────────────────────── */
 .scroll-vernier {
   transform: scaleX(var(--l0-progress, 0));
   will-change: transform;
 }
 
-/* ── Surface-Locked Corner Reticles (P1) & 0ms Hardware Crosshair (P2) ─── */
-.reticle-target {
+/* ── Liquid Titanium Filaments ──────────────────────────────────────────── */
+.liquid-filament-wrap {
   position: relative;
-}
-
-.reticle-target::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+  height: 44px;
+  margin-block: -22px;
   pointer-events: none;
   z-index: 2;
+}
+
+.liquid-filament-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.liquid-filament-base {
+  fill: none;
+  stroke: var(--color-border-dark);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.liquid-filament-energy {
+  fill: none;
+  stroke: var(--color-oxide);
+  stroke-width: 1.25;
   opacity: 0;
-  transform: scale(1.016);
-  background-image:
-    linear-gradient(to right, var(--color-oxide) 10px, transparent 10px),
-    linear-gradient(to bottom, var(--color-oxide) 10px, transparent 10px),
-    linear-gradient(to left, var(--color-oxide) 10px, transparent 10px),
-    linear-gradient(to bottom, var(--color-oxide) 10px, transparent 10px),
-    linear-gradient(to right, var(--color-oxide) 10px, transparent 10px),
-    linear-gradient(to top, var(--color-oxide) 10px, transparent 10px),
-    linear-gradient(to left, var(--color-oxide) 10px, transparent 10px),
-    linear-gradient(to top, var(--color-oxide) 10px, transparent 10px);
-  background-size:
-    10px 1px, 1px 10px,
-    10px 1px, 1px 10px,
-    10px 1px, 1px 10px,
-    10px 1px, 1px 10px;
-  background-position:
-    0 0, 0 0,
-    100% 0, 100% 0,
-    0 100%, 0 100%,
-    100% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  transition:
-    opacity 220ms var(--ease-machined),
-    transform 260ms var(--ease-machined);
+  vector-effect: non-scaling-stroke;
 }
 
-.reticle-target:hover::after,
-.reticle-target:focus-visible::after,
-.group:hover .reticle-target::after,
-[data-scroll-active="true"] .reticle-target::after,
-.reticle-target[data-scroll-active="true"]::after {
-  opacity: 0.9;
-  transform: scale(1);
+/* ── Polarity Droplet Button ────────────────────────────────────────────── */
+.polarity-orb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transition: transform 340ms var(--ease-liquid), border-color 200ms var(--ease-machined);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .cursor-datum {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 19 19'%3E%3Cpath d='M9.5 1v5.5M9.5 12.5V18M1 9.5h5.5M12.5 9.5H18' stroke='%23EFECE4' stroke-width='1.2' stroke-linecap='square'/%3E%3Ccircle cx='9.5' cy='9.5' r='1.5' fill='%23D06B4D'/%3E%3C/svg%3E") 9 9, crosshair;
-  }
+html[data-polarity="chalk"] .polarity-orb {
+  transform: rotate(180deg);
 }
 
-/* ── Mobile Scroll-Band Row Focus (P5) ──────────────────────────────────── */
+/* ── Mobile Scroll-Band Row Focus ───────────────────────────────────────── */
 @media (pointer: coarse) {
   [data-spotlight-item],
   [data-field-entry] {
@@ -506,7 +391,7 @@ html.js-motion [data-reveal="visible"] {
   }
 
   [data-spotlight-item][data-scroll-active="true"] {
-    border-bottom-color: rgba(208, 107, 77, 0.55);
+    border-bottom-color: color-mix(in srgb, var(--color-oxide) 55%, transparent);
   }
 
   [data-spotlight-item][data-scroll-active="true"] [data-discipline-icon] {
@@ -514,55 +399,32 @@ html.js-motion [data-reveal="visible"] {
   }
 }
 
-/* ── Tactile Hairline Tap-Reticle Pulse (P4) ────────────────────────────── */
-@keyframes l0-tap-reticle {
+/* ── Liquid Concentric Tap Ripple (Touch & Primary Buttons) ─────────────── */
+@keyframes l0-liquid-ripple {
   0% {
-    opacity: 0.85;
-    transform: translate3d(-50%, -50%, 0) scale(0.5);
+    opacity: 0.55;
+    transform: translate3d(-50%, -50%, 0) scale(0.35);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-50%, -50%, 0) scale(1.45);
+    transform: translate3d(-50%, -50%, 0) scale(2.1);
   }
 }
 
-.tap-reticle {
+.liquid-ripple {
   position: fixed;
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-oxide);
   pointer-events: none;
   z-index: 90;
-  background-image:
-    linear-gradient(to right, var(--color-oxide) 6px, transparent 6px),
-    linear-gradient(to bottom, var(--color-oxide) 6px, transparent 6px),
-    linear-gradient(to left, var(--color-oxide) 6px, transparent 6px),
-    linear-gradient(to bottom, var(--color-oxide) 6px, transparent 6px),
-    linear-gradient(to right, var(--color-oxide) 6px, transparent 6px),
-    linear-gradient(to top, var(--color-oxide) 6px, transparent 6px),
-    linear-gradient(to left, var(--color-oxide) 6px, transparent 6px),
-    linear-gradient(to top, var(--color-oxide) 6px, transparent 6px);
-  background-size:
-    6px 1px, 1px 6px,
-    6px 1px, 1px 6px,
-    6px 1px, 1px 6px,
-    6px 1px, 1px 6px;
-  background-position:
-    0 0, 0 0,
-    100% 0, 100% 0,
-    0 100%, 0 100%,
-    100% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  animation: l0-tap-reticle 220ms var(--ease-machined) forwards;
+  animation: l0-liquid-ripple 340ms var(--ease-liquid) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .datum-loupe,
-  .tap-reticle {
+  .liquid-ripple {
     display: none !important;
-  }
-
-  .reticle-target::after {
-    transform: none !important;
   }
 
   *, *::before, *::after {
