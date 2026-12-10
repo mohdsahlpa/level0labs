@@ -147,20 +147,42 @@ export function initCrosshair(reducedMotion: boolean, isCoarse: boolean): void {
   });
 }
 
+function setAccordionState(trigger: HTMLButtonElement, open: boolean): void {
+  const panelId = trigger.getAttribute('aria-controls');
+  const panel = panelId ? document.getElementById(panelId) : null;
+  trigger.setAttribute('aria-expanded', String(open));
+  if (!panel) return;
+  panel.setAttribute('data-open', String(open));
+  panel.setAttribute('aria-hidden', String(!open));
+  if (open) panel.removeAttribute('inert');
+  else panel.setAttribute('inert', '');
+}
+
 export function initDisciplinesAndDecode(handles: PageHandles, reducedMotion: boolean): void {
-  const triggers = document.querySelectorAll<HTMLButtonElement>('[data-discipline-trigger]');
-  triggers.forEach((btn) => {
+  const scheduleLayoutSync = () => {
+    const tid = window.setTimeout(() => {
+      handles.timers.delete(tid);
+      handles.lenis?.resize();
+      syncScrollVernier();
+    }, 420);
+    handles.timers.add(tid);
+  };
+
+  const disciplineTriggers = document.querySelectorAll<HTMLButtonElement>('[data-discipline-trigger]');
+  disciplineTriggers.forEach((btn) => {
     btn.addEventListener('click', () => {
       const expanded = btn.getAttribute('aria-expanded') === 'true';
-      triggers.forEach((other) => {
-        const panelId = other.getAttribute('aria-controls');
-        const panel = panelId ? document.getElementById(panelId) : null;
-        const icon = other.querySelector<HTMLElement>('[data-discipline-icon]');
-        const shouldOpen = other === btn ? !expanded : false;
-        other.setAttribute('aria-expanded', String(shouldOpen));
-        if (panel) panel.hidden = !shouldOpen;
-        if (icon) icon.textContent = shouldOpen ? '−' : '+';
-      });
+      disciplineTriggers.forEach((other) => setAccordionState(other, other === btn ? !expanded : false));
+      scheduleLayoutSync();
+    });
+  });
+
+  const faqTriggers = document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]');
+  faqTriggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      setAccordionState(btn, !expanded);
+      scheduleLayoutSync();
     });
   });
 

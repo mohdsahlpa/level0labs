@@ -162,6 +162,38 @@ html.js-motion [data-reveal="visible"] {
   transition: opacity 240ms var(--ease-machined);
 }
 
+/* ── Liquid-Damped Accordions (Disciplines & FAQs) ──────────────────────── */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 400ms var(--ease-liquid),
+    opacity 280ms var(--ease-machined);
+}
+
+.accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.accordion-icon {
+  display: inline-block;
+  transition:
+    transform 320ms var(--ease-liquid),
+    color 200ms var(--ease-machined);
+}
+
+[aria-expanded="true"] .accordion-icon {
+  transform: rotate(45deg);
+  color: var(--color-oxide);
+}
+
 .link-draw,
 .nav-item {
   position: relative;

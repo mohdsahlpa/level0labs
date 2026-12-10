@@ -143,21 +143,37 @@ const { showBriefing = true, showFaq = true } = Astro.props;
           </div>
           <div class="divide-y divide-border-dark/70 border-t border-border-dark/70 lg:col-span-8 lg:border-t-0">
             {
-              FAQS.map((faq) => (
-                <details class="group py-4">
-                  <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink-dark marker:hidden hover:text-oxide">
+              FAQS.map((faq, idx) => (
+                <div class="py-1.5">
+                  <button
+                    type="button"
+                    data-faq-trigger
+                    aria-expanded="false"
+                    aria-controls={`faq-panel-${idx}`}
+                    class="group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 text-left text-sm font-medium text-ink-dark transition-colors hover:text-oxide"
+                  >
                     <span>{faq.question}</span>
                     <span
                       aria-hidden="true"
-                      class="shrink-0 font-mono text-xs text-oxide transition-transform duration-200 group-open:rotate-45"
+                      class="accordion-icon shrink-0 font-mono text-sm text-oxide"
                     >
                       +
                     </span>
-                  </summary>
-                  <p class="mt-2.5 max-w-[64ch] pr-6 text-sm leading-[1.65] text-ink-dark-muted">
-                    {faq.answer}
-                  </p>
-                </details>
+                  </button>
+                  <div
+                    id={`faq-panel-${idx}`}
+                    data-open="false"
+                    aria-hidden="true"
+                    inert
+                    class="accordion-body"
+                  >
+                    <div class="accordion-inner">
+                      <p class="max-w-[64ch] pb-4 pr-6 text-sm leading-[1.65] text-ink-dark-muted">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               ))
             }
           </div>
