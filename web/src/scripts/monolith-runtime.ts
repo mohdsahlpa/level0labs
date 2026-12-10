@@ -19,6 +19,7 @@ import {
   setInspect,
   setMobileMenu,
 } from './overlays';
+import { bindRealityLensGlobals } from './reality-lens';
 import { bindSurfaceGlobals, initMobileScrollSpotlight, syncScrollVernier } from './surface-fx';
 
 const DESKTOP_BREAKPOINT = 768;
@@ -104,6 +105,7 @@ function initPage(): void {
   cleanupPage();
   bindGlobalListeners();
   bindSurfaceGlobals();
+  bindRealityLensGlobals();
   printConsoleDossier();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

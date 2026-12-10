@@ -44,37 +44,44 @@ const depthNodes = [
 }
 
 <aside
-  data-inspect-hud
+  data-reality-lens
   hidden
   aria-live="polite"
-  aria-label="live technical inspection telemetry"
-  class="fixed right-4 bottom-4 z-50 w-[300px] rounded-[2px] border border-oxide bg-void/95 p-4 font-mono text-[11px] text-ink-dark backdrop-blur-sm tnum"
+  aria-label="L⁰ reality lens inspection aperture"
+  class="reality-lens font-mono tnum"
 >
-  <div class="flex items-center justify-between border-b border-border-dark pb-2">
-    <span class="font-medium text-oxide">L⁰ // x-ray telemetry</span>
-    <button
-      type="button"
-      data-inspect-close
-      class="inline-flex min-h-11 items-center px-1 text-ink-dark-muted hover:text-ink-dark"
-      aria-label="close inspection hud"
-    >
-      [esc]
-    </button>
+  <div class="reality-lens-glass" aria-hidden="true">
+    <div class="reality-lens-grid"></div>
+    <div class="reality-lens-crosshair-x"></div>
+    <div class="reality-lens-crosshair-y"></div>
+    <div class="reality-lens-aperture-dot"></div>
+    <span class="absolute top-1.5 left-2 text-[9px] font-medium tracking-[0.06em] text-oxide-light">
+      L⁰ // archival layer
+    </span>
+    <span data-lens-coords class="absolute top-1.5 right-2 text-[9px] text-ink-light">
+      x:0000 y:0000
+    </span>
   </div>
-  <dl class="mt-2.5 grid grid-cols-2 gap-y-1.5 text-[11px]">
-    <dt class="text-ink-dark-muted">transfer</dt>
-    <dd data-hud-transfer class="text-right text-ink-dark">measuring...</dd>
-    <dt class="text-ink-dark-muted">dom ready</dt>
-    <dd data-hud-dom class="text-right text-ink-dark">measuring...</dd>
-    <dt class="text-ink-dark-muted">cookies</dt>
-    <dd data-hud-cookies class="text-right text-status-deployed">0</dd>
-    <dt class="text-ink-dark-muted">trackers</dt>
-    <dd class="text-right text-status-deployed">0</dd>
-    <dt class="text-ink-dark-muted">headers</dt>
-    <dd class="text-right text-ink-dark">csp · hsts</dd>
-  </dl>
-  <div class="mt-2.5 border-t border-border-dark pt-2 text-[10px] text-ink-dark-muted">
-    shortcut: shift+x · command: ctrl+k
+
+  <div data-lens-handle class="reality-lens-plate">
+    <div class="flex items-center justify-between gap-2 border-b border-ink-light/15 pb-1.5 text-[10px]">
+      <span data-lens-target class="truncate font-medium text-oxide-light">scanning surface...</span>
+      <button
+        type="button"
+        data-inspect-close
+        aria-label="close L⁰ reality lens"
+        class="reality-lens-close shrink-0 px-1 text-ink-light/70 hover:text-oxide-light"
+      >
+        [esc]
+      </button>
+    </div>
+    <div data-lens-spec class="mt-1.5 truncate text-[10px] text-ink-light/85">
+      0×0 px · instrument sans
+    </div>
+    <div class="mt-1 flex items-center justify-between gap-2 text-[9.5px] text-ink-light/70">
+      <span data-lens-metrics>0 cookies · 0 trackers</span>
+      <span data-lens-hint class="text-oxide-light">hold space / shift+x</span>
+    </div>
   </div>
 </aside>
 
@@ -218,7 +225,7 @@ const depthNodes = [
         <span>open /lab (applied lab · ongoing dev)</span><span class="text-ink-dark-muted">route</span>
       </button>
       <button type="button" data-cmd-action="inspect" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>toggle [ inspect L⁰ ] x-ray hud</span><span class="text-oxide">shift+x</span>
+        <span>toggle [ L⁰ lens ] archival reality loupe</span><span class="text-oxide">space / shift+x</span>
       </button>
       <button type="button" data-cmd-action="brief" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
         <span>open sample brief // L⁰-000 (chalk)</span><span class="text-ink-dark-muted">dossier</span>

@@ -304,6 +304,104 @@ body.l0-xray article {
   outline-offset: -1px;
 }
 
+/* ── L⁰ Reality Lens (GPU Archival Chalk Optical Aperture) ──────────────── */
+.reality-lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 284px;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(-400px, -400px, 0);
+}
+
+.reality-lens[hidden] {
+  display: none;
+}
+
+.reality-lens-glass {
+  position: relative;
+  height: 154px;
+  border: 1px solid #111315;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  overflow: hidden;
+  /* Pure GPU color-space transform: Void Graphite #0E1012 -> Archival Chalk #EFECE4, Forged Oxide -> Deep Oxide #A8482B */
+  -webkit-backdrop-filter: invert(0.93) hue-rotate(180deg) sepia(0.16) contrast(1.04);
+  backdrop-filter: invert(0.93) hue-rotate(180deg) sepia(0.16) contrast(1.04);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+.reality-lens-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(168, 72, 43, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 72, 43, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.reality-lens-crosshair-x,
+.reality-lens-crosshair-y {
+  position: absolute;
+  background-color: rgba(168, 72, 43, 0.55);
+}
+
+.reality-lens-crosshair-x {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-0.5px);
+}
+
+.reality-lens-crosshair-y {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-0.5px);
+}
+
+.reality-lens-aperture-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #A8482B;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+.reality-lens-plate {
+  background-color: var(--color-chalk);
+  color: var(--color-ink-light);
+  border: 1px solid #111315;
+  border-radius: 0 0 2px 2px;
+  padding: 9px 11px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+.reality-lens[data-mode="drag"] .reality-lens-plate {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.reality-lens[data-mode="drag"] .reality-lens-plate:active {
+  cursor: grabbing;
+}
+
+.reality-lens-close {
+  pointer-events: auto;
+}
+
+body.l0-lens-active {
+  cursor: crosshair;
+}
+
 /* ── Machined Datum Field (B1 + B2) ─────────────────────────────────────── */
 .datum-field {
   position: fixed;

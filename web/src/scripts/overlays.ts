@@ -1,5 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { SITE } from '../data/site';
+import { initRealityLensHandle, isRealityLensActive, setRealityLens } from './reality-lens';
 
 let lastFocused: HTMLElement | null = null;
 
@@ -13,34 +14,8 @@ function setBackgroundInert(isInert: boolean): void {
   }
 }
 
-function updateHudMetrics(): void {
-  const navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-  const transferEl = document.querySelector<HTMLElement>('[data-hud-transfer]');
-  const domEl = document.querySelector<HTMLElement>('[data-hud-dom]');
-  const cookieEl = document.querySelector<HTMLElement>('[data-hud-cookies]');
-
-  if (transferEl) {
-    transferEl.textContent =
-      navEntry && navEntry.transferSize > 0
-        ? `${(navEntry.transferSize / 1024).toFixed(1)} kb`
-        : `${(document.documentElement.outerHTML.length / 1024).toFixed(1)} kb (dom)`;
-  }
-  if (domEl) {
-    domEl.textContent = navEntry && navEntry.domInteractive > 0 ? `${Math.round(navEntry.domInteractive)} ms` : 'ready';
-  }
-  if (cookieEl) {
-    cookieEl.textContent = String(document.cookie ? document.cookie.split(';').filter(Boolean).length : 0);
-  }
-}
-
 export function setInspect(active: boolean): void {
-  document.body.classList.toggle('l0-xray', active);
-  document
-    .querySelectorAll<HTMLButtonElement>('[data-inspect-toggle]')
-    .forEach((btn) => btn.setAttribute('aria-pressed', String(active)));
-  const hud = document.querySelector<HTMLElement>('[data-inspect-hud]');
-  if (hud) hud.hidden = !active;
-  if (active) updateHudMetrics();
+  setRealityLens(active);
 }
 
 export function setBriefOpen(open: boolean): void {
@@ -141,7 +116,7 @@ function executeCommand(action: string, output: HTMLElement | null): void {
   }
   if (action === 'inspect') {
     setCmdOpen(false);
-    setInspect(!document.body.classList.contains('l0-xray'));
+    setInspect(!isRealityLensActive());
     return;
   }
   if (action === 'brief') {
@@ -213,9 +188,10 @@ function bindCommandPalette(): void {
 
 export function initOverlays(onScrollLock?: (locked: boolean) => void): void {
   document.querySelectorAll<HTMLButtonElement>('[data-inspect-toggle]').forEach((btn) =>
-    btn.addEventListener('click', () => setInspect(!document.body.classList.contains('l0-xray')))
+    btn.addEventListener('click', () => setInspect(!isRealityLensActive()))
   );
   document.querySelector<HTMLButtonElement>('[data-inspect-close]')?.addEventListener('click', () => setInspect(false));
+  initRealityLensHandle();
 
   document.querySelectorAll<HTMLButtonElement>('[data-brief-open]').forEach((btn) =>
     btn.addEventListener('click', () => setBriefOpen(true))
@@ -243,6 +219,7 @@ export function initOverlays(onScrollLock?: (locked: boolean) => void): void {
 }
 
 export function resetOverlays(onScrollLock?: (locked: boolean) => void): void {
+  setInspect(false);
   setMobileMenu(false, false, onScrollLock);
   setBackgroundInert(false);
   lastFocused = null;
