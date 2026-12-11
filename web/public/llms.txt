@@ -2,7 +2,7 @@
 
 > L⁰ labs is an engineering-led technology lab operated by sahl in thrissur, kerala, india (serving direct clients and partner agencies across india and worldwide). zero layers. pure signal.
 
-L⁰ labs operates both client services and original product development under one parent identity. active divisions today: `00 L⁰ engineering` (websites, online stores, custom software, workflow automations, offline industrial apps, agency offload) and `01 L⁰ research` (applied ai, local-first wasm/onnx engines, original lab products). upcoming divisions: `02 L⁰ cybersecurity` and `03 L⁰ intelligence`.
+L⁰ labs is an engineering-led technology lab for custom software, security engineering, websites & online stores, and original lab products. active divisions today: `00 L⁰ engineering` (client software, websites, online stores, workflow automations, offline industrial apps, agency offload) and `01 L⁰ research` (applied ai, local-first wasm/onnx engines, original lab products). upcoming divisions: `02 L⁰ cybersecurity` and `03 L⁰ intelligence`.
 
 ## primary pages
 - [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed divisions (`00` L⁰ engineering [active], `01` L⁰ research [active], `02` L⁰ cybersecurity [upcoming], `03` L⁰ intelligence [upcoming]), split services & lab products proof, engagement tiers, faqs, and briefing intake.

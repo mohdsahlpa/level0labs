@@ -9,9 +9,9 @@ export const SITE = {
   email: 'brief@level0labs.com',
   motto: 'zero layers. pure signal.',
   secondaryStatement: 'quiet systems. undeniable proof.',
-  title: 'L⁰ labs · client engineering, software & original lab products',
+  title: 'L⁰ labs · custom software, security engineering, web & lab products',
   description:
-    'engineering-led technology lab delivering websites, online stores, custom software, and original products. active divisions: L⁰ engineering and L⁰ research.',
+    'engineering-led technology lab for custom software, security engineering, websites, online stores, and original lab products. built directly by one principal.',
   principal: {
     name: 'sahl',
     title: 'principal & founder',
