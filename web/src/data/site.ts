@@ -117,6 +117,8 @@ export interface FieldLogItem {
   constraints: string;
   verification: string;
   stack: string[];
+  repoUrl?: string;
+  liveUrl?: string;
 }
 
 export const FIELD_LOG: FieldLogItem[] = [
@@ -135,6 +137,51 @@ export const FIELD_LOG: FieldLogItem[] = [
     stack: ['cloudflare pages', 'live rate calculators', 'seo / geo / aeo', 'whatsapp funnel'],
   },
   {
+    id: 'L⁰-003',
+    title: 'sketch2cad (s2c) · generative floor-plan autocad .net plugin',
+    track: 'lab product',
+    division: '00 / L⁰ engineering',
+    status: 'prototype',
+    attribution: 'L⁰ labs cad engineering prototype',
+    summary:
+      'native c# autocad .net plugin and python rule-engine backend reading closed plot-boundary polylines and generating editable room layouts inside autocad via an installable .bundle.',
+    constraints:
+      'multi-targeted across .net 8 and .net framework 4.8 with native palette ui hosting and deterministic rule-engine layout validation.',
+    verification: 'public source repository with native autocad plugin commands, geometry models, palette host, and python api backend.',
+    stack: ['c#', '.net 8 / net48', 'autocad .net api', 'python api', 'rule engine'],
+    repoUrl: 'https://github.com/mohdsahlpa/s2c',
+  },
+  {
+    id: 'L⁰-005',
+    title: 'phishy · on-device android vpn phishing & adware filter',
+    track: 'lab product',
+    division: '01 / L⁰ research',
+    status: 'prototype',
+    attribution: 'L⁰ research mobile security prototype',
+    summary:
+      'native kotlin android application using a local vpnservice tunnel with an on-device domain blocklist and heuristic classifier to drop phishing domains and adware locally.',
+    constraints:
+      'strict on-device packet and domain inspection so user traffic is filtered locally without forwarding through external third-party vpn servers.',
+    verification: 'public kotlin source implementing android vpnservice, local domain blocklist, heuristic domain classifier, and jetpack compose ui.',
+    stack: ['kotlin', 'android vpnservice', 'jetpack compose', 'local domain classifier'],
+    repoUrl: 'https://github.com/mohdsahlpa/phishy',
+  },
+  {
+    id: 'L⁰-004',
+    title: 'local-vox · distributed local voice-ai microservices',
+    track: 'lab product',
+    division: '01 / L⁰ research',
+    status: 'internal r&d',
+    attribution: 'L⁰ research local ai architecture',
+    summary:
+      'dockerized four-service voice inference pipeline (fastapi gateway, stt wrapper, local ollama llm service, and tts engine) coordinated through redis job state and websockets.',
+    constraints:
+      'full local execution over docker compose and local ollama so voice audio and prompts stay inside private hardware with zero third-party api lock-in.',
+    verification: 'public multi-container repository with shared pydantic schemas, redis orchestration, websocket client test harness, and swappable whisper/piper engines.',
+    stack: ['python', 'fastapi', 'docker compose', 'redis', 'ollama', 'websockets'],
+    repoUrl: 'https://github.com/mohdsahlpa/voice-agent',
+  },
+  {
     id: 'L⁰-001',
     title: 'offline-first steel forging qr traceability',
     track: 'lab product',
@@ -147,34 +194,6 @@ export const FIELD_LOG: FieldLogItem[] = [
       'zero cloud dependency on shop floor, 56dp high-contrast dark ui targets, and unambiguous crockford base32 serial tags.',
     verification: 'tested live qr scan legibility, offline sqlite persistence, and direct tsc/zebra thermal print output.',
     stack: ['flutter', 'sqlite', 'crockford-32 qr', 'tsc / zebra print'],
-  },
-  {
-    id: 'L⁰-003',
-    title: 'generative floor-plan autocad .net plugin',
-    track: 'lab product',
-    division: '00 / L⁰ engineering',
-    status: 'prototype',
-    attribution: 'L⁰ labs cad tool prototype',
-    summary:
-      'native autocad plugin reading closed plot-boundary polylines and generating structured room layouts directly as editable cad entities.',
-    constraints:
-      'multi-targeted across .net 8 and .net framework 4.8 to run across both modern and legacy autocad installations.',
-    verification: 'validated native polyline ingestion, layer isolation, and deterministic mock/live api fallback inside autocad.',
-    stack: ['c#', '.net 8 / net48', 'autocad .net api', 'wpf mvvm'],
-  },
-  {
-    id: 'L⁰-004',
-    title: 'browser-native wasm data & local onnx voice engines',
-    track: 'lab product',
-    division: '01 / L⁰ research',
-    status: 'internal r&d',
-    attribution: 'L⁰ research internal ip',
-    summary:
-      'zero-backend browser data wrangling using duckdb-wasm/opfs alongside a local python voice agent powered by onnx runtime and piper tts.',
-    constraints:
-      'strict local execution so sensitive files and voice streams never touch third-party apis or incur recurring server costs.',
-    verification: 'benchmarked client-side streaming i/o and local audio inference loops in isolated test environments.',
-    stack: ['duckdb-wasm', 'opfs', 'onnx runtime', 'piper tts', 'litestar'],
   },
 ];
 

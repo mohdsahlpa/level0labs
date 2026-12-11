@@ -87,24 +87,58 @@ const { id, showCaption = false, interactive = false } = Astro.props;
         </g>
       </svg>
     </div>
+  ) : id === 'L⁰-005' ? (
+    <div class="border-y border-border-dark/80 bg-graphite/30 py-3">
+      <svg
+        viewBox="0 0 640 320"
+        class="aspect-[16/9] w-full"
+        role="img"
+        aria-label="phishy on-device android vpn phishing and adware filtering schematic"
+      >
+        <line x1="48" y1="68" x2="592" y2="68" stroke="var(--color-border-dark)" />
+        <rect x="48" y="118" width="136" height="84" fill="none" stroke="var(--color-border-dark-strong)" />
+        <rect x="228" y="106" width="184" height="108" fill="none" stroke="var(--color-oxide)" />
+        <path d="M184 160 H228" stroke="var(--color-oxide)" stroke-width="1.2" />
+        <path d="M412 138 H456" stroke="var(--color-status-deployed)" stroke-width="1.2" />
+        <path d="M412 184 H456" stroke="var(--color-status-critical)" stroke-width="1.2" />
+        <g font-family="var(--font-mono)" font-size="11" fill="var(--color-ink-dark)">
+          <text x="48" y="52" fill="var(--color-ink-dark-muted)">on-device android vpn boundary // zero remote proxy</text>
+          <text x="116" y="156" text-anchor="middle">device traffic</text>
+          <text x="116" y="176" text-anchor="middle" fill="var(--color-ink-dark-muted)">kotlin · compose</text>
+          <text x="320" y="140" text-anchor="middle">local vpnservice</text>
+          <text x="320" y="164" text-anchor="middle" fill="var(--color-ink-dark-muted)">domain blocklist</text>
+          <text x="320" y="186" text-anchor="middle" fill="var(--color-oxide)">domain classifier</text>
+          <text x="466" y="142" fill="var(--color-status-deployed)">pass clean</text>
+          <text x="466" y="188" fill="var(--color-status-critical)">drop phishing</text>
+        </g>
+      </svg>
+    </div>
   ) : (
     <div class="border-y border-border-dark/80 bg-graphite/30 py-3">
       <svg
         viewBox="0 0 640 320"
         class="aspect-[16/9] w-full"
         role="img"
-        aria-label="local-first wasm and onnx boundary schematic"
+        aria-label="local-vox distributed local voice microservices architecture schematic"
       >
-        <line x1="48" y1="76" x2="592" y2="76" stroke="var(--color-border-dark)" />
-        <line x1="320" y1="96" x2="320" y2="256" stroke="var(--color-border-dark)" />
+        <line x1="48" y1="68" x2="592" y2="68" stroke="var(--color-border-dark)" />
+        <line x1="96" y1="152" x2="544" y2="152" stroke="var(--color-border-dark-strong)" stroke-width="1" />
+        <circle cx="96" cy="152" r="4" fill="var(--color-ink-dark-muted)" />
+        <circle cx="245" cy="152" r="4" fill="var(--color-ink-dark-muted)" />
+        <circle cx="395" cy="152" r="5" fill="var(--color-oxide)" />
+        <circle cx="544" cy="152" r="4" fill="var(--color-status-rd)" />
+        <line x1="96" y1="232" x2="544" y2="232" stroke="var(--color-border-dark)" stroke-dasharray="4 4" />
         <g font-family="var(--font-mono)" font-size="11" fill="var(--color-ink-dark)">
-          <text x="48" y="60" fill="var(--color-ink-dark-muted)">client hardware boundary // zero cloud upload</text>
-          <text x="72" y="146">duckdb-wasm</text>
-          <text x="72" y="172" fill="var(--color-ink-dark-muted)">opfs streaming i/o</text>
-          <text x="72" y="218" fill="var(--color-status-rd)">browser sandbox</text>
-          <text x="360" y="146">local voice agent</text>
-          <text x="360" y="172" fill="var(--color-ink-dark-muted)">onnx + piper tts</text>
-          <text x="360" y="218" fill="var(--color-oxide)">offline inference</text>
+          <text x="48" y="52" fill="var(--color-ink-dark-muted)">local hardware boundary // docker compose + redis</text>
+          <text x="96" y="126" text-anchor="middle">gateway :8000</text>
+          <text x="96" y="184" text-anchor="middle" fill="var(--color-ink-dark-muted)">fastapi + ws</text>
+          <text x="245" y="126" text-anchor="middle">stt :8001</text>
+          <text x="245" y="184" text-anchor="middle" fill="var(--color-ink-dark-muted)">whisper-ready</text>
+          <text x="395" y="126" text-anchor="middle">llm :8002</text>
+          <text x="395" y="184" text-anchor="middle" fill="var(--color-oxide)">local ollama</text>
+          <text x="544" y="126" text-anchor="middle">tts :8003</text>
+          <text x="544" y="184" text-anchor="middle" fill="var(--color-status-rd)">piper / coqui</text>
+          <text x="320" y="256" text-anchor="middle" fill="var(--color-ink-dark-muted)">redis job state · zero cloud audio upload</text>
         </g>
       </svg>
     </div>

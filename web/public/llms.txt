@@ -6,7 +6,7 @@ L⁰ labs is an engineering-led technology lab for custom software, security eng
 
 ## primary pages
 - [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed divisions (`00` L⁰ engineering [active], `01` L⁰ research [active], `02` L⁰ cybersecurity [upcoming], `03` L⁰ intelligence [upcoming]), split services & lab products proof, engagement tiers, faqs, and briefing intake.
-- [field log (client builds & lab products)](https://level0labs.com/field-log): filterable archive separating client builds (`L⁰-002`) and lab products/prototypes (`L⁰-001`, `L⁰-003`, `L⁰-004`) with honest lifecycle labels and verification proofs.
+- [field log (client builds & lab products)](https://level0labs.com/field-log): filterable archive separating client builds (`L⁰-002`) and lab products/prototypes (`L⁰-003` sketch2cad, `L⁰-005` phishy, `L⁰-004` local-vox, `L⁰-001` qr traceability) with honest lifecycle labels and verifiable github source links.
 - [L⁰ cybersecurity (upcoming division)](https://level0labs.com/security): upcoming division notice for L⁰ cybersecurity.
 - [L⁰ intelligence (upcoming division)](https://level0labs.com/intelligence): upcoming division notice for L⁰ intelligence.
 

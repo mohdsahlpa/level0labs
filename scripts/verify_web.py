@@ -159,7 +159,7 @@ def check_geo_and_sitemap(errors: list[str]) -> None:
     geo_errors: list[str] = []
     if not llms.startswith("# ") or "/field-log" not in llms or "/security" not in llms or "/intelligence" not in llms:
         geo_errors.append("llms.txt missing spec header or /field-log, /security, /intelligence links")
-    for required_id in ("L⁰-001", "L⁰-002", "L⁰-003", "L⁰-004"):
+    for required_id in ("L⁰-001", "L⁰-002", "L⁰-003", "L⁰-004", "L⁰-005"):
         if required_id not in llms_full:
             geo_errors.append(f"llms-full.txt missing field log entry: {required_id}")
     for expected_url in (
@@ -174,7 +174,7 @@ def check_geo_and_sitemap(errors: list[str]) -> None:
     if geo_errors:
         errors.extend(geo_errors)
     else:
-        print("[PASS] /llms.txt, /llms-full.txt (4 field log records) & sitemap-0.xml verified")
+        print("[PASS] /llms.txt, /llms-full.txt (5 field log records) & sitemap-0.xml verified")
 
 
 def check_lowercase_rule(errors: list[str]) -> None:

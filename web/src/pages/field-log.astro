@@ -114,6 +114,33 @@ const filters = [
                       <dd class="inline font-mono text-ink-dark-muted">{entry.stack.join(' · ')}</dd>
                     </div>
                   </dl>
+
+                  {(entry.liveUrl || entry.repoUrl) && (
+                    <div class="mt-5 flex flex-wrap items-center gap-6">
+                      {entry.liveUrl && (
+                        <a
+                          href={entry.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
+                        >
+                          <span>open live build</span>
+                          <span aria-hidden="true" data-arrow="up-right">↗</span>
+                        </a>
+                      )}
+                      {entry.repoUrl && (
+                        <a
+                          href={entry.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
+                        >
+                          <span>inspect github source</span>
+                          <span aria-hidden="true" data-arrow="up-right">↗</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div class="lg:col-span-7">

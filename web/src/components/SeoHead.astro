@@ -153,6 +153,8 @@ if (pageKind === 'field-log') {
           description: `${entry.summary} (${entry.status})`,
           creator: { '@id': `${SITE.url}/#org` },
           keywords: entry.stack.join(', '),
+          ...(entry.liveUrl ? { url: entry.liveUrl } : {}),
+          ...(entry.repoUrl ? { sameAs: entry.repoUrl } : {}),
         },
       })),
     },

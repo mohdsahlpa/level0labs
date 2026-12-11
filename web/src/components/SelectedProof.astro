@@ -91,13 +91,37 @@ const featured = [
                 {entry.verification}
               </p>
 
-              <a
-                href={`/field-log#${fieldLogAnchorId(entry.id)}`}
-                class="link-draw mt-5 min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
-              >
-                <span>inspect {entry.id} dossier</span>
-                <span aria-hidden="true">→</span>
-              </a>
+              <div class="mt-5 flex flex-wrap items-center gap-6">
+                <a
+                  href={`/field-log#${fieldLogAnchorId(entry.id)}`}
+                  class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
+                >
+                  <span>inspect {entry.id} dossier</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                {entry.liveUrl && (
+                  <a
+                    href={entry.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark-muted hover:text-oxide"
+                  >
+                    <span>live build</span>
+                    <span aria-hidden="true" data-arrow="up-right">↗</span>
+                  </a>
+                )}
+                {entry.repoUrl && (
+                  <a
+                    href={entry.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark-muted hover:text-oxide"
+                  >
+                    <span>github source</span>
+                    <span aria-hidden="true" data-arrow="up-right">↗</span>
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         ))
