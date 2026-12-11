@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import BriefingAndFooter from '../components/BriefingAndFooter.astro';
+import Overlays from '../components/Overlays.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="L⁰ intelligence · upcoming division · L⁰ labs"
+  description="L⁰ intelligence is an upcoming division of L⁰ labs. L⁰ engineering and L⁰ research are active today for client builds, software, and original products."
+  canonicalPath="/intelligence"
+  pageKind="intelligence"
+>
+  <Header activePath="/intelligence" />
+  <main id="main">
+    <section class="py-20 md:py-28">
+      <div class="mx-auto max-w-[1160px] px-5 md:px-6">
+        <nav aria-label="breadcrumb" class="font-mono text-xs text-ink-dark-muted">
+          <a href="/" class="hover:text-oxide">L⁰ labs</a>
+          <span aria-hidden="true" class="mx-2 opacity-40">/</span>
+          <span aria-current="page" class="text-ink-dark">intelligence</span>
+        </nav>
+
+        <div class="mt-10 max-w-[58ch]">
+          <div class="font-mono text-xs text-status-rd tnum">
+            03 // [upcoming division]
+          </div>
+          <h1 class="mt-4 text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[54px]">
+            L⁰ intelligence.
+          </h1>
+          <p class="mt-6 text-base leading-[1.7] text-ink-dark-muted">
+            upcoming division of L⁰ labs. dedicated analytics, modeling, and intelligence systems
+            for this division will be made functional in a later phase.
+          </p>
+          <p class="mt-4 text-sm leading-[1.7] text-ink-dark-muted">
+            active today: L⁰ engineering (websites, online stores, custom software, automations) and
+            L⁰ research (applied ai and original lab products).
+          </p>
+        </div>
+
+        <div class="mt-14 flex flex-wrap items-center gap-7 border-t border-border-dark/80 pt-10">
+          <a
+            href="/#briefing"
+            class="btn-hardware inline-flex min-h-11 items-center rounded-[2px] bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
+          >
+            {SITE.primaryCta}
+          </a>
+          <a href="/field-log" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
+            <span>inspect active builds &amp; products</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <BriefingAndFooter showBriefing={false} showFaq={false} />
+  </main>
+  <Overlays showRail={false} />
+</BaseLayout>

@@ -9,91 +9,117 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
   class="py-24 md:py-32"
 >
   <div class="mx-auto max-w-[1160px] px-5 md:px-6">
-    <div class="max-w-[56ch]" data-reveal>
+    <div class="max-w-[58ch]" data-reveal>
       <h2
         id="disciplines-heading"
         class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[42px]"
       >
-        what we engineer.
+        four divisions.
       </h2>
       <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
-        from focused landing pages and online stores to custom software, shop-floor tools, and
-        security baselines. built directly by one principal.
+        L⁰ engineering and L⁰ research are active today across client builds and original products.
+        L⁰ cybersecurity and L⁰ intelligence are upcoming divisions.
       </p>
     </div>
 
     <div class="spotlight-list mt-14 border-t border-border-dark/80">
       {
-        DISCIPLINES.map((d) => (
-          <div data-spotlight-item class="border-b border-border-dark/80">
-            <button
-              type="button"
-              data-discipline-trigger
-              aria-expanded="false"
-              aria-controls={`discipline-panel-${d.index}`}
-              class="group flex w-full min-h-[84px] items-center justify-between gap-6 py-6 text-left"
-            >
-              <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
-                <span class="font-mono text-xs text-oxide tnum">{d.index}</span>
-                <span class="text-xl font-medium tracking-[-0.02em] text-ink-dark transition-colors group-hover:text-oxide sm:text-2xl">
-                  {d.name}
-                </span>
-                <span class="font-mono text-xs text-ink-dark-muted">
-                  {d.shortTag}
-                </span>
-              </div>
-              <span
-                aria-hidden="true"
-                data-discipline-icon
-                class="accordion-icon shrink-0 font-mono text-base text-ink-dark-muted group-hover:text-oxide"
+        DISCIPLINES.map((d) =>
+          d.status === 'active' ? (
+            <div data-spotlight-item class="border-b border-border-dark/80">
+              <button
+                type="button"
+                data-discipline-trigger
+                aria-expanded="false"
+                aria-controls={`discipline-panel-${d.index}`}
+                class="group flex w-full min-h-[84px] items-center justify-between gap-6 py-6 text-left"
               >
-                +
-              </span>
-            </button>
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
+                  <span class="font-mono text-xs text-oxide tnum">{d.index}</span>
+                  <span class="text-xl font-medium tracking-[-0.02em] text-ink-dark transition-colors group-hover:text-oxide sm:text-2xl">
+                    {d.name}
+                  </span>
+                  <span class="font-mono text-xs text-ink-dark-muted">
+                    {d.shortTag}
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  data-discipline-icon
+                  class="accordion-icon shrink-0 font-mono text-base text-ink-dark-muted group-hover:text-oxide"
+                >
+                  +
+                </span>
+              </button>
 
-            <div
-              id={`discipline-panel-${d.index}`}
-              data-open="false"
-              aria-hidden="true"
-              inert
-              class="accordion-body"
-            >
-              <div class="accordion-inner">
-                <div class="grid grid-cols-1 gap-8 pt-2 pb-8 pl-0 sm:pl-14 lg:grid-cols-12">
-                  <div class="lg:col-span-5">
-                    <p class="text-sm leading-[1.7] text-ink-dark-muted">{d.summary}</p>
-                  </div>
-                  <div class="lg:col-span-7">
-                    <ul class="space-y-2.5 text-sm text-ink-dark">
-                      {d.deliverables.map((item) => (
-                        <li class="flex items-start gap-3">
-                          <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-oxide"></span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-dark-muted">
-                      <span>
-                        status:{' '}
-                        <span class={d.status === 'active' ? 'text-status-deployed' : 'text-status-rd'}>
-                          {d.status}
+              <div
+                id={`discipline-panel-${d.index}`}
+                data-open="false"
+                aria-hidden="true"
+                inert
+                class="accordion-body"
+              >
+                <div class="accordion-inner">
+                  <div class="grid grid-cols-1 gap-8 pt-2 pb-8 pl-0 sm:pl-14 lg:grid-cols-12">
+                    <div class="lg:col-span-5">
+                      <p class="text-sm leading-[1.7] text-ink-dark-muted">{d.summary}</p>
+                    </div>
+                    <div class="lg:col-span-7">
+                      <ul class="space-y-2.5 text-sm text-ink-dark">
+                        {d.deliverables.map((item) => (
+                          <li class="flex items-start gap-3">
+                            <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-oxide"></span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-dark-muted">
+                        <span>
+                          status: <span class="text-status-deployed">active</span>
                         </span>
-                      </span>
-                      <span aria-hidden="true" class="opacity-40">·</span>
-                      <a
-                        href={`/field-log#${fieldLogAnchorId(d.proofRef)}`}
-                        class="link-draw min-h-11 text-ink-dark hover:text-oxide"
-                      >
-                        <span>inspect {d.proofRef}</span>
-                        <span aria-hidden="true">→</span>
-                      </a>
+                        {d.proofRef && (
+                          <>
+                            <span aria-hidden="true" class="opacity-40">·</span>
+                            <a
+                              href={`/field-log#${fieldLogAnchorId(d.proofRef)}`}
+                              class="link-draw min-h-11 text-ink-dark hover:text-oxide"
+                            >
+                              <span>inspect {d.proofRef}</span>
+                              <span aria-hidden="true">→</span>
+                            </a>
+                          </>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))
+          ) : (
+            <div data-spotlight-item class="border-b border-border-dark/80">
+              <a
+                href={d.href}
+                class="group flex w-full min-h-[84px] items-center justify-between gap-6 py-6 text-left"
+              >
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
+                  <span class="font-mono text-xs text-ink-dark-muted tnum">{d.index}</span>
+                  <span class="text-xl font-medium tracking-[-0.02em] text-ink-dark-muted transition-colors group-hover:text-ink-dark sm:text-2xl">
+                    {d.name}
+                  </span>
+                  <span class="font-mono text-xs text-status-rd">
+                    [upcoming division]
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  class="shrink-0 font-mono text-xs text-ink-dark-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-oxide"
+                >
+                  →
+                </span>
+              </a>
+            </div>
+          )
+        )
       }
     </div>
   </div>

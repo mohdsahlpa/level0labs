@@ -9,8 +9,8 @@ const { showRail = false } = Astro.props;
 
 const depthNodes = [
   { idx: '00', href: '#top', label: 'presence' },
-  { idx: '01', href: '#disciplines', label: 'disciplines' },
-  { idx: '02', href: '#selected-work', label: 'selected proof' },
+  { idx: '01', href: '#disciplines', label: 'four divisions' },
+  { idx: '02', href: '#selected-work', label: 'services & products' },
   { idx: '03', href: '#about', label: 'signed architecture' },
   { idx: '04', href: '#briefing', label: 'briefing' },
 ];
@@ -157,7 +157,7 @@ const depthNodes = [
         data-cmd-input
         type="text"
         autocomplete="off"
-        placeholder="type: home, field log, security, lab, polarity, capacity, whoami..."
+        placeholder="type: home, field log, cybersecurity, intelligence, polarity, capacity..."
         class="ml-3 min-h-11 flex-1 bg-transparent font-mono text-xs text-ink-dark placeholder:text-ink-dark-muted focus:outline-none"
       />
       <button
@@ -177,10 +177,10 @@ const depthNodes = [
         <span>open /field-log (full dossier archive)</span><span class="text-ink-dark-muted">route</span>
       </button>
       <button type="button" data-cmd-action="route:/security" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>open /security (security · ongoing dev)</span><span class="text-ink-dark-muted">route</span>
+        <span>open /security (L⁰ cybersecurity · upcoming)</span><span class="text-ink-dark-muted">route</span>
       </button>
-      <button type="button" data-cmd-action="route:/lab" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>open /lab (applied lab · ongoing dev)</span><span class="text-ink-dark-muted">route</span>
+      <button type="button" data-cmd-action="route:/intelligence" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
+        <span>open /intelligence (L⁰ intelligence · upcoming)</span><span class="text-ink-dark-muted">route</span>
       </button>
       <button type="button" data-cmd-action="polarity" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
         <span>wash polarity (void graphite ⇄ archival chalk)</span><span class="text-oxide">shift+p</span>

@@ -5,7 +5,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
-  pageKind?: 'home' | 'field-log' | 'security' | 'lab';
+  pageKind?: 'home' | 'field-log' | 'security' | 'intelligence';
 }
 
 const {
@@ -81,8 +81,7 @@ const baseGraph: Record<string, unknown>[] = [
       'ai-assisted workflow automation & data pipelines',
       'offline-first industrial software & qr traceability',
       'autocad .net automation & desktop plugins',
-      'cybersecurity baselines & architecture hardening',
-      'local-first webassembly & ai agents',
+      'local-first webassembly & applied ai product research',
     ],
   },
   {
@@ -154,53 +153,23 @@ if (pageKind === 'field-log') {
 }
 
 if (pageKind === 'security') {
-  baseGraph.push(
-    {
-      '@type': 'Service',
-      '@id': `${SITE.url}/security#service`,
-      name: 'L⁰ labs security engineering & architecture baselines',
-      url: `${SITE.url}/security`,
-      serviceType: 'security engineering & hardening',
-      description:
-        'scoped software and infrastructure security baselines, web and cloudflare hardening sprints, and signed verification ledgers.',
-      provider: { '@id': `${SITE.url}/#org` },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
-        { '@type': 'ListItem', position: 2, name: 'security', item: `${SITE.url}/security` },
-      ],
-    }
-  );
+  baseGraph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'L⁰ cybersecurity', item: `${SITE.url}/security` },
+    ],
+  });
 }
 
-if (pageKind === 'lab') {
-  baseGraph.push(
-    {
-      '@type': 'WebApplication',
-      '@id': `${SITE.url}/lab#crockford-tool`,
-      name: 'lab-01 // crockford-32 serial tag & thermal label generator',
-      url: `${SITE.url}/lab`,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'any (browser-local)',
-      description:
-        'client-side crockford base32 industrial serial tag generator with mod-37 check digits and downloadable 2x2-inch thermal svg labels running with zero backend upload.',
-      author: { '@id': `${SITE.url}/#org` },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
-        { '@type': 'ListItem', position: 2, name: 'applied lab', item: `${SITE.url}/lab` },
-      ],
-    }
-  );
+if (pageKind === 'intelligence') {
+  baseGraph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'L⁰ labs', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'L⁰ intelligence', item: `${SITE.url}/intelligence` },
+    ],
+  });
 }
 
 const jsonLdGraph = {

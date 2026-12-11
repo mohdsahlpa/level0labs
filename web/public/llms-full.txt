@@ -3,8 +3,9 @@
 > zero layers. pure signal. diagnose the core. engineer the system. verify the proof.
 
 - **entity name:** L⁰ labs (also known as level0 labs)
+- **positioning:** engineering-led technology lab delivering client systems and building original products
 - **website:** https://level0labs.com
-- **routes:** `/` (home), `/field-log` (filterable builds & prototypes), `/security` (security engineering & audits, public portal in ongoing development), `/lab` (browser-local instruments, suite in ongoing development)
+- **routes:** `/` (home), `/field-log` (client builds & lab products), `/security` (L⁰ cybersecurity · upcoming division), `/intelligence` (L⁰ intelligence · upcoming division)
 - **principal & founder:** sahl
 - **location:** thrissur, kerala, india
 - **service area:** thrissur, kerala, south india, and global remote direct clients / offloading agencies
@@ -12,56 +13,56 @@
 - **execution model:** one principal engineer using ai-assisted workflows, typed schemas, and automated build verification (up to 5 concurrent project slots).
 - **agency offload:** fixed-scope white-label and partner builds available for design, branding, and marketing agencies.
 - **privacy posture:** static cloudflare pages edge delivery, zero cookies, zero third-party ad/analytics trackers.
-- **last updated:** 2026-12-09
+- **last updated:** 2026-12-11
 
 ---
 
-## 00 / zero-indexed disciplines
+## 00 / four zero-indexed divisions
 
-### 00 / software & automation (`active`)
-custom web, desktop, mobile, and backend software built around real operational workflows, apis, and internal automation.
+### 00 / L⁰ engineering (`active`)
+client engineering and systems delivery: focused landing pages, company websites (astro, next.js, cloudflare pages), online stores (shopify or custom), custom web/desktop/mobile software, ai-assisted workflow automations, offline-first industrial apps (flutter/sqlite + crockford-32 qr + thermal printing), and native c#/.net autocad plugins.
 
-### 01 / websites & commerce (`active`)
-focused landing pages, company websites (astro, next.js, cloudflare pages), online commerce stores (shopify or custom), live calculators, technical seo/aeo/geo, and policy-compliant google business profile setup.
+### 01 / L⁰ research (`active`)
+applied ai, browser-native webassembly/opfs data engines, local onnx voice agents, experimental systems, and original research-led product development.
 
-### 02 / industrial & field systems (`active`)
-offline-first shop-floor software (flutter/android + local sqlite), crockford base32 qr serial traceability, direct thermal label printing (tsc/zebra), high-contrast gloved-hand industrial ux, and c#/.net autocad automation plugins.
+### 02 / L⁰ cybersecurity (`upcoming division`)
+scheduled to become functional in a later phase.
 
-### 03 / security & applied lab (`active`)
-scoped software and infrastructure security baselines, csp/hsts/tls header hardening, client-owned verification ledgers, and browser-native webassembly utilities.
-
----
-
-## 01 / field log (verified deployments & prototypes)
-
-- **L⁰-002 · live bullion commerce & bilingual conversion site** (`01 / websites & commerce`, `[deployed]`): conversion-focused bullion and pledged-gold web storefront combining instant rate calculators, bilingual en/malayalam clarity, and structured whatsapp rate-locks. stack: cloudflare pages, live rate calculators, seo / geo / aeo, whatsapp funnel.
-- **L⁰-001 · offline-first steel forging qr traceability** (`02 / industrial & field systems`, `[field prototype]`): offline android material tracking and 2x2-inch thermal label pipeline built for spotty factory wi-fi and gloved operators. stack: flutter, sqlite, crockford-32 qr, tsc / zebra print.
-- **L⁰-003 · generative floor-plan autocad .net plugin** (`02 / industrial & field systems`, `[prototype]`): native autocad plugin reading closed plot-boundary polylines and generating structured room layouts directly as editable cad entities. stack: c#, .net 8 / net48, autocad .net api, wpf mvvm.
-- **L⁰-004 · browser-native wasm data & local onnx voice engines** (`00 / software & automation`, `[internal r&d]`): zero-backend browser data wrangling using duckdb-wasm/opfs alongside a local python voice agent powered by onnx runtime and piper tts. stack: duckdb-wasm, opfs, onnx runtime, piper tts, litestar.
+### 03 / L⁰ intelligence (`upcoming division`)
+scheduled to become functional in a later phase.
 
 ---
 
-## 02 / productized engagement containers
+## 01 / field log (client builds & lab products)
 
-1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection of your website, store, software, or security posture before committing to a build. delivered as an archival chalk brief (`brief // L⁰-xxx`).
+- **L⁰-002 · live bullion commerce & bilingual conversion site** (`client build`, `00 / L⁰ engineering`, `[deployed]`): conversion-focused bullion and pledged-gold web storefront combining instant rate calculators, bilingual en/malayalam clarity, and structured whatsapp rate-locks. stack: cloudflare pages, live rate calculators, seo / geo / aeo, whatsapp funnel.
+- **L⁰-001 · offline-first steel forging qr traceability** (`lab product`, `00 / L⁰ engineering`, `[field prototype]`): offline android material tracking and 2x2-inch thermal label pipeline built for spotty factory wi-fi and gloved operators. stack: flutter, sqlite, crockford-32 qr, tsc / zebra print.
+- **L⁰-003 · generative floor-plan autocad .net plugin** (`lab product`, `00 / L⁰ engineering`, `[prototype]`): native autocad plugin reading closed plot-boundary polylines and generating structured room layouts directly as editable cad entities. stack: c#, .net 8 / net48, autocad .net api, wpf mvvm.
+- **L⁰-004 · browser-native wasm data & local onnx voice engines** (`lab product`, `01 / L⁰ research`, `[internal r&d]`): zero-backend browser data wrangling using duckdb-wasm/opfs alongside a local python voice agent powered by onnx runtime and piper tts. stack: duckdb-wasm, opfs, onnx runtime, piper tts, litestar.
+
+---
+
+## 02 / productized engagement containers (L⁰ engineering)
+
+1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection of your website, store, or software architecture before committing to a build. delivered as an archival chalk brief (`brief // L⁰-xxx`).
 2. **L⁰ / build (5 days – 4 weeks · fixed scope):** from focused landing pages and online stores to custom apps, automations, and industrial tools, shipped directly by the principal with a signed verification ledger.
-3. **L⁰ / retainer (monthly · capped at 2–3 clients):** ongoing engineering support for completed build clients: new pages, store updates, automations, security hygiene, and direct principal access.
+3. **L⁰ / retainer (monthly · capped at 2–3 clients):** ongoing engineering support for completed build clients: new pages, store updates, automations, and direct principal access.
 
 ---
 
 ## 03 / frequently asked questions
 
+**q: is L⁰ labs a services agency or a product lab?**
+a: both. L⁰ labs is an engineering-led technology lab operating two active divisions today: L⁰ engineering delivers client websites, online stores, custom software, and automations, while L⁰ research builds original local-first tools and product prototypes.
+
 **q: can L⁰ labs build a simple landing page or online store, not just complex software?**
-a: yes. L⁰ labs builds focused landing pages, company websites, and commerce stores (shopify or custom) alongside custom software and automations, bringing the same clean engineering and fast turnaround to both small and complex scopes.
+a: yes. L⁰ engineering builds focused landing pages, company websites, and commerce stores (shopify or custom) alongside custom software and industrial systems, bringing the same clean engineering and fast turnaround to both small and complex scopes.
 
-**q: what types of software and solutions does L⁰ labs build?**
-a: L⁰ labs builds across the full range: landing pages, business websites, online stores, internal business applications, ai-assisted workflow automations, offline-first mobile and industrial tools, desktop and cad plugins, and security hardening sprints.
-
-**q: how does one solo principal deliver polished work quickly?**
-a: there are no sales layers, project managers, or junior handoffs. one principal scopes the architecture, writes and tests the code with tight automation, and ships straight to your repo.
+**q: what is the status of L⁰ cybersecurity and L⁰ intelligence?**
+a: L⁰ cybersecurity and L⁰ intelligence are upcoming divisions scheduled for activation in a later phase. today, all active client work and product development run under L⁰ engineering and L⁰ research.
 
 **q: can L⁰ labs partner quietly with agencies offloading web or software builds?**
 a: yes. L⁰ labs works directly alongside design, branding, and marketing agencies on fixed-scope white-label or partner builds, from quick campaign landing pages to commerce stores and custom integrations.
 
 **q: who owns the code, domain, and store after launch?**
-a: you own 100% of the source code, domain, store accounts, and deployment pipelines. every build closes with a signed verification ledger listing exact changes and checks, with no vendor lock-in.
+a: you own 100% of the source code, domain, store accounts, and deployment pipelines. every client build closes with a signed verification ledger listing exact changes and checks, with no vendor lock-in.

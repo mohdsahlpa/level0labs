@@ -14,10 +14,10 @@ BRIEFS_DIR = ROOT / "ops" / "briefs"
 TEMPLATES_DIR = ROOT / "templates"
 
 DISCIPLINES = {
-    "00": "00 / software & automation",
-    "01": "01 / websites & commerce",
-    "02": "02 / industrial & field systems",
-    "03": "03 / security & applied lab",
+    "00": "00 / L⁰ engineering",
+    "01": "01 / L⁰ research",
+    "02": "02 / L⁰ cybersecurity",
+    "03": "03 / L⁰ intelligence",
 }
 
 

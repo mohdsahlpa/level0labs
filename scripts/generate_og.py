@@ -115,12 +115,12 @@ def main() -> int:
     draw_checked_text(draw, (LEFT_X, 426), "verify the proof.", COLOR_ASH, f_sub)
 
     draw.line([(LEFT_X, 496), (CONTENT_MAX_X, 496)], fill=COLOR_BORDER, width=1)
-    # 2x2 aligned discipline index strictly inside LEFT_X..CONTENT_MAX_X
+    # 2x2 aligned division index strictly inside LEFT_X..CONTENT_MAX_X
     col_right = LEFT_X + 290
-    draw_checked_text(draw, (LEFT_X, 514), "00 software & automation", COLOR_ASH, f_meta, max_x=col_right - 12)
-    draw_checked_text(draw, (col_right, 514), "01 websites & commerce", COLOR_ASH, f_meta)
-    draw_checked_text(draw, (LEFT_X, 540), "02 industrial & field", COLOR_ASH, f_meta, max_x=col_right - 12)
-    draw_checked_text(draw, (col_right, 540), "03 security & applied lab", COLOR_ASH, f_meta)
+    draw_checked_text(draw, (LEFT_X, 514), "00 L⁰ engineering · active", COLOR_CHALK, f_meta, max_x=col_right - 12)
+    draw_checked_text(draw, (col_right, 514), "01 L⁰ research · active", COLOR_CHALK, f_meta)
+    draw_checked_text(draw, (LEFT_X, 540), "02 L⁰ cybersecurity · upcoming", COLOR_ASH, f_meta, max_x=col_right - 12)
+    draw_checked_text(draw, (col_right, 540), "03 L⁰ intelligence · upcoming", COLOR_ASH, f_meta)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT_PATH, format="PNG", optimize=True)

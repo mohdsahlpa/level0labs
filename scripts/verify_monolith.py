@@ -52,7 +52,7 @@ REQUIRED_FILES = [
     "web/src/pages/index.astro",
     "web/src/pages/field-log.astro",
     "web/src/pages/security.astro",
-    "web/src/pages/lab.astro",
+    "web/src/pages/intelligence.astro",
     "lab/README.md",
     "scripts/new_brief.py",
     "scripts/generate_og.py",

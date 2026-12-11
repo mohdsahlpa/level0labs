@@ -14,22 +14,21 @@
 
 ---
 
-## 01 / core build tracks
+## 01 / division tracks
 
-### Track `00` — software & automation
-- Custom web, desktop, mobile, and backend applications tailored to operational workflows.
-- AI-assisted internal automations, API integrations, deterministic data pipelines, and local agent systems.
-
-### Track `01` — websites & commerce
+### Division `00` — `L⁰ engineering` (`active`)
 - Focused landing pages, company websites (Astro/Next.js/Cloudflare Pages), online commerce stores (Shopify & custom commerce), interactive calculators, technical SEO/AEO/GEO, policy-compliant GBP setup, and fixed-scope white-label / agency offload builds.
+- Custom web, desktop, mobile, and backend software, AI-assisted internal workflow automations, API integrations, offline-first Android/Flutter + SQLite shop-floor apps, Crockford-32 QR traceability, thermal printing (TSC/Zebra), and native C#/.NET AutoCAD plugins.
 - **Explicit Out-of-Scope:** Never promise guaranteed search rankings, guaranteed lead volumes, or ad-buying agency management.
 
-### Track `02` — industrial & field systems
-- Offline-first Android/Flutter + local SQLite shop-floor trackers, Crockford Base32 QR traceability, direct thermal label printing (TSC/Zebra), high-contrast gloved-hand UX, and native C#/.NET AutoCAD plugins.
+### Division `01` — `L⁰ research` (`active`)
+- Applied AI, browser-native WebAssembly/OPFS engines, local ONNX voice agents, experimental systems, and original product/IP development.
 
-### Track `03` — security & applied lab
-- Level 0 Security & Architecture Baselines (`diagnostic`), direct Hardening Sprints (`build`) covering CSP/HSTS/TLS/access boundaries, and browser-local WASM instruments.
-- **Explicit Out-of-Scope:** Distinct from formal third-party ISO/SOC2 certification audits.
+### Division `02` — `L⁰ cybersecurity` (`upcoming division`)
+- Scheduled for activation in a later phase.
+
+### Division `03` — `L⁰ intelligence` (`upcoming division`)
+- Scheduled for activation in a later phase.
 
 ---
 

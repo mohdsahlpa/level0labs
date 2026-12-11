@@ -45,18 +45,18 @@ How a solo-led agency projects high-status mystery *and* wins high-trust B2B con
 
 ---
 
-## 02 / Zero-Indexed Discipline Architecture
+## 02 / Zero-Indexed Division Architecture
 
-L⁰ Labs is **one parent brand**—never four competing sub-brands or four separate social accounts. Capabilities are zero-indexed to reinforce the Level 0 identity:
+L⁰ Labs is **one parent brand** combining client services and original product development across 4 zero-indexed divisions:
 
-| Index | Discipline | Status | Core Deliverables |
+| Index | Division | Status | Scope |
 | :--- | :--- | :--- | :--- |
-| `00` | **software & automation** | `active` | Custom web/desktop/mobile applications, internal operations tools, API integrations, AI-assisted workflow automations, local agents. |
-| `01` | **websites & commerce** | `active` | Focused landing pages, company websites, online stores (Shopify & custom commerce), live calculators, Cloudflare edge SEO/AEO/GEO, GBP setup, agency offload builds. |
-| `02` | **industrial & field systems** | `active` | Offline-first field applications (Android/Flutter + SQLite), Crockford Base32 QR traceability, thermal printer pipelines (TSC/Zebra), CAD/desktop plugins. |
-| `03` | **security & applied lab** | `active` | Software & infrastructure baseline audits, hardening sprints, client-owned verification ledgers, browser-native WASM utilities. |
+| `00` | **`L⁰ engineering`** | `active` | Client services & systems delivery: websites, landing pages, online stores (Shopify & custom), custom software, AI-assisted workflow automations, offline industrial apps, CAD plugins, agency offload. |
+| `01` | **`L⁰ research`** | `active` | Applied AI, browser-native WASM/OPFS engines, local ONNX agents, experimental systems, and original product IP. |
+| `02` | **`L⁰ cybersecurity`** | `upcoming division` | Scheduled for activation in a later phase (`/security` carries a minimal upcoming notice only). |
+| `03` | **`L⁰ intelligence`** | `upcoming division` | Scheduled for activation in a later phase (`/intelligence` carries a minimal upcoming notice only). |
 
-**Homepage Allocation Rule:** Present `/` as 5 calm, unboxed beats leading with full-spectrum software & automation, linking seamlessly into `/field-log` and `/lab` for deep technical proof.
+**Homepage Allocation Rule:** Present `/` as 5 calm, unboxed beats positioning both client services and original lab products, linking into `/field-log`, `/security`, and `/intelligence`.
 
 ---
 
@@ -65,9 +65,9 @@ L⁰ Labs is **one parent brand**—never four competing sub-brands or four sepa
 ### The `L⁰` Mark
 The `L⁰` mark is a precision geometric typographic lockup:
 - **Zero-vs-Degree Rule (Mandatory):** The superscript `0` MUST read unmistakably as the numeral zero—never a circular degree symbol (`L°`).
-  - Aspect ratio of `0`: **`0.63 : 1` (width : height)** — narrow vertical stadium/oval.
-  - Height of `0`: **`52%–54%` of `L` cap-height**, top-aligned with the top of the `L` stem.
-  - Optical kerning: tucked cleanly into the upper-right negative space of the `L`.
+  - Aspect ratio of `0`: **`0.68 : 1` (width : height)** — narrow vertical stadium (`26 × 38` on `120 × 120` grid, stroke `8.5`).
+  - Elevation & Height of `0`: **`47.5%` of `L` height**, raised **`34.2%` above `L`'s capline** as a true mathematical exponent.
+  - Optical kerning: **`4px` subtle horizontal kiss** over `L`'s outer foot tip (`85%` projecting right), horizontally centered at `60.0`.
 - **Flat Reproduction:** Must reproduce cleanly in a single color (monochrome) on steel tags, thermal labels, stamps, embossed stationery, and 16px favicons.
 - **Tagline Separation:** Never bake mottos or discipline labels permanently into the base `L⁰` mark artwork.
 

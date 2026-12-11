@@ -4,130 +4,51 @@ import Header from '../components/Header.astro';
 import BriefingAndFooter from '../components/BriefingAndFooter.astro';
 import Overlays from '../components/Overlays.astro';
 import { SITE } from '../data/site';
-
-const securityTracks = [
-  {
-    code: 'sec-01',
-    title: 'architecture & code security baseline',
-    status: '[active · client engagements]',
-    summary:
-      'scoped inspection of authentication boundaries, api exposure, secret hygiene, and dependency risks before launch or scale.',
-  },
-  {
-    code: 'sec-02',
-    title: 'web, commerce & edge hardening',
-    status: '[active · client engagements]',
-    summary:
-      'strict csp (script-src self), hsts, tls, coop/corp headers, access boundaries, and zero-tracker cloudflare edge verification.',
-  },
-  {
-    code: 'sec-03',
-    title: 'remediation & signed verification ledger',
-    status: '[active · client engagements]',
-    summary:
-      'concrete fixes shipped straight to your repository alongside reproducible verification commands, distinct from formal third-party iso/soc2 audits.',
-  },
-];
 ---
 
 <BaseLayout
-  title="security engineering & audits · L⁰ labs"
-  description="security engineering, architecture baselines, and hardening sprints by L⁰ labs. public security portal in ongoing development; client audits and builds open."
+  title="L⁰ cybersecurity · upcoming division · L⁰ labs"
+  description="L⁰ cybersecurity is an upcoming division of L⁰ labs. L⁰ engineering and L⁰ research are active today for client builds, software, and original products."
   canonicalPath="/security"
   pageKind="security"
 >
   <Header activePath="/security" />
   <main id="main">
-    <section class="py-16 md:py-24">
+    <section class="py-20 md:py-28">
       <div class="mx-auto max-w-[1160px] px-5 md:px-6">
         <nav aria-label="breadcrumb" class="font-mono text-xs text-ink-dark-muted">
           <a href="/" class="hover:text-oxide">L⁰ labs</a>
           <span aria-hidden="true" class="mx-2 opacity-40">/</span>
-          <span aria-current="page" class="text-ink-dark">security</span>
+          <span aria-current="page" class="text-ink-dark">cybersecurity</span>
         </nav>
 
-        <div class="mt-8 max-w-[62ch]">
-          <h1 class="text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[54px]">
-            security engineering.
+        <div class="mt-10 max-w-[58ch]">
+          <div class="font-mono text-xs text-status-rd tnum">
+            02 // [upcoming division]
+          </div>
+          <h1 class="mt-4 text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[54px]">
+            L⁰ cybersecurity.
           </h1>
-          <p class="mt-5 text-base leading-[1.65] text-ink-dark-muted">
-            scoped architecture baselines, threat-surface reduction, and direct hardening sprints
-            for websites, stores, and custom software.
+          <p class="mt-6 text-base leading-[1.7] text-ink-dark-muted">
+            upcoming division of L⁰ labs. dedicated capabilities and tooling for this division will
+            be made functional in a later phase.
+          </p>
+          <p class="mt-4 text-sm leading-[1.7] text-ink-dark-muted">
+            active today: L⁰ engineering (websites, online stores, custom software, automations) and
+            L⁰ research (applied ai and original lab products).
           </p>
         </div>
 
-        <aside
-          aria-label="development status notice"
-          class="mt-10 border-l-2 border-oxide bg-graphite/40 py-4 pr-5 pl-5"
-        >
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tnum">
-            <span class="text-status-prototype">[ongoing development]</span>
-            <span class="text-ink-dark">security portal &amp; public tooling</span>
-          </div>
-          <p class="mt-2 max-w-[68ch] text-sm leading-[1.65] text-ink-dark-muted">
-            this dedicated security portal and its self-serve audit utilities are under ongoing
-            development. all real client software engineering, websites, online stores, automation
-            builds, and direct security baseline engagements are active and open now.
-          </p>
-        </aside>
-
-        <div class="mt-16 border-t border-border-dark/80 pt-10">
-          <div class="font-mono text-xs text-ink-dark-muted">
-            active client security scope (available via L⁰ / diagnostic &amp; L⁰ / build)
-          </div>
-
-          <div class="mt-6 divide-y divide-border-dark/80 border-t border-border-dark/80">
-            {
-              securityTracks.map((track) => (
-                <article class="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:gap-8">
-                  <div class="font-mono text-xs lg:col-span-4 tnum">
-                    <div class="text-oxide">{track.code}</div>
-                    <div class="mt-1.5 text-status-deployed">{track.status}</div>
-                  </div>
-                  <div class="lg:col-span-8">
-                    <h2 class="text-xl font-medium tracking-[-0.015em] text-ink-dark">
-                      {track.title}
-                    </h2>
-                    <p class="mt-2.5 max-w-[60ch] text-sm leading-[1.7] text-ink-dark-muted">
-                      {track.summary}
-                    </p>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
-        </div>
-
-        <div class="mt-16 border-t border-border-dark/80 pt-10">
-          <div class="font-mono text-xs text-ink-dark-muted">upcoming on this portal</div>
-          <div class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div>
-              <div class="font-mono text-xs text-status-rd">sec-tool-01 // [ongoing development]</div>
-              <h2 class="mt-2 text-lg font-medium text-ink-dark">http security header &amp; csp baseline decoder</h2>
-              <p class="mt-2 text-sm leading-[1.65] text-ink-dark-muted">
-                browser-local inspection of raw response headers with plain-english remediation snippets and zero server upload.
-              </p>
-            </div>
-            <div>
-              <div class="font-mono text-xs text-status-rd">sec-doc-02 // [ongoing development]</div>
-              <h2 class="mt-2 text-lg font-medium text-ink-dark">public hardening checklists &amp; field advisories</h2>
-              <p class="mt-2 text-sm leading-[1.65] text-ink-dark-muted">
-                repeatable pre-launch baselines for cloudflare pages, commerce storefronts, apis, and offline field deployments.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/80 pt-10">
-          <a href="/field-log" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
-            <span>inspect active software &amp; web work</span>
-            <span aria-hidden="true">→</span>
-          </a>
+        <div class="mt-14 flex flex-wrap items-center gap-7 border-t border-border-dark/80 pt-10">
           <a
             href="/#briefing"
             class="btn-hardware inline-flex min-h-11 items-center rounded-[2px] bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
           >
             {SITE.primaryCta}
+          </a>
+          <a href="/field-log" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
+            <span>inspect active builds &amp; products</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

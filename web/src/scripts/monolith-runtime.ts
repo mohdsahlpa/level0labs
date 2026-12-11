@@ -1,5 +1,4 @@
 import { SITE } from '../data/site';
-import { initCrockfordLab } from './crockford-lab';
 import {
   cleanupInteractions,
   createPageHandles,
@@ -121,7 +120,6 @@ function initPage(): void {
   initLiquidFilaments(reducedMotion);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);
-  initCrockfordLab();
   initBriefingForm();
   syncScrollVernier();
 

@@ -2,7 +2,12 @@
 import { FIELD_LOG, STATUS_COLOR_CLASS, fieldLogAnchorId } from '../data/site';
 import FieldLogVisual from './FieldLogVisual.astro';
 
-const featured = FIELD_LOG.slice(0, 2);
+const clientFeature = FIELD_LOG.find((e) => e.track === 'client build')!;
+const productFeature = FIELD_LOG.find((e) => e.track === 'lab product')!;
+const featured = [
+  { lane: '00 // client builds (services)', entry: clientFeature },
+  { lane: '01 // lab products & prototypes', entry: productFeature },
+];
 ---
 
 <section
@@ -13,16 +18,16 @@ const featured = FIELD_LOG.slice(0, 2);
 >
   <div class="mx-auto max-w-[1160px] px-5 md:px-6">
     <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end" data-reveal>
-      <div class="max-w-[54ch]">
+      <div class="max-w-[56ch]">
         <h2
           id="selected-work-heading"
           class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[42px]"
         >
-          selected proof.
+          services &amp; lab products.
         </h2>
         <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
-          two recent builds with honest status labels. full architecture notes and verification
-          details live in the field log.
+          one recent client deployment paired with one in-house lab prototype. every build carries
+          its honest lifecycle status and verification record in the field log.
         </p>
       </div>
 
@@ -37,7 +42,7 @@ const featured = FIELD_LOG.slice(0, 2);
 
     <div class="mt-16 space-y-20">
       {
-        featured.map((entry, idx) => (
+        featured.map(({ lane, entry }, idx) => (
           <article
             data-reveal
             class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
@@ -53,7 +58,11 @@ const featured = FIELD_LOG.slice(0, 2);
             </div>
 
             <div class:list={['lg:col-span-5', idx === 1 && 'lg:order-1']}>
-              <div class="flex items-center gap-3 font-mono text-xs tnum">
+              <div class="font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted tnum">
+                {lane}
+              </div>
+
+              <div class="mt-3 flex items-center gap-3 font-mono text-xs tnum">
                 <span class="text-oxide" data-decode={entry.id}>{entry.id}</span>
                 <span aria-hidden="true" class="text-ink-dark-muted opacity-40">/</span>
                 <span class={STATUS_COLOR_CLASS[entry.status]}>
@@ -61,7 +70,7 @@ const featured = FIELD_LOG.slice(0, 2);
                 </span>
               </div>
 
-              <h3 class="mt-4 text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-ink-dark md:text-[28px]">
+              <h3 class="mt-3 text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-ink-dark md:text-[28px]">
                 {entry.title}
               </h3>
 
@@ -83,14 +92,14 @@ const featured = FIELD_LOG.slice(0, 2);
       class="mt-20 flex flex-col items-start justify-between gap-4 border-t border-border-dark/80 pt-8 sm:flex-row sm:items-center"
     >
       <p class="text-sm text-ink-dark-muted">
-        prefer working code over descriptions? test our zero-backend crockford-32 thermal tag
-        instrument running locally in your browser.
+        inspect all {FIELD_LOG.length} documented records across client builds, cad plugins,
+        offline field tools, and local research prototypes.
       </p>
       <a
-        href="/lab"
+        href="/field-log"
         class="link-draw min-h-11 shrink-0 font-mono text-xs tracking-[0.04em] text-oxide"
       >
-        <span>open applied lab</span>
+        <span>open field log</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>

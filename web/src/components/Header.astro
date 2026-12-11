@@ -4,7 +4,7 @@ import BrandMark from './BrandMark.astro';
 import CapacityLine from './CapacityLine.astro';
 
 interface Props {
-  activePath?: '/' | '/field-log' | '/security' | '/lab';
+  activePath?: '/' | '/field-log' | '/security' | '/intelligence';
 }
 
 const { activePath = '/' } = Astro.props;
@@ -12,8 +12,8 @@ const { activePath = '/' } = Astro.props;
 const navLinks = [
   { index: '00', href: '/', label: 'index', match: '/' },
   { index: '01', href: '/field-log', label: 'field log', match: '/field-log' },
-  { index: '02', href: '/security', label: 'security', match: '/security' },
-  { index: '03', href: '/lab', label: 'applied lab', match: '/lab' },
+  { index: '02', href: '/security', label: 'cybersecurity', match: '/security' },
+  { index: '03', href: '/intelligence', label: 'intelligence', match: '/intelligence' },
   { index: '04', href: '/#about', label: 'about', match: '/#about' },
 ];
 ---

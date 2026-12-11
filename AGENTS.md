@@ -18,16 +18,16 @@
 
 ---
 
-## 01 / Zero-Indexed Disciplines
+## 01 / Zero-Indexed Divisions
 
 Always use zero-indexed taxonomy across docs, web routes, briefs, and internal systems:
 
-| Index | Discipline | Status | Scope |
+| Index | Division | Status | Scope |
 | :--- | :--- | :--- | :--- |
-| `00` | **software & automation** | `active` | Custom web/desktop/mobile apps, internal operations tools, API integrations, AI-assisted workflow automations, local agents |
-| `01` | **websites & commerce** | `active` | Landing pages, company websites, online stores (Shopify & custom commerce), Cloudflare edge performance, SEO/AEO/GEO, GBP setup, agency offload builds |
-| `02` | **industrial & field systems** | `active` | Offline-first field apps, Crockford QR traceability, thermal print pipelines, native CAD/desktop plugins |
-| `03` | **security & applied lab** | `active` | Software & infrastructure baselines, hardening sprints, threat-surface reduction, browser-local WASM instruments |
+| `00` | **`L⁰ engineering`** | `active` | Client services & systems delivery: websites, landing pages, online stores (Shopify & custom), custom software, workflow automations, offline industrial/field apps, CAD plugins, agency offload |
+| `01` | **`L⁰ research`** | `active` | Applied AI, browser-local WASM/OPFS engines, local ONNX voice agents, experimental systems, original product & IP development |
+| `02` | **`L⁰ cybersecurity`** | `upcoming division` | Scheduled to become functional in a later phase (`/security` displays minimal upcoming notice only) |
+| `03` | **`L⁰ intelligence`** | `upcoming division` | Scheduled to become functional in a later phase (`/intelligence` displays minimal upcoming notice only) |
 
 ---
 

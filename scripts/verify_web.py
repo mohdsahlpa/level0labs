@@ -14,15 +14,15 @@ DIST = ROOT / "web" / "dist"
 ROUTES = [
     ("index.html", "https://level0labs.com/", {"ProfessionalService", "Person", "WebSite", "WebPage", "FAQPage"}),
     ("field-log/index.html", "https://level0labs.com/field-log", {"ProfessionalService", "CollectionPage", "ItemList", "BreadcrumbList"}),
-    ("security/index.html", "https://level0labs.com/security", {"ProfessionalService", "WebPage", "Service", "BreadcrumbList"}),
-    ("lab/index.html", "https://level0labs.com/lab", {"ProfessionalService", "WebPage", "WebApplication", "BreadcrumbList"}),
+    ("security/index.html", "https://level0labs.com/security", {"ProfessionalService", "WebPage", "BreadcrumbList"}),
+    ("intelligence/index.html", "https://level0labs.com/intelligence", {"ProfessionalService", "WebPage", "BreadcrumbList"}),
 ]
 
 REQUIRED_DIST_FILES = [
     "index.html",
     "field-log/index.html",
     "security/index.html",
-    "lab/index.html",
+    "intelligence/index.html",
     "_headers",
     "robots.txt",
     "llms.txt",
@@ -152,8 +152,8 @@ def check_geo_and_sitemap(errors: list[str]) -> None:
     sitemap = (DIST / "sitemap-0.xml").read_text(encoding="utf-8")
 
     geo_errors: list[str] = []
-    if not llms.startswith("# ") or "/field-log" not in llms or "/security" not in llms or "/lab" not in llms:
-        geo_errors.append("llms.txt missing spec header or /field-log, /security, /lab links")
+    if not llms.startswith("# ") or "/field-log" not in llms or "/security" not in llms or "/intelligence" not in llms:
+        geo_errors.append("llms.txt missing spec header or /field-log, /security, /intelligence links")
     for required_id in ("L⁰-001", "L⁰-002", "L⁰-003", "L⁰-004"):
         if required_id not in llms_full:
             geo_errors.append(f"llms-full.txt missing field log entry: {required_id}")
@@ -161,7 +161,7 @@ def check_geo_and_sitemap(errors: list[str]) -> None:
         "https://level0labs.com/",
         "https://level0labs.com/field-log",
         "https://level0labs.com/security",
-        "https://level0labs.com/lab",
+        "https://level0labs.com/intelligence",
     ):
         if expected_url not in sitemap:
             geo_errors.append(f"sitemap-0.xml missing route: {expected_url}")

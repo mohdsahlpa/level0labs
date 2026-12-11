@@ -1,15 +1,15 @@
 # L⁰ labs (level0 labs)
 
-> L⁰ labs is an independent, solo-principal engineering lab operated by sahl in thrissur, kerala, india (serving direct clients and partner agencies across india and worldwide). zero layers. pure signal.
+> L⁰ labs is an engineering-led technology lab operated by sahl in thrissur, kerala, india (serving direct clients and partner agencies across india and worldwide). zero layers. pure signal.
 
-L⁰ labs builds fast websites, focused landing pages, online commerce stores (shopify or custom), custom software, workflow automations, offline-first industrial apps, and security engineering & audits. every build is scoped, engineered, and verified directly by the principal (up to 5 concurrent project slots).
+L⁰ labs operates both client services and original product development under one parent identity. active divisions today: `00 L⁰ engineering` (websites, online stores, custom software, workflow automations, offline industrial apps, agency offload) and `01 L⁰ research` (applied ai, local-first wasm/onnx engines, original lab products). upcoming divisions: `02 L⁰ cybersecurity` and `03 L⁰ intelligence`.
 
 ## primary pages
-- [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed disciplines (`00` software & automation, `01` websites & commerce, `02` industrial & field systems, `03` security & applied lab), engagement tiers, agency offload availability, faqs, and briefing intake.
-- [field log (filterable builds & prototypes)](https://level0labs.com/field-log): filterable archive across websites & commerce, software, and industrial builds (`L⁰-002`, `L⁰-001`, `L⁰-003`, `L⁰-004`) with honest lifecycle labels and verification proofs.
-- [security engineering & audits](https://level0labs.com/security): scoped security baselines, web/commerce/edge hardening sprints, and signed verification ledgers (public security portal in ongoing development; direct client engagements open).
-- [applied lab (browser-local instruments)](https://level0labs.com/lab): working zero-login client-side crockford-32 industrial serial tag & 2x2 thermal svg label generator running with zero backend upload (instrument suite in ongoing development).
+- [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed divisions (`00` L⁰ engineering [active], `01` L⁰ research [active], `02` L⁰ cybersecurity [upcoming], `03` L⁰ intelligence [upcoming]), split services & lab products proof, engagement tiers, faqs, and briefing intake.
+- [field log (client builds & lab products)](https://level0labs.com/field-log): filterable archive separating client builds (`L⁰-002`) and lab products/prototypes (`L⁰-001`, `L⁰-003`, `L⁰-004`) with honest lifecycle labels and verification proofs.
+- [L⁰ cybersecurity (upcoming division)](https://level0labs.com/security): upcoming division notice for L⁰ cybersecurity.
+- [L⁰ intelligence (upcoming division)](https://level0labs.com/intelligence): upcoming division notice for L⁰ intelligence.
 
 ## optional
-- [complete machine-readable reference](https://level0labs.com/llms-full.txt): full structured overview of disciplines, offers, field log records, and faqs.
+- [complete machine-readable reference](https://level0labs.com/llms-full.txt): full structured overview of divisions, offers, field log records, and faqs.
 - [xml sitemap](https://level0labs.com/sitemap-index.xml): canonical url index across all static routes.

@@ -8,15 +8,14 @@ import { FIELD_LOG, SITE, STATUS_COLOR_CLASS, fieldLogAnchorId } from '../data/s
 
 const filters = [
   { key: 'all', label: 'all' },
-  { key: 'websites', label: 'websites & commerce' },
-  { key: 'software', label: 'software' },
-  { key: 'industrial', label: 'industrial' },
+  { key: 'client build', label: 'client builds' },
+  { key: 'lab product', label: 'lab products & prototypes' },
 ] as const;
 ---
 
 <BaseLayout
-  title="field log · websites, commerce, software & industrial proof · L⁰ labs"
-  description="documented deployments and prototypes by L⁰ labs across commercial websites, online commerce systems, custom software, industrial qr traceability, and cad plugins."
+  title="field log · client builds & lab products · L⁰ labs"
+  description="verified client builds and lab products by L⁰ labs across commercial websites, online stores, offline industrial systems, cad plugins, and local research."
   canonicalPath="/field-log"
   pageKind="field-log"
 >
@@ -35,8 +34,8 @@ const filters = [
             field log.
           </h1>
           <p class="mt-5 text-base leading-[1.65] text-ink-dark-muted">
-            every build and prototype documented with its honest lifecycle status, physical or
-            commercial constraints, and how outcomes were verified.
+            client deployments from L⁰ engineering alongside original product prototypes from
+            L⁰ research, each documented with its honest lifecycle status and verification proof.
           </p>
         </div>
 
@@ -44,7 +43,7 @@ const filters = [
           class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/80 pt-4"
           data-field-filter-bar
         >
-          <div class="flex flex-wrap items-center gap-6" role="group" aria-label="filter field log by category">
+          <div class="flex flex-wrap items-center gap-6" role="group" aria-label="filter field log by track">
             {
               filters.map((f, idx) => (
                 <button
@@ -71,15 +70,17 @@ const filters = [
             FIELD_LOG.map((entry) => (
               <article
                 id={fieldLogAnchorId(entry.id)}
-                data-field-entry={entry.category}
+                data-field-entry={entry.track}
                 data-reveal
                 class="grid grid-cols-1 gap-10 py-14 lg:grid-cols-12 lg:gap-14"
               >
                 <div class="lg:col-span-5">
-                  <div class="flex items-center gap-3 font-mono text-xs tnum">
+                  <div class="flex flex-wrap items-center gap-3 font-mono text-xs tnum">
                     <span class="font-medium text-oxide" data-decode={entry.id}>{entry.id}</span>
                     <span aria-hidden="true" class="opacity-40">/</span>
                     <span class={STATUS_COLOR_CLASS[entry.status]}>[{entry.status}]</span>
+                    <span aria-hidden="true" class="opacity-40">/</span>
+                    <span class="text-ink-dark-muted">{entry.track}</span>
                   </div>
 
                   <h2 class="mt-3 text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-ink-dark md:text-[28px]">
@@ -87,7 +88,7 @@ const filters = [
                   </h2>
 
                   <div class="mt-2 font-mono text-xs text-ink-dark-muted">
-                    {entry.discipline} · {entry.attribution}
+                    {entry.division} · {entry.attribution}
                   </div>
 
                   <p class="mt-5 text-sm leading-[1.7] text-ink-dark-muted">{entry.summary}</p>
@@ -117,9 +118,9 @@ const filters = [
         </div>
 
         <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/80 pt-10">
-          <a href="/lab" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
-            <span>open browser-local applied lab</span>
-            <span aria-hidden="true">→</span>
+          <a href="/" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
+            <span aria-hidden="true">←</span>
+            <span>return to L⁰ index</span>
           </a>
           <a
             href="/#briefing"

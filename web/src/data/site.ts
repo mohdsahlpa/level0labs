@@ -9,9 +9,9 @@ export const SITE = {
   email: 'brief@level0labs.com',
   motto: 'zero layers. pure signal.',
   secondaryStatement: 'quiet systems. undeniable proof.',
-  title: 'L⁰ labs · websites, software, automation & security engineering',
+  title: 'L⁰ labs · client engineering, software & original lab products',
   description:
-    'solo-principal engineering lab building fast websites, online stores, custom software, automations, and security audits. built directly by one principal.',
+    'engineering-led technology lab delivering websites, online stores, custom software, and original products. active divisions: L⁰ engineering and L⁰ research.',
   principal: {
     name: 'sahl',
     title: 'principal & founder',
@@ -24,7 +24,7 @@ export const SITE = {
 } as const;
 
 export type LifecycleStatus = 'deployed' | 'field prototype' | 'prototype' | 'internal r&d';
-export type FieldLogCategory = 'websites' | 'software' | 'industrial';
+export type FieldLogTrack = 'client build' | 'lab product';
 
 export const STATUS_COLOR_CLASS: Record<LifecycleStatus, string> = {
   deployed: 'text-status-deployed',
@@ -37,80 +37,71 @@ export function fieldLogAnchorId(id: string): string {
   return id.toLowerCase().replace('⁰', '0');
 }
 
-export interface Discipline {
+export interface Division {
   index: string;
   name: string;
   shortTag: string;
-  status: 'active' | 'r&d';
+  status: 'active' | 'upcoming';
+  href?: string;
   summary: string;
   deliverables: string[];
-  proofRef: string;
+  proofRef?: string;
 }
 
-export const DISCIPLINES: Discipline[] = [
+export const DISCIPLINES: Division[] = [
   {
     index: '00',
-    name: 'software & automation',
-    shortTag: 'custom apps · internal tools · ai-assisted workflows',
+    name: 'L⁰ engineering',
+    shortTag: 'websites · commerce · custom software · industrial systems',
     status: 'active',
     summary:
-      'custom web, desktop, mobile, and backend software built around real operational workflows, apis, and internal automation.',
+      'client engineering and systems delivery across focused landing pages, online stores, custom software, workflow automations, and offline-first industrial tools.',
     deliverables: [
-      'custom full-stack applications, internal operations tools, and api integrations',
-      'ai-assisted workflow automations, data pipelines, and local agent systems',
-      'automated build checks, typed schemas, and direct handoff to client-owned repos',
-    ],
-    proofRef: 'L⁰-004',
-  },
-  {
-    index: '01',
-    name: 'websites & commerce',
-    shortTag: 'landing pages · business sites · online stores',
-    status: 'active',
-    summary:
-      'fast landing pages, company websites, and online stores built with engineering precision for direct clients and partner agencies.',
-    deliverables: [
-      'focused landing pages and b2b/brand websites on astro, next.js, or cloudflare pages',
-      'online commerce stores (shopify or custom) with live calculators and clean checkout flows',
-      'schema-complete seo, aeo, geo (/llms.txt + json-ld) & policy-compliant gbp setup',
+      'fast landing pages, company websites, and online stores (shopify or custom) on cloudflare edge',
+      'custom web, desktop, mobile, and backend software with ai-assisted workflow automations',
+      'offline-first shop-floor apps, crockford-32 qr traceability, thermal printing & autocad .net plugins',
     ],
     proofRef: 'L⁰-002',
   },
   {
-    index: '02',
-    name: 'industrial & field systems',
-    shortTag: 'offline mobile · qr traceability · cad & hardware',
+    index: '01',
+    name: 'L⁰ research',
+    shortTag: 'applied ai · local-first engines · original lab products',
     status: 'active',
     summary:
-      'offline-first shop-floor software, crockford base32 qr material traceability, direct thermal label printing, and native desktop or cad plugins.',
+      'internal research and original product development focused on browser-native webassembly engines, local voice/ai agents, and practical standalone software ip.',
     deliverables: [
-      'offline-first android/flutter + local sqlite field trackers (wcag-aaa gloved touch ux)',
-      'error-resistant crockford-32 qr encoding + direct tsc/zebra thermal print pipelines',
-      'native c#/.net autocad plugins and custom bridges for legacy desktop software',
+      'browser-local duckdb-wasm and opfs streaming tools running with zero cloud data upload',
+      'local python voice and workflow agents powered by onnx runtime and piper tts',
+      'research-led product prototypes engineered in-house from first principles',
     ],
-    proofRef: 'L⁰-001',
+    proofRef: 'L⁰-004',
+  },
+  {
+    index: '02',
+    name: 'L⁰ cybersecurity',
+    shortTag: 'upcoming division',
+    status: 'upcoming',
+    href: '/security',
+    summary: 'upcoming division of L⁰ labs.',
+    deliverables: [],
   },
   {
     index: '03',
-    name: 'security & applied lab',
-    shortTag: 'hardening baselines · audits · browser-local tools',
-    status: 'active',
-    summary:
-      'scoped software and infrastructure security baselines, hardening sprints, and zero-cloud browser-native webassembly tools.',
-    deliverables: [
-      'level 0 security & architecture baseline with concrete prioritized fixes',
-      'csp, hsts, tls, access boundary, and deployment exposure hardening',
-      'browser-local duckdb-wasm / opfs instruments running with zero external data upload',
-    ],
-    proofRef: 'L⁰-004',
+    name: 'L⁰ intelligence',
+    shortTag: 'upcoming division',
+    status: 'upcoming',
+    href: '/intelligence',
+    summary: 'upcoming division of L⁰ labs.',
+    deliverables: [],
   },
 ];
 
 export interface FieldLogItem {
   id: string;
   title: string;
-  category: FieldLogCategory;
-  discipline: string;
+  track: FieldLogTrack;
+  division: string;
   status: LifecycleStatus;
   attribution: string;
   summary: string;
@@ -123,8 +114,8 @@ export const FIELD_LOG: FieldLogItem[] = [
   {
     id: 'L⁰-002',
     title: 'live bullion commerce & bilingual conversion site',
-    category: 'websites',
-    discipline: '01 / websites & commerce',
+    track: 'client build',
+    division: '00 / L⁰ engineering',
     status: 'deployed',
     attribution: 'regional precious metals & bullion desk (calicut)',
     summary:
@@ -137,10 +128,10 @@ export const FIELD_LOG: FieldLogItem[] = [
   {
     id: 'L⁰-001',
     title: 'offline-first steel forging qr traceability',
-    category: 'industrial',
-    discipline: '02 / industrial & field systems',
+    track: 'lab product',
+    division: '00 / L⁰ engineering',
     status: 'field prototype',
-    attribution: 'industrial forging floor pilot',
+    attribution: 'L⁰ labs industrial product pilot',
     summary:
       'offline android material tracking and 2x2-inch thermal label pipeline built for spotty factory wi-fi and gloved operators.',
     constraints:
@@ -151,10 +142,10 @@ export const FIELD_LOG: FieldLogItem[] = [
   {
     id: 'L⁰-003',
     title: 'generative floor-plan autocad .net plugin',
-    category: 'industrial',
-    discipline: '02 / industrial & field systems',
+    track: 'lab product',
+    division: '00 / L⁰ engineering',
     status: 'prototype',
-    attribution: 'cad workflow automation build',
+    attribution: 'L⁰ labs cad tool prototype',
     summary:
       'native autocad plugin reading closed plot-boundary polylines and generating structured room layouts directly as editable cad entities.',
     constraints:
@@ -165,10 +156,10 @@ export const FIELD_LOG: FieldLogItem[] = [
   {
     id: 'L⁰-004',
     title: 'browser-native wasm data & local onnx voice engines',
-    category: 'software',
-    discipline: '00 / software & automation',
+    track: 'lab product',
+    division: '01 / L⁰ research',
     status: 'internal r&d',
-    attribution: 'L⁰ labs internal ip',
+    attribution: 'L⁰ research internal ip',
     summary:
       'zero-backend browser data wrangling using duckdb-wasm/opfs alongside a local python voice agent powered by onnx runtime and piper tts.',
     constraints:
@@ -192,7 +183,7 @@ export const OFFERS: OfferTier[] = [
     name: 'architecture teardown & technical blueprint',
     duration: '3–5 days · fixed fee',
     summary:
-      'measured inspection of your website, store, software, or security posture before committing to a build.',
+      'measured inspection of your website, store, or software architecture before committing to a build.',
     slotKey: 'diagnostic_open',
   },
   {
@@ -208,7 +199,7 @@ export const OFFERS: OfferTier[] = [
     name: 'direct principal engineering & automation partner',
     duration: 'monthly · max 2–3 clients',
     summary:
-      'ongoing engineering support for completed build clients: new pages, store updates, automations, security hygiene, and direct principal access.',
+      'ongoing engineering support for completed build clients: new pages, store updates, automations, and direct principal access.',
     slotKey: 'retainer_open',
   },
 ];
@@ -220,19 +211,19 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
+    question: 'is L⁰ labs a services agency or a product lab?',
+    answer:
+      'both. L⁰ labs is an engineering-led technology lab operating two active divisions today: L⁰ engineering delivers client websites, online stores, custom software, and automations, while L⁰ research builds original local-first tools and product prototypes.',
+  },
+  {
     question: 'can L⁰ labs build a simple landing page or online store, not just complex software?',
     answer:
-      'yes. L⁰ labs builds focused landing pages, company websites, and commerce stores (shopify or custom) alongside custom software and automations, bringing the same clean engineering and fast turnaround to both small and complex scopes.',
+      'yes. L⁰ engineering builds focused landing pages, company websites, and commerce stores (shopify or custom) alongside custom software and industrial systems, bringing the same clean engineering and fast turnaround to both small and complex scopes.',
   },
   {
-    question: 'what types of software and solutions does L⁰ labs build?',
+    question: 'what is the status of L⁰ cybersecurity and L⁰ intelligence?',
     answer:
-      'L⁰ labs builds across the full range: landing pages, business websites, online stores, internal business applications, ai-assisted workflow automations, offline-first mobile and industrial tools, desktop and cad plugins, and security hardening sprints.',
-  },
-  {
-    question: 'how does one solo principal deliver polished work quickly?',
-    answer:
-      'there are no sales layers, project managers, or junior handoffs. one principal scopes the architecture, writes and tests the code with tight automation, and ships straight to your repo.',
+      'L⁰ cybersecurity and L⁰ intelligence are upcoming divisions scheduled for activation in a later phase. today, all active client work and product development run under L⁰ engineering and L⁰ research.',
   },
   {
     question: 'can L⁰ labs partner quietly with agencies offloading web or software builds?',
@@ -242,6 +233,6 @@ export const FAQS: FaqItem[] = [
   {
     question: 'who owns the code, domain, and store after launch?',
     answer:
-      'you own 100% of the source code, domain, store accounts, and deployment pipelines. every build closes with a signed verification ledger listing exact changes and checks, with no vendor lock-in.',
+      'you own 100% of the source code, domain, store accounts, and deployment pipelines. every client build closes with a signed verification ledger listing exact changes and checks, with no vendor lock-in.',
   },
 ];

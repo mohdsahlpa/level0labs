@@ -6,11 +6,11 @@ updated: 2026-12-09
 
 # Solo Operations & Commercial System
 
-## Zero-Indexed Disciplines
-- `00 / software & automation` (`active`): custom web/desktop/mobile apps, internal operations tools, API integrations, AI-assisted workflow automations, local agents.
-- `01 / websites & commerce` (`active`): focused landing pages, company websites (Astro/Next.js/Cloudflare Pages), online stores (Shopify & custom commerce), SEO/AEO/GEO, GBP setup, fixed-scope agency offload builds.
-- `02 / industrial & field systems` (`active`): offline-first Android/Flutter + SQLite apps, Crockford Base32 QR traceability, TSC/Zebra thermal label pipelines, native C#/.NET CAD plugins.
-- `03 / security & applied lab` (`active`): software & infrastructure security baselines, CSP/HSTS/access hardening sprints, browser-local WASM instruments.
+## Four Zero-Indexed Divisions (Services + Products Lab)
+- `00 / L⁰ engineering` (`active`): client services & systems delivery — websites, landing pages, online stores (Shopify/custom), custom software, AI-assisted workflow automations, offline industrial apps (Android/SQLite/QR/thermal), CAD plugins, fixed-scope agency offload.
+- `01 / L⁰ research` (`active`): applied AI, browser-local WASM/OPFS engines, local ONNX voice agents, experimental systems, original lab product & IP development.
+- `02 / L⁰ cybersecurity` (`upcoming division`): minimal placeholder at `/security` until formally activated.
+- `03 / L⁰ intelligence` (`upcoming division`): minimal placeholder at `/intelligence` until formally activated.
 
 ## Productized Offer Ladder
 1. **L⁰ / diagnostic** (3–5 days, fixed fee): measured audit & archival brief (`brief // L⁰-xxx`) with concrete findings and architecture plan.
