@@ -25,6 +25,9 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      include: ['lenis'],
+    },
     server: {
       fs: {
         allow: ['..'],

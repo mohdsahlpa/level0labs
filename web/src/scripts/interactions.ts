@@ -1,4 +1,4 @@
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import { CAPACITY, SITE } from '../data/site';
 import { detectClickFlowSide, syncScrollVernier, triggerPillFlow } from './surface-fx';
 
@@ -11,6 +11,8 @@ const DECODE_INTERVAL_MS = 20;
 const MIN_NOTES_LENGTH = 10;
 const CROSSHAIR_LERP = 0.14;
 const CROSSHAIR_EPSILON = 0.25;
+
+let scrollSessionId = 0;
 
 export interface PageHandles {
   lenis: Lenis | null;
@@ -33,6 +35,7 @@ export function createPageHandles(): PageHandles {
 }
 
 export function cleanupInteractions(handles: PageHandles): void {
+  scrollSessionId++;
   if (handles.rafId) cancelAnimationFrame(handles.rafId);
   if (handles.crosshairRafId) cancelAnimationFrame(handles.crosshairRafId);
   handles.resizeObserver?.disconnect();
@@ -58,21 +61,8 @@ export function initSmoothScroll(
 ): void {
   if (reducedMotion || isCoarse) return;
 
+  const session = ++scrollSessionId;
   const parallaxEl = document.querySelector<HTMLElement>('[data-parallax-img]');
-  handles.lenis = new Lenis({ lerp: LENIS_LERP, smoothWheel: true, respectReducedMotion: true });
-
-  const tick = (time: number) => {
-    handles.lenis?.raf(time);
-    if (parallaxEl) {
-      const offsetY = Math.min(PARALLAX_MAX_PX, window.scrollY * PARALLAX_FACTOR);
-      parallaxEl.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.04)`;
-    }
-    handles.rafId = requestAnimationFrame(tick);
-  };
-  handles.rafId = requestAnimationFrame(tick);
-
-  handles.resizeObserver = new ResizeObserver(() => handles.lenis?.resize());
-  handles.resizeObserver.observe(document.body);
 
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
@@ -88,6 +78,33 @@ export function initSmoothScroll(
       }
     });
   });
+
+  void import('lenis')
+    .then(({ default: LenisCtor }) => {
+      if (session !== scrollSessionId) return;
+      handles.lenis = new LenisCtor({
+        lerp: LENIS_LERP,
+        smoothWheel: true,
+        respectReducedMotion: true,
+      });
+
+      const tick = (time: number) => {
+        if (session !== scrollSessionId) return;
+        handles.lenis?.raf(time);
+        if (parallaxEl) {
+          const offsetY = Math.min(PARALLAX_MAX_PX, window.scrollY * PARALLAX_FACTOR);
+          parallaxEl.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.04)`;
+        }
+        handles.rafId = requestAnimationFrame(tick);
+      };
+      handles.rafId = requestAnimationFrame(tick);
+
+      handles.resizeObserver = new ResizeObserver(() => handles.lenis?.resize());
+      handles.resizeObserver.observe(document.body);
+    })
+    .catch(() => {
+      // Keep native scroll and all core UI interactions working if Lenis fails to load
+    });
 }
 
 export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean): void {
