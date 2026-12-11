@@ -12,10 +12,26 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "web" / "dist"
 
 ROUTES = [
-    ("index.html", "https://level0labs.com/", {"ProfessionalService", "Person", "WebSite", "WebPage", "FAQPage"}),
-    ("field-log/index.html", "https://level0labs.com/field-log", {"ProfessionalService", "CollectionPage", "ItemList", "BreadcrumbList"}),
-    ("security/index.html", "https://level0labs.com/security", {"ProfessionalService", "WebPage", "BreadcrumbList"}),
-    ("intelligence/index.html", "https://level0labs.com/intelligence", {"ProfessionalService", "WebPage", "BreadcrumbList"}),
+    (
+        "index.html",
+        "https://level0labs.com/",
+        {"ProfessionalService", "Person", "WebSite", "WebPage", "FAQPage"},
+    ),
+    (
+        "field-log/index.html",
+        "https://level0labs.com/field-log",
+        {"ProfessionalService", "CollectionPage", "ItemList", "BreadcrumbList"},
+    ),
+    (
+        "security/index.html",
+        "https://level0labs.com/security",
+        {"ProfessionalService", "WebPage", "BreadcrumbList"},
+    ),
+    (
+        "intelligence/index.html",
+        "https://level0labs.com/intelligence",
+        {"ProfessionalService", "WebPage", "BreadcrumbList"},
+    ),
 ]
 
 REQUIRED_DIST_FILES = [
@@ -57,13 +73,16 @@ REQUIRED_HEADERS = [
     "object-src 'none'",
     "frame-ancestors 'none'",
     "form-action 'self'",
+    'Link: </llms.txt>; rel="describedby"; type="text/markdown"',
     "X-L0-Signal:",
     "/_astro/*",
     "immutable",
 ]
 
 
-def audit_route(rel_path: str, expected_canon: str, needed_types: set[str], errors: list[str]) -> None:
+def audit_route(
+    rel_path: str, expected_canon: str, needed_types: set[str], errors: list[str]
+) -> None:
     file_path = DIST / rel_path
     if not file_path.exists():
         return
@@ -81,13 +100,21 @@ def audit_route(rel_path: str, expected_canon: str, needed_types: set[str], erro
     if not title_m or len(title_m.group(1).strip()) < 20:
         route_errors.append(f"[{rel_path}] missing or short <title>")
     if not desc_m or not (100 <= len(desc_m.group(1)) <= 175):
-        route_errors.append(f"[{rel_path}] meta description out of range (100-175 chars)")
+        route_errors.append(
+            f"[{rel_path}] meta description out of range (100-175 chars)"
+        )
     if not canon_m or canon_m.group(1) != expected_canon:
-        route_errors.append(f"[{rel_path}] canonical mismatch: {canon_m.group(1) if canon_m else None}")
+        route_errors.append(
+            f"[{rel_path}] canonical mismatch: {canon_m.group(1) if canon_m else None}"
+        )
     if not og_m or not og_m.group(1).endswith("/og-image.png"):
         route_errors.append(f"[{rel_path}] missing PNG og:image")
 
-    ld_blocks = re.findall(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>', raw_html, re.DOTALL)
+    ld_blocks = re.findall(
+        r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>',
+        raw_html,
+        re.DOTALL,
+    )
     if not ld_blocks:
         route_errors.append(f"[{rel_path}] missing JSON-LD block")
     else:
@@ -105,32 +132,44 @@ def audit_route(rel_path: str, expected_canon: str, needed_types: set[str], erro
 
         missing_types = needed_types - found_types
         if missing_types:
-            route_errors.append(f"[{rel_path}] JSON-LD missing schema types: {sorted(missing_types)}")
+            route_errors.append(
+                f"[{rel_path}] JSON-LD missing schema types: {sorted(missing_types)}"
+            )
         if "FAQPage" in needed_types:
             missing_visible = [q for q in faq_questions if q not in unescaped_html]
             if not faq_questions or missing_visible:
-                route_errors.append(f"[{rel_path}] FAQ JSON-LD vs visible HTML mismatch: {missing_visible}")
+                route_errors.append(
+                    f"[{rel_path}] FAQ JSON-LD vs visible HTML mismatch: {missing_visible}"
+                )
 
     leaked = [dom for dom in FORBIDDEN_EXTERNAL if dom in raw_html]
     if leaked:
         route_errors.append(f"[{rel_path}] external tracker/font URLs leaked: {leaked}")
 
-    if re.search(r"\son(?:click|change|input|submit|keydown)\s*=", raw_html, re.IGNORECASE):
-        route_errors.append(f"[{rel_path}] inline JS event handler violates script-src 'self'")
+    if re.search(
+        r"\son(?:click|change|input|submit|keydown)\s*=", raw_html, re.IGNORECASE
+    ):
+        route_errors.append(
+            f"[{rel_path}] inline JS event handler violates script-src 'self'"
+        )
     if re.search(r'href\s*=\s*"javascript:', raw_html, re.IGNORECASE):
         route_errors.append(f"[{rel_path}] javascript: URI detected")
 
-    inline_scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", raw_html, re.DOTALL | re.IGNORECASE)
+    inline_scripts = re.findall(
+        r"<script\b([^>]*)>(.*?)</script>", raw_html, re.DOTALL | re.IGNORECASE
+    )
     for attrs, body in inline_scripts:
-        is_ld = 'application/ld+json' in attrs
+        is_ld = "application/ld+json" in attrs
         has_src = bool(re.search(r"\bsrc=", attrs, re.IGNORECASE))
         if not is_ld and not has_src and body.strip():
-            route_errors.append(f"[{rel_path}] unexpected inline executable <script> tag")
+            route_errors.append(
+                f"[{rel_path}] unexpected inline executable <script> tag"
+            )
 
     if len(re.findall(r"<h1[\s>]", raw_html, re.IGNORECASE)) != 1:
         route_errors.append(f"[{rel_path}] expected exactly 1 <h1>")
     if 'class="skip-link"' not in raw_html or '<main id="main"' not in raw_html:
-        route_errors.append(f"[{rel_path}] missing skip-link or <main id=\"main\">")
+        route_errors.append(f'[{rel_path}] missing skip-link or <main id="main">')
     imgs = re.findall(r"<img\b[^>]*>", raw_html, re.IGNORECASE)
     if any(not re.search(r'\balt="[^"]+"', im) for im in imgs):
         route_errors.append(f"[{rel_path}] image missing descriptive alt text")
@@ -139,7 +178,9 @@ def audit_route(rel_path: str, expected_canon: str, needed_types: set[str], erro
         errors.extend(route_errors)
         print(f"[FAIL] {rel_path:<22} ({len(route_errors)} error(s))")
     else:
-        print(f"[PASS] {rel_path:<22} ({size_kb:4.1f} kb · canonical + JSON-LD + CSP + a11y)")
+        print(
+            f"[PASS] {rel_path:<22} ({size_kb:4.1f} kb · canonical + JSON-LD + CSP + a11y)"
+        )
 
 
 def check_headers(errors: list[str]) -> None:
@@ -148,7 +189,9 @@ def check_headers(errors: list[str]) -> None:
     if missing:
         errors.extend(f"Cloudflare _headers missing directive: {h}" for h in missing)
     else:
-        print("[PASS] cloudflare _headers security, signature & immutable cache directives")
+        print(
+            "[PASS] cloudflare _headers security, signature & immutable cache directives"
+        )
 
 
 def check_geo_and_sitemap(errors: list[str]) -> None:
@@ -157,24 +200,46 @@ def check_geo_and_sitemap(errors: list[str]) -> None:
     sitemap = (DIST / "sitemap-0.xml").read_text(encoding="utf-8")
 
     geo_errors: list[str] = []
-    if not llms.startswith("# ") or "/field-log" not in llms or "/security" not in llms or "/intelligence" not in llms:
-        geo_errors.append("llms.txt missing spec header or /field-log, /security, /intelligence links")
+    if (
+        not llms.startswith("# ")
+        or "/field-log" not in llms
+        or "/security" not in llms
+        or "/intelligence" not in llms
+    ):
+        geo_errors.append(
+            "llms.txt missing spec header or /field-log, /security, /intelligence links"
+        )
     for required_id in ("L⁰-001", "L⁰-002", "L⁰-003", "L⁰-004", "L⁰-005"):
         if required_id not in llms_full:
             geo_errors.append(f"llms-full.txt missing field log entry: {required_id}")
     for expected_url in (
         "https://level0labs.com/",
         "https://level0labs.com/field-log",
-        "https://level0labs.com/security",
-        "https://level0labs.com/intelligence",
     ):
         if expected_url not in sitemap:
             geo_errors.append(f"sitemap-0.xml missing route: {expected_url}")
+    for excluded_url in (
+        "https://level0labs.com/security",
+        "https://level0labs.com/intelligence",
+        "https://level0labs.com/404",
+    ):
+        if excluded_url in sitemap:
+            geo_errors.append(
+                f"sitemap-0.xml should exclude noindex route: {excluded_url}"
+            )
+    for noindex_rel in ("security/index.html", "intelligence/index.html"):
+        noindex_html = (DIST / noindex_rel).read_text(encoding="utf-8")
+        if 'content="noindex, follow"' not in noindex_html:
+            geo_errors.append(
+                f"[{noindex_rel}] upcoming division route missing noindex, follow"
+            )
 
     if geo_errors:
         errors.extend(geo_errors)
     else:
-        print("[PASS] /llms.txt, /llms-full.txt (5 field log records) & sitemap-0.xml verified")
+        print(
+            "[PASS] /llms.txt, /llms-full.txt (5 field log records) & sitemap-0.xml verified"
+        )
 
 
 def check_lowercase_rule(errors: list[str]) -> None:
@@ -187,7 +252,9 @@ def check_lowercase_rule(errors: list[str]) -> None:
     hits: list[str] = []
     for path in targets:
         text = path.read_text(encoding="utf-8")
-        if re.search(r"text-transform\s*:\s*uppercase|class\s*=\s*\"[^\"]*\buppercase\b", text):
+        if re.search(
+            r"text-transform\s*:\s*uppercase|class\s*=\s*\"[^\"]*\buppercase\b", text
+        ):
             hits.append(str(path.relative_to(ROOT)))
     if hits:
         errors.append(f"ADR-0002 violation — CSS uppercase found in: {hits}")
@@ -208,14 +275,20 @@ def main() -> int:
     if missing:
         errors.extend(f"missing built artifact in dist/: {m}" for m in missing)
     else:
-        print(f"[PASS] dist artifacts ({len(REQUIRED_DIST_FILES)}/{len(REQUIRED_DIST_FILES)} present)")
+        print(
+            f"[PASS] dist artifacts ({len(REQUIRED_DIST_FILES)}/{len(REQUIRED_DIST_FILES)} present)"
+        )
 
     for rel_path, expected_canon, needed_types in ROUTES:
         audit_route(rel_path, expected_canon, needed_types, errors)
 
     if (DIST / "_headers").exists():
         check_headers(errors)
-    if (DIST / "llms.txt").exists() and (DIST / "llms-full.txt").exists() and (DIST / "sitemap-0.xml").exists():
+    if (
+        (DIST / "llms.txt").exists()
+        and (DIST / "llms-full.txt").exists()
+        and (DIST / "sitemap-0.xml").exists()
+    ):
         check_geo_and_sitemap(errors)
     check_lowercase_rule(errors)
 

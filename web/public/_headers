@@ -7,6 +7,7 @@
   Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Link: </llms.txt>; rel="describedby"; type="text/markdown"
   X-L0-Signal: zero layers. pure signal.
   X-L0-Architecture: signed / solo-principal
   X-L0-Principal: sahl
@@ -15,12 +16,16 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/llms.txt
+/robots.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 /llms-full.txt
-  Content-Type: text/plain; charset=utf-8
+  Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
 
 /og-image.png

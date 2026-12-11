@@ -147,11 +147,11 @@ html.polarity-transitioning::view-transition-new(root) {
 }
 
 html.js-motion [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  opacity: 0.92;
+  transform: translate3d(0, 12px, 0);
   transition:
-    opacity 460ms var(--ease-machined),
-    transform 460ms var(--ease-machined);
+    opacity 420ms var(--ease-machined),
+    transform 440ms var(--ease-machined);
 }
 
 html.js-motion [data-reveal="visible"] {

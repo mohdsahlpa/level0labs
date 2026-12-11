@@ -25,6 +25,7 @@ import {
   initDirectionalNavPills,
   initMobileScrollSpotlight,
   initSpecularPlates,
+  registerWebMcpTools,
   syncScrollVernier,
 } from './surface-fx';
 
@@ -117,6 +118,7 @@ function initPage(): void {
   initPolarity();
   bindGlobalListeners();
   bindSurfaceGlobals();
+  registerWebMcpTools();
   printConsoleDossier();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

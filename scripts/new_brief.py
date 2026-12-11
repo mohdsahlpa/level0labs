@@ -41,7 +41,9 @@ def next_brief_number() -> int:
     return max_num + 1
 
 
-def render_template(content: str, replacements: dict[str, str], escape_html: bool = False) -> str:
+def render_template(
+    content: str, replacements: dict[str, str], escape_html: bool = False
+) -> str:
     rendered = content
     for key, value in replacements.items():
         safe_val = html.escape(value, quote=True) if escape_html else value
@@ -50,7 +52,9 @@ def render_template(content: str, replacements: dict[str, str], escape_html: boo
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate a numbered L⁰ labs client brief.")
+    parser = argparse.ArgumentParser(
+        description="Generate a numbered L⁰ labs client brief."
+    )
     parser.add_argument("--client", required=True, help="Client or company name")
     parser.add_argument("--scope", required=True, help="Short engagement title")
     parser.add_argument(
@@ -59,10 +63,20 @@ def main() -> int:
         choices=sorted(DISCIPLINES.keys()),
         help="Zero-indexed discipline (00, 01, 02, 03)",
     )
-    parser.add_argument("--tier", default="L⁰ / build", help="Engagement tier (e.g., L⁰ / diagnostic, L⁰ / build)")
-    parser.add_argument("--timeline", default="1–4 weeks", help="Estimated delivery window")
-    parser.add_argument("--investment", default="inr [tbd]", help="Fixed investment string")
-    parser.add_argument("--status", default="draft", help="Brief status (draft / issued)")
+    parser.add_argument(
+        "--tier",
+        default="L⁰ / build",
+        help="Engagement tier (e.g., L⁰ / diagnostic, L⁰ / build)",
+    )
+    parser.add_argument(
+        "--timeline", default="1–4 weeks", help="Estimated delivery window"
+    )
+    parser.add_argument(
+        "--investment", default="inr [tbd]", help="Fixed investment string"
+    )
+    parser.add_argument(
+        "--status", default="draft", help="Brief status (draft / issued)"
+    )
     args = parser.parse_args()
 
     num = next_brief_number()
@@ -87,10 +101,14 @@ def main() -> int:
     }
 
     md_tmpl = (TEMPLATES_DIR / "brief-dossier.md").read_text(encoding="utf-8")
-    (target_dir / "brief.md").write_text(render_template(md_tmpl, replacements, escape_html=False), encoding="utf-8")
+    (target_dir / "brief.md").write_text(
+        render_template(md_tmpl, replacements, escape_html=False), encoding="utf-8"
+    )
 
     html_tmpl = (TEMPLATES_DIR / "brief-dossier.html").read_text(encoding="utf-8")
-    (target_dir / "brief.html").write_text(render_template(html_tmpl, replacements, escape_html=True), encoding="utf-8")
+    (target_dir / "brief.html").write_text(
+        render_template(html_tmpl, replacements, escape_html=True), encoding="utf-8"
+    )
 
     ledger = (TEMPLATES_DIR / "verification-ledger.md").read_text(encoding="utf-8")
     ledger = (

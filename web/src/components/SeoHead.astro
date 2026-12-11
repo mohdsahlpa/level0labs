@@ -34,6 +34,8 @@ const baseGraph: Record<string, unknown>[] = [
     image: ogImageUrl,
     slogan: SITE.motto,
     description: SITE.description,
+    foundingDate: '2026',
+    knowsLanguage: ['en', 'ml'],
     email: SITE.email,
     telephone: SITE.whatsapp.e164,
     sameAs: [SITE.social.github, SITE.social.linkedin],
@@ -148,16 +150,28 @@ if (pageKind === 'field-log') {
       itemListElement: FIELD_LOG.map((entry, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        item: {
-          '@type': 'CreativeWork',
-          identifier: entry.id,
-          name: entry.title,
-          description: `${entry.summary} (${entry.status})`,
-          creator: { '@id': `${SITE.url}/#org` },
-          keywords: entry.stack.join(', '),
-          ...(entry.liveUrl ? { url: entry.liveUrl } : {}),
-          ...(entry.repoUrl ? { sameAs: entry.repoUrl } : {}),
-        },
+        item: entry.repoUrl
+          ? {
+              '@type': 'SoftwareSourceCode',
+              identifier: entry.id,
+              name: entry.title,
+              description: `${entry.summary} (${entry.status})`,
+              creator: { '@id': `${SITE.url}/#org` },
+              keywords: entry.stack.join(', '),
+              codeRepository: entry.repoUrl,
+              sameAs: entry.repoUrl,
+              ...(entry.programmingLanguage ? { programmingLanguage: entry.programmingLanguage } : {}),
+              ...(entry.runtimePlatform ? { runtimePlatform: entry.runtimePlatform } : {}),
+            }
+          : {
+              '@type': entry.liveUrl ? 'WebSite' : 'CreativeWork',
+              identifier: entry.id,
+              name: entry.title,
+              description: `${entry.summary} (${entry.status})`,
+              creator: { '@id': `${SITE.url}/#org` },
+              keywords: entry.stack.join(', '),
+              ...(entry.liveUrl ? { url: entry.liveUrl } : {}),
+            },
       })),
     },
     {
@@ -216,7 +230,8 @@ const jsonLdGraph = {
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="text/plain" title="L⁰ labs llm reference" href="/llms.txt" />
+<link rel="describedby" type="text/markdown" title="L⁰ labs llm reference" href="/llms.txt" />
+<link rel="alternate" type="text/markdown" title="L⁰ labs complete llm reference" href="/llms-full.txt" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE.name} />

@@ -1,3 +1,4 @@
+import { CAPACITY, DISCIPLINES, FIELD_LOG, OFFERS, SITE } from '../data/site';
 import type { PageHandles } from './interactions';
 
 const TAP_INTERACTIVE_SELECTOR =
@@ -276,6 +277,87 @@ export function initDirectionalNavPills(handles: PageHandles, reducedMotion: boo
   );
   aboutIo.observe(aboutSection);
   handles.observers.push(aboutIo);
+}
+
+let webMcpRegistered = false;
+
+interface WebMcpTool {
+  name: string;
+  description: string;
+  inputSchema: Record<string, unknown>;
+  execute: (args: Record<string, unknown>) => unknown;
+}
+
+interface NavigatorWithModelContext extends Navigator {
+  modelContext?: {
+    registerTool?: (tool: WebMcpTool) => void;
+  };
+}
+
+export function registerWebMcpTools(): void {
+  if (webMcpRegistered) return;
+  const ctx = (navigator as NavigatorWithModelContext).modelContext;
+  if (!ctx?.registerTool) return;
+  webMcpRegistered = true;
+
+  try {
+    ctx.registerTool({
+      name: 'l0_get_lab_profile',
+      description:
+        'Return structured profile of L⁰ labs (level0 labs): principal, location, active and upcoming divisions, engagement tiers, response SLA, and direct contact channels.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+      execute: () => ({
+        name: SITE.name,
+        legalName: SITE.legalName,
+        motto: SITE.motto,
+        url: SITE.url,
+        principal: SITE.principal,
+        contact: {
+          email: SITE.email,
+          whatsapp: SITE.whatsapp.display,
+          whatsappUrl: SITE.whatsapp.url,
+          github: SITE.social.github,
+          linkedin: SITE.social.linkedin,
+        },
+        responseSlaHours: CAPACITY.response_sla_hours,
+        divisions: DISCIPLINES,
+        offers: OFFERS,
+      }),
+    });
+
+    ctx.registerTool({
+      name: 'l0_get_live_capacity',
+      description:
+        'Return current open project slots, max concurrent slots, quarter, and principal response SLA for L⁰ labs.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+      execute: () => CAPACITY,
+    });
+
+    ctx.registerTool({
+      name: 'l0_list_field_log',
+      description:
+        'List verified L⁰ labs client builds and lab products/prototypes with lifecycle statuses, stacks, live deployment URLs, and GitHub repository URLs.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          track: {
+            type: 'string',
+            enum: ['all', 'client build', 'lab product'],
+            description: 'Optional filter by track (defaults to all).',
+          },
+        },
+        additionalProperties: false,
+      },
+      execute: (args) => {
+        const track = typeof args?.track === 'string' ? args.track : 'all';
+        const items =
+          track === 'all' ? FIELD_LOG : FIELD_LOG.filter((entry) => entry.track === track);
+        return { count: items.length, items };
+      },
+    });
+  } catch {
+    // Ignore partial or incompatible experimental modelContext implementations
+  }
 }
 
 export function initSpecularPlates(reducedMotion: boolean, isCoarse: boolean): void {

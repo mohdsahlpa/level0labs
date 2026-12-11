@@ -25,7 +25,7 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
     <div class="spotlight-list mt-14 border-t border-border-dark/80">
       {
         DISCIPLINES.map((d) => {
-          const defaultOpen = d.index === '00';
+          const defaultOpen = d.status === 'active';
           return d.status === 'active' ? (
             <div data-spotlight-item class="rail-row border-b border-border-dark/80 px-4">
               <button

@@ -18,7 +18,7 @@ export const SITE = {
   },
   motto: 'zero layers. pure signal.',
   secondaryStatement: 'quiet systems. undeniable proof.',
-  title: 'L⁰ labs · custom software, security engineering, web & lab products',
+  title: 'L⁰ labs (level0 labs) · software, systems, web & ai lab',
   description:
     'engineering-led technology lab for custom software, systems & infra, security engineering, websites, online stores, and original lab products.',
   principal: {
@@ -120,6 +120,8 @@ export interface FieldLogItem {
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
+  programmingLanguage?: string[];
+  runtimePlatform?: string;
 }
 
 export const FIELD_LOG: FieldLogItem[] = [
@@ -135,9 +137,10 @@ export const FIELD_LOG: FieldLogItem[] = [
     constraints:
       'sub-second mobile load for showroom and social traffic, transparent tabular pricing, and cloudflare edge seo/geo/aeo.',
     verification:
-      'live production deployment at serahgold.in with verified mobile calculator rendering, edge headers, and whatsapp conversion flow.',
+      'live production deployment at serahgold.in with bilingual en/ml calculators, zero-cls mobile layout, cloudflare edge headers, and direct whatsapp rate-lock funnel.',
     stack: ['cloudflare pages', 'live rate calculators', 'seo / geo / aeo', 'whatsapp funnel'],
     liveUrl: 'https://serahgold.in/',
+    runtimePlatform: 'Cloudflare Pages',
   },
   {
     id: 'L⁰-003',
@@ -149,11 +152,13 @@ export const FIELD_LOG: FieldLogItem[] = [
     summary:
       'native c# autocad .net plugin and python rule-engine backend reading closed plot-boundary polylines and generating editable room layouts inside autocad via an installable .bundle.',
     constraints:
-      'multi-targeted across .net 8 and .net framework 4.8 with native palette ui hosting and deterministic rule-engine layout validation.',
+      'dual-targeted across .net 8 and .net framework 4.8 with native palette ui hosting and deterministic rule-engine layout validation.',
     verification:
-      'public source repository with native autocad plugin commands, geometry models, palette host, and python api backend.',
+      'public github repository (mohdsahlpa/s2c) shipping dual-target .net 8 / net48 autocad plugin commands, geometry models, palette host, and python fastapi rule-engine backend.',
     stack: ['c#', '.net 8 / net48', 'autocad .net api', 'python api', 'rule engine'],
     repoUrl: 'https://github.com/mohdsahlpa/s2c',
+    programmingLanguage: ['C#', 'Python'],
+    runtimePlatform: 'AutoCAD .NET 8 / .NET Framework 4.8',
   },
   {
     id: 'L⁰-005',
@@ -165,11 +170,13 @@ export const FIELD_LOG: FieldLogItem[] = [
     summary:
       'native kotlin android application using a local vpnservice tunnel with an on-device domain blocklist and heuristic classifier to drop phishing domains and adware locally.',
     constraints:
-      'strict on-device packet and domain inspection so user traffic is filtered locally without forwarding through external third-party vpn servers.',
+      '100% on-device packet and domain inspection so user traffic is filtered locally with 0 external third-party vpn proxy servers.',
     verification:
-      'public kotlin source implementing android vpnservice, local domain blocklist, heuristic domain classifier, and jetpack compose ui.',
+      'public kotlin repository (mohdsahlpa/phishy) implementing android vpnservice, local domain blocklist, heuristic domain classifier, and jetpack compose ui.',
     stack: ['kotlin', 'android vpnservice', 'jetpack compose', 'local domain classifier'],
     repoUrl: 'https://github.com/mohdsahlpa/phishy',
+    programmingLanguage: ['Kotlin'],
+    runtimePlatform: 'Android (VpnService)',
   },
   {
     id: 'L⁰-004',
@@ -179,13 +186,15 @@ export const FIELD_LOG: FieldLogItem[] = [
     status: 'internal r&d',
     attribution: 'L⁰ research local ai architecture',
     summary:
-      'dockerized four-service voice inference pipeline (fastapi gateway, stt wrapper, local ollama llm service, and tts engine) coordinated through redis job state and websockets.',
+      'dockerized 4-service voice inference pipeline (fastapi gateway :8000, stt :8001, local ollama llm :8002, and tts :8003) coordinated through redis job state and websockets.',
     constraints:
-      'full local execution over docker compose and local ollama so voice audio and prompts stay inside private hardware with zero third-party api lock-in.',
+      '100% local execution over docker compose and local ollama with 0 cloud audio upload and 0 third-party voice api lock-in.',
     verification:
-      'public multi-container repository with shared pydantic schemas, redis orchestration, websocket client test harness, and swappable whisper/piper engines.',
+      'public multi-container repository (mohdsahlpa/voice-agent) with 4 fastapi microservices, shared pydantic schemas, redis orchestration, websocket harness, and swappable whisper/piper engines.',
     stack: ['python', 'fastapi', 'docker compose', 'redis', 'ollama', 'websockets'],
     repoUrl: 'https://github.com/mohdsahlpa/voice-agent',
+    programmingLanguage: ['Python'],
+    runtimePlatform: 'Docker Compose / FastAPI / Ollama',
   },
   {
     id: 'L⁰-001',
@@ -197,9 +206,9 @@ export const FIELD_LOG: FieldLogItem[] = [
     summary:
       'offline android material tracking and 2x2-inch thermal label pipeline built for spotty factory wi-fi and gloved operators.',
     constraints:
-      'zero cloud dependency on shop floor, 56dp high-contrast dark ui targets, and unambiguous crockford base32 serial tags.',
+      '0 cloud dependency on shop floor, 56dp high-contrast dark ui targets, and unambiguous crockford base32 serial tags.',
     verification:
-      'tested live qr scan legibility, offline sqlite persistence, and direct tsc/zebra thermal print output.',
+      'field-tested live qr scan legibility, offline sqlite persistence, 56dp gloved ui targets, and direct 2x2-inch tsc/zebra thermal print output.',
     stack: ['flutter', 'sqlite', 'crockford-32 qr', 'tsc / zebra print'],
   },
 ];

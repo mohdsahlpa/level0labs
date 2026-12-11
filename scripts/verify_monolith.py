@@ -80,7 +80,12 @@ CONTRAST_CHECKS = [
     ("ink-on-dark on surface-void", "ink-on-dark", "surface-void", 4.5),
     ("ink-on-dark on surface-graphite", "ink-on-dark", "surface-graphite", 4.5),
     ("ink-on-dark-muted on surface-void", "ink-on-dark-muted", "surface-void", 4.5),
-    ("ink-on-dark-muted on surface-graphite", "ink-on-dark-muted", "surface-graphite", 4.5),
+    (
+        "ink-on-dark-muted on surface-graphite",
+        "ink-on-dark-muted",
+        "surface-graphite",
+        4.5,
+    ),
     ("accent-oxide on surface-void", "accent-oxide", "surface-void", 4.5),
     ("accent-oxide on surface-graphite", "accent-oxide", "surface-graphite", 4.5),
     ("ink-on-light on accent-oxide", "ink-on-light", "accent-oxide", 4.5),
@@ -88,14 +93,44 @@ CONTRAST_CHECKS = [
     ("ink-on-light-muted on surface-chalk", "ink-on-light-muted", "surface-chalk", 4.5),
     ("accent-oxide-light on surface-chalk", "accent-oxide-light", "surface-chalk", 4.5),
     ("accent-oxide-light on surface-paper", "accent-oxide-light", "surface-paper", 4.5),
-    ("status-deployed-dark on surface-elevated", "status-deployed-dark", "surface-elevated", 4.5),
-    ("status-prototype-dark on surface-elevated", "status-prototype-dark", "surface-elevated", 4.5),
+    (
+        "status-deployed-dark on surface-elevated",
+        "status-deployed-dark",
+        "surface-elevated",
+        4.5,
+    ),
+    (
+        "status-prototype-dark on surface-elevated",
+        "status-prototype-dark",
+        "surface-elevated",
+        4.5,
+    ),
     ("status-rd-dark on surface-elevated", "status-rd-dark", "surface-elevated", 4.5),
-    ("status-critical-dark on surface-elevated", "status-critical-dark", "surface-elevated", 4.5),
-    ("status-deployed-light on surface-chalk", "status-deployed-light", "surface-chalk", 4.5),
-    ("status-prototype-light on surface-chalk", "status-prototype-light", "surface-chalk", 4.5),
+    (
+        "status-critical-dark on surface-elevated",
+        "status-critical-dark",
+        "surface-elevated",
+        4.5,
+    ),
+    (
+        "status-deployed-light on surface-chalk",
+        "status-deployed-light",
+        "surface-chalk",
+        4.5,
+    ),
+    (
+        "status-prototype-light on surface-chalk",
+        "status-prototype-light",
+        "surface-chalk",
+        4.5,
+    ),
     ("status-rd-light on surface-chalk", "status-rd-light", "surface-chalk", 4.5),
-    ("status-critical-light on surface-chalk", "status-critical-light", "surface-chalk", 4.5),
+    (
+        "status-critical-light on surface-chalk",
+        "status-critical-light",
+        "surface-chalk",
+        4.5,
+    ),
 ]
 
 
@@ -119,7 +154,9 @@ def contrast_ratio(fg: str, bg: str) -> float:
     return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
 
 
-def parse_design_md(path: Path) -> tuple[dict[str, dict[str, str]], list[str], list[str]]:
+def parse_design_md(
+    path: Path,
+) -> tuple[dict[str, dict[str, str]], list[str], list[str]]:
     text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     if not text.startswith("---\n"):
         raise ValueError("DESIGN.md must start with '---'")
@@ -163,7 +200,9 @@ def check_inventory(errors: list[str]) -> None:
     if missing:
         errors.extend(f"missing required file: {m}" for m in missing)
     else:
-        print(f"[PASS] file inventory ({len(REQUIRED_FILES)}/{len(REQUIRED_FILES)} files present)")
+        print(
+            f"[PASS] file inventory ({len(REQUIRED_FILES)}/{len(REQUIRED_FILES)} files present)"
+        )
 
 
 def check_design_md(errors: list[str]) -> dict[str, str]:
@@ -183,7 +222,8 @@ def check_design_md(errors: list[str]) -> dict[str, str]:
         errors.append(f"duplicate ## headings in DESIGN.md: {dupes}")
 
     unresolved = [
-        ref for ref in refs
+        ref
+        for ref in refs
         if "." not in ref
         or ref.split(".", 1)[0] not in sections
         or ref.split(".", 1)[1] not in sections[ref.split(".", 1)[0]]
@@ -191,7 +231,9 @@ def check_design_md(errors: list[str]) -> dict[str, str]:
     if unresolved:
         errors.append(f"unresolved DESIGN.md token references: {unresolved}")
     elif not dupes:
-        print(f"[PASS] DESIGN.md schema ({len(headings)} sections, {len(refs)} token refs resolved)")
+        print(
+            f"[PASS] DESIGN.md schema ({len(headings)} sections, {len(refs)} token refs resolved)"
+        )
     return sections.get("colors", {})
 
 
@@ -203,11 +245,15 @@ def check_contrast(colors: dict[str, str], errors: list[str]) -> None:
             continue
         ratio = contrast_ratio(colors[fg_key], colors[bg_key])
         if ratio < threshold:
-            errors.append(f"WCAG AA fail: {label} ({colors[fg_key]} on {colors[bg_key]}) = {ratio:.2f}:1")
+            errors.append(
+                f"WCAG AA fail: {label} ({colors[fg_key]} on {colors[bg_key]}) = {ratio:.2f}:1"
+            )
         else:
             passed += 1
     if passed == len(CONTRAST_CHECKS):
-        print(f"[PASS] WCAG 2.2 AA contrast audit ({passed}/{len(CONTRAST_CHECKS)} pairs >= 4.5:1)")
+        print(
+            f"[PASS] WCAG 2.2 AA contrast audit ({passed}/{len(CONTRAST_CHECKS)} pairs >= 4.5:1)"
+        )
 
 
 def check_json_files(errors: list[str]) -> None:
@@ -215,7 +261,11 @@ def check_json_files(errors: list[str]) -> None:
         try:
             data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
             if rel == "ops/CAPACITY.json":
-                missing_fields = [f for f in ("brand", "principal", "status", "slots", "display_string") if f not in data]
+                missing_fields = [
+                    f
+                    for f in ("brand", "principal", "status", "slots", "display_string")
+                    if f not in data
+                ]
                 if missing_fields:
                     errors.append(f"ops/CAPACITY.json missing fields: {missing_fields}")
                     continue

@@ -40,7 +40,9 @@ MONO_CANDIDATES = [
 ]
 
 
-def load_font(candidates: list[str], size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+def load_font(
+    candidates: list[str], size: int
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     for candidate in candidates:
         path = Path(candidate)
         if path.exists():
@@ -105,31 +107,65 @@ def main() -> int:
         fill=COLOR_CHALK,
     )
     # Raised mathematical exponent 0 (4px optical kiss over L foot tip)
-    draw.rounded_rectangle([ox + 46, oy, ox + 70, oy + 34], radius=12, outline=COLOR_OXIDE, width=7)
+    draw.rounded_rectangle(
+        [ox + 46, oy, ox + 70, oy + 34], radius=12, outline=COLOR_OXIDE, width=7
+    )
 
     f_label = load_font(MONO_CANDIDATES, 19)
     f_hero = load_font(SANS_BOLD_CANDIDATES, 66)
     f_sub = load_font(MONO_CANDIDATES, 21)
     f_meta = load_font(MONO_CANDIDATES, 16)
 
-    draw_checked_text(draw, (164, 96), "level0 labs // independent engineering lab", COLOR_ASH, f_label)
+    draw_checked_text(
+        draw,
+        (164, 96),
+        "level0 labs // independent engineering lab",
+        COLOR_ASH,
+        f_label,
+    )
     draw.rectangle([LEFT_X, 186, LEFT_X + 72, 190], fill=COLOR_OXIDE)
     draw_checked_text(draw, (LEFT_X, 214), "zero layers.", COLOR_CHALK, f_hero)
     draw_checked_text(draw, (LEFT_X, 292), "pure signal.", COLOR_OXIDE, f_hero)
-    draw_checked_text(draw, (LEFT_X, 396), "diagnose the core. engineer the system.", COLOR_CHALK, f_sub)
+    draw_checked_text(
+        draw,
+        (LEFT_X, 396),
+        "diagnose the core. engineer the system.",
+        COLOR_CHALK,
+        f_sub,
+    )
     draw_checked_text(draw, (LEFT_X, 426), "verify the proof.", COLOR_ASH, f_sub)
 
     draw.line([(LEFT_X, 496), (CONTENT_MAX_X, 496)], fill=COLOR_BORDER, width=1)
     # 2x2 aligned division index strictly inside LEFT_X..CONTENT_MAX_X
     col_right = LEFT_X + 290
-    draw_checked_text(draw, (LEFT_X, 514), "00 L⁰ engineering · active", COLOR_CHALK, f_meta, max_x=col_right - 12)
-    draw_checked_text(draw, (col_right, 514), "01 L⁰ research · active", COLOR_CHALK, f_meta)
-    draw_checked_text(draw, (LEFT_X, 540), "02 L⁰ cybersecurity · upcoming", COLOR_ASH, f_meta, max_x=col_right - 12)
-    draw_checked_text(draw, (col_right, 540), "03 L⁰ intelligence · upcoming", COLOR_ASH, f_meta)
+    draw_checked_text(
+        draw,
+        (LEFT_X, 514),
+        "00 L⁰ engineering · active",
+        COLOR_CHALK,
+        f_meta,
+        max_x=col_right - 12,
+    )
+    draw_checked_text(
+        draw, (col_right, 514), "01 L⁰ research · active", COLOR_CHALK, f_meta
+    )
+    draw_checked_text(
+        draw,
+        (LEFT_X, 540),
+        "02 L⁰ cybersecurity · upcoming",
+        COLOR_ASH,
+        f_meta,
+        max_x=col_right - 12,
+    )
+    draw_checked_text(
+        draw, (col_right, 540), "03 L⁰ intelligence · upcoming", COLOR_ASH, f_meta
+    )
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT_PATH, format="PNG", optimize=True)
-    print(f"[OK] generated {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} kb · all text bounds verified)")
+    print(
+        f"[OK] generated {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} kb · all text bounds verified)"
+    )
 
     generate_icons()
     return 0
@@ -156,8 +192,12 @@ def render_l0_icon(size: int) -> Image.Image:
         ],
         fill=COLOR_CHALK,
     )
-    d.rounded_rectangle([73 * s, 15 * s, 99 * s, 53 * s], radius=13 * s, fill=COLOR_OXIDE)
-    d.rounded_rectangle([81.5 * s, 23.5 * s, 90.5 * s, 44.5 * s], radius=4.5 * s, fill=COLOR_VOID)
+    d.rounded_rectangle(
+        [73 * s, 15 * s, 99 * s, 53 * s], radius=13 * s, fill=COLOR_OXIDE
+    )
+    d.rounded_rectangle(
+        [81.5 * s, 23.5 * s, 90.5 * s, 44.5 * s], radius=4.5 * s, fill=COLOR_VOID
+    )
     return icon.resize((size, size), Image.Resampling.LANCZOS)
 
 
@@ -170,8 +210,15 @@ def generate_icons() -> None:
     f32.save(pub / "favicon-32x32.png", format="PNG", optimize=True)
 
     f16 = render_l0_icon(16)
-    f32.save(pub / "favicon.ico", format="ICO", sizes=[(32, 32), (16, 16)], append_images=[f16])
-    print("[OK] generated apple-touch-icon.png (180x180), favicon-32x32.png & favicon.ico")
+    f32.save(
+        pub / "favicon.ico",
+        format="ICO",
+        sizes=[(32, 32), (16, 16)],
+        append_images=[f16],
+    )
+    print(
+        "[OK] generated apple-touch-icon.png (180x180), favicon-32x32.png & favicon.ico"
+    )
 
 
 if __name__ == "__main__":
