@@ -101,19 +101,35 @@ export function initMobileScrollSpotlight(
   handles.observers.push(io);
 }
 
-const activeRailSyncers: Array<() => void> = [];
+const INK_STIFFNESS = 0.16;
+const INK_DAMPING = 0.72;
+const INK_EPSILON = 0.15;
+const LEAVE_GRACE_MS = 90;
+
+interface InkRailState {
+  syncImmediate: () => void;
+  syncSmooth: () => void;
+  cleanup: () => void;
+}
+
+let activeRails: InkRailState[] = [];
 let railResizeBound = false;
 
-export function syncLiquidInkRails(): void {
-  activeRailSyncers.forEach((sync) => sync());
+export function syncLiquidInkRails(immediate = false): void {
+  activeRails.forEach((r) => (immediate ? r.syncImmediate() : r.syncSmooth()));
+}
+
+export function cleanupLiquidInkRails(): void {
+  activeRails.forEach((r) => r.cleanup());
+  activeRails = [];
 }
 
 export function initLiquidInkRails(reducedMotion: boolean): void {
-  activeRailSyncers.length = 0;
+  cleanupLiquidInkRails();
 
   if (!railResizeBound) {
     railResizeBound = true;
-    window.addEventListener('resize', syncLiquidInkRails, { passive: true });
+    window.addEventListener('resize', () => syncLiquidInkRails(true), { passive: true });
   }
 
   const rails = document.querySelectorAll<HTMLElement>('[data-liquid-rail]');
@@ -124,47 +140,134 @@ export function initLiquidInkRails(reducedMotion: boolean): void {
 
     const bottomOffset = Number(rail.getAttribute('data-ink-offset') || '10');
 
+    let curX = 0;
+    let curY = 0;
+    let curW = 0;
+    let vx = 0;
+    let vy = 0;
+    let vw = 0;
+    let tgtX = 0;
+    let tgtY = 0;
+    let tgtW = 0;
+    let visible = false;
+    let initialized = false;
+    let rafId = 0;
+    let leaveTimer = 0;
+
+    const applyTransform = () => {
+      ink.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scaleX(${Math.max(0, curW).toFixed(2)})`;
+    };
+
+    const tick = () => {
+      vx = (vx + (tgtX - curX) * INK_STIFFNESS) * INK_DAMPING;
+      vy = (vy + (tgtY - curY) * INK_STIFFNESS) * INK_DAMPING;
+      vw = (vw + (tgtW - curW) * INK_STIFFNESS) * INK_DAMPING;
+
+      curX += vx;
+      curY += vy;
+      curW += vw;
+
+      const settled =
+        Math.abs(tgtX - curX) < INK_EPSILON &&
+        Math.abs(tgtY - curY) < INK_EPSILON &&
+        Math.abs(tgtW - curW) < INK_EPSILON &&
+        Math.abs(vx) < INK_EPSILON &&
+        Math.abs(vy) < INK_EPSILON &&
+        Math.abs(vw) < INK_EPSILON;
+
+      if (settled) {
+        curX = tgtX;
+        curY = tgtY;
+        curW = tgtW;
+        vx = vy = vw = 0;
+        applyTransform();
+        rafId = 0;
+      } else {
+        applyTransform();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
     const getRestItem = (): HTMLElement | null =>
       items.find(
         (el) => el.getAttribute('aria-current') === 'page' || el.getAttribute('aria-pressed') === 'true'
       ) || null;
 
-    const moveTo = (target: HTMLElement | null): void => {
+    const aimAt = (target: HTMLElement | null, immediate: boolean): void => {
+      if (leaveTimer) {
+        window.clearTimeout(leaveTimer);
+        leaveTimer = 0;
+      }
       if (!target || target.offsetWidth === 0) {
+        visible = false;
         ink.style.opacity = '0';
         return;
       }
-      const x = target.offsetLeft;
-      const y = target.offsetTop + target.offsetHeight - bottomOffset;
-      const w = target.offsetWidth;
-      ink.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scaleX(${w.toFixed(1)})`;
+
+      tgtX = target.offsetLeft;
+      tgtY = target.offsetTop + target.offsetHeight - bottomOffset - 1;
+      tgtW = target.offsetWidth;
+
+      if (immediate || reducedMotion || !initialized || !visible) {
+        curX = tgtX;
+        curY = tgtY;
+        curW = tgtW;
+        vx = vy = vw = 0;
+        initialized = true;
+        visible = true;
+        applyTransform();
+        ink.style.opacity = '1';
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        return;
+      }
+
+      visible = true;
       ink.style.opacity = '1';
+      if (!rafId) rafId = requestAnimationFrame(tick);
     };
 
-    const syncToRest = () => moveTo(getRestItem());
-    activeRailSyncers.push(syncToRest);
+    const syncImmediate = () => aimAt(getRestItem(), true);
+    const syncSmooth = () => aimAt(getRestItem(), false);
 
     items.forEach((item) => {
-      item.addEventListener('pointerenter', () => moveTo(item));
-      item.addEventListener('focus', () => moveTo(item));
-      item.addEventListener('click', () => requestAnimationFrame(syncToRest));
+      item.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        aimAt(item, false);
+      });
+      item.addEventListener('focus', () => aimAt(item, false));
     });
 
-    rail.addEventListener('pointerleave', syncToRest);
+    rail.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (leaveTimer) window.clearTimeout(leaveTimer);
+      leaveTimer = window.setTimeout(() => {
+        leaveTimer = 0;
+        syncSmooth();
+      }, LEAVE_GRACE_MS);
+    });
+
     rail.addEventListener('focusout', (e) => {
       const next = e.relatedTarget as Node | null;
-      if (!next || !rail.contains(next)) syncToRest();
+      if (!next || !rail.contains(next)) syncSmooth();
     });
 
-    // Defer initial measure to rAF to avoid forced reflow; enable liquid transition on the following frame
     requestAnimationFrame(() => {
       rail.setAttribute('data-liquid-rail', 'ready');
-      syncToRest();
-      if (!reducedMotion) {
-        requestAnimationFrame(() => {
-          ink.setAttribute('data-animated', 'true');
-        });
-      }
+      syncImmediate();
+    });
+
+    activeRails.push({
+      syncImmediate,
+      syncSmooth,
+      cleanup: () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (leaveTimer) window.clearTimeout(leaveTimer);
+        rafId = 0;
+        leaveTimer = 0;
+      },
     });
   });
 }

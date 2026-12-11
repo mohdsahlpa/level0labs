@@ -1,6 +1,6 @@
 import Lenis from 'lenis';
 import { SITE } from '../data/site';
-import { syncScrollVernier } from './surface-fx';
+import { syncLiquidInkRails, syncScrollVernier } from './surface-fx';
 
 const HEADER_OFFSET = -72;
 const LENIS_LERP = 0.085;
@@ -254,6 +254,7 @@ export function initFieldLogFilter(handles: PageHandles): void {
       if (countEl) countEl.textContent = `showing ${visibleCount} of ${entries.length} records`;
       handles.lenis?.resize();
       syncScrollVernier();
+      syncLiquidInkRails(false);
     });
   });
 }

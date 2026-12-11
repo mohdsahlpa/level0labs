@@ -21,6 +21,7 @@ import {
 } from './overlays';
 import {
   bindSurfaceGlobals,
+  cleanupLiquidInkRails,
   initLiquidInkRails,
   initMobileScrollSpotlight,
   syncScrollVernier,
@@ -106,6 +107,7 @@ function cleanupPage(e?: Event): void {
   resetOverlays(toggleScrollLock);
   cleanupInteractions(handles);
   cleanupFilaments();
+  cleanupLiquidInkRails();
 }
 
 function initPage(): void {
