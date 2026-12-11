@@ -89,10 +89,6 @@ ${faqBlocks}
 
 ## 04 / initiate a briefing
 
-1. **01 / scope:** free initial scoping & direct principal reply within ${CAPACITY.response_sla_hours}h.
-2. **02 / brief:** fixed-scope build proposal or a 3–5 day \`L⁰ / diagnostic\` teardown.
-3. **03 / handoff:** 100% client-owned repo, infra & signed verification ledger at close.
-
 - direct email: [${SITE.email}](mailto:${SITE.email})
 - direct whatsapp: [${SITE.whatsapp.display}](${SITE.whatsapp.url})
 - web briefing intake: ${SITE.url}/#briefing (JSON POST endpoint: \`${SITE.url}/api/brief\`)
