@@ -21,6 +21,7 @@ const normalizedPath =
   canonicalPath === '/' ? '/' : `/${canonicalPath.replace(/^\/+|\/+$/g, '')}`;
 const canonicalUrl =
   normalizedPath === '/' ? `${SITE.url}/` : `${SITE.url}${normalizedPath}`;
+const markdownPath = normalizedPath === '/' ? '/index.md' : `${normalizedPath}.md`;
 const ogImageUrl = `${SITE.url}/og-image.png`;
 
 const baseGraph: Record<string, unknown>[] = [
@@ -234,6 +235,11 @@ const jsonLdGraph = {
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+{
+  pageKind !== 'not-found' && (
+    <link rel="alternate" type="text/markdown" title="markdown representation of this page" href={markdownPath} />
+  )
+}
 <link rel="describedby" type="text/markdown" title="L⁰ labs llm reference" href="/llms.txt" />
 <link rel="alternate" type="text/markdown" title="L⁰ labs complete llm reference" href="/llms-full.txt" />
 

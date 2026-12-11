@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/index",
+    "/index.html",
+    "/index.md",
+    "/field-log",
+    "/field-log/*",
+    "/field-log.md",
+    "/security",
+    "/security/*",
+    "/security.md",
+    "/intelligence",
+    "/intelligence/*",
+    "/intelligence.md",
+    "/api/*"
+  ],
+  "exclude": [
+    "/_astro/*"
+  ]
+}
