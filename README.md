@@ -56,7 +56,7 @@ level0labs/
 
 ### Verify Monolith & Built 4-Route Site
 ```powershell
-cd web && npm run build && cd ..
+pnpm --dir web run build
 python scripts/verify_monolith.py
 python scripts/verify_web.py
 ```

@@ -201,7 +201,7 @@ def main() -> int:
     print("=" * 52)
 
     if not DIST.exists():
-        print("[FAIL] web/dist does not exist. Run `npm run build` inside web/ first.")
+        print("[FAIL] web/dist does not exist. Run `pnpm --dir web build` first.")
         return 1
 
     missing = [f for f in REQUIRED_DIST_FILES if not (DIST / f).exists()]

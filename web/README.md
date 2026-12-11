@@ -5,23 +5,24 @@
 ## Local Development
 ```powershell
 cd web
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # astro check (0 errors) + production static build -> dist/
-npm run preview  # preview production dist/ locally
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # astro check (0 errors) + production static build -> dist/
+pnpm preview  # preview production dist/ locally
 ```
 
 ## Production Verification
-Run from the monolith root after `npm run build`:
+Run from the monolith root after `pnpm --dir web build`:
 ```powershell
 python scripts/verify_monolith.py
 python scripts/verify_web.py
 ```
 
 ## Cloudflare Pages Deployment Settings
-- **Build command:** `npm run build`
+- **Build command:** `pnpm run build`
 - **Build output directory:** `dist`
 - **Root directory:** `web`
+- **Package manager:** `pnpm` (auto-detected via `pnpm-lock.yaml` & `packageManager` field)
 - **Node version:** `20+`
 - **Edge headers:** Applied from `public/_headers` (strict `CSP`, `HSTS`, `COOP`, `CORP`, immutable `/_astro/*` caching, and `X-L0-Signal` headers).
 - **Briefing intake function (`functions/api/brief.ts`):**
