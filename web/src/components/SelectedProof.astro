@@ -2,11 +2,11 @@
 import { FIELD_LOG, STATUS_COLOR_CLASS, fieldLogAnchorId } from '../data/site';
 import FieldLogVisual from './FieldLogVisual.astro';
 
-const clientFeature = FIELD_LOG.find((e) => e.track === 'client build')!;
-const productFeature = FIELD_LOG.find((e) => e.track === 'lab product')!;
+const byId = (id: string) => FIELD_LOG.find((e) => e.id === id)!;
 const featured = [
-  { lane: '00 // client builds (services)', entry: clientFeature },
-  { lane: '01 // lab products & prototypes', entry: productFeature },
+  { lane: '00 // client build (services)', entry: byId('L⁰-002') },
+  { lane: '01 // lab product (engineering)', entry: byId('L⁰-003') },
+  { lane: '02 // lab product (research)', entry: byId('L⁰-004') },
 ];
 ---
 
@@ -26,8 +26,8 @@ const featured = [
           services &amp; lab products.
         </h2>
         <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
-          one recent client deployment paired with one in-house lab prototype. every build carries
-          its honest lifecycle status and verification record in the field log.
+          live client work paired with in-house engineering and research builds. every featured
+          record links directly to its live deployment or public repository.
         </p>
       </div>
 
@@ -47,7 +47,7 @@ const featured = [
             data-reveal
             class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
           >
-            <div class:list={['lg:col-span-7', idx === 1 && 'lg:order-2']}>
+            <div class:list={['lg:col-span-7', idx % 2 === 1 && 'lg:order-2']}>
               <a
                 href={`/field-log#${fieldLogAnchorId(entry.id)}`}
                 data-proof-plate
@@ -66,7 +66,7 @@ const featured = [
               </a>
             </div>
 
-            <div class:list={['lg:col-span-5', idx === 1 && 'lg:order-1']}>
+            <div class:list={['lg:col-span-5', idx % 2 === 1 && 'lg:order-1']}>
               <div class="font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted tnum">
                 {lane}
               </div>

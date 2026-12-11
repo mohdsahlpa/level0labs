@@ -124,17 +124,18 @@ export interface FieldLogItem {
 export const FIELD_LOG: FieldLogItem[] = [
   {
     id: 'L⁰-002',
-    title: 'live bullion commerce & bilingual conversion site',
+    title: 'serah gold · live bullion commerce & bilingual conversion site',
     track: 'client build',
     division: '00 / L⁰ engineering',
     status: 'deployed',
-    attribution: 'regional precious metals & bullion desk (calicut)',
+    attribution: 'serah gold · precious metals & bullion desk',
     summary:
       'conversion-focused bullion and pledged-gold web storefront combining instant rate calculators, bilingual en/malayalam clarity, and structured whatsapp rate-locks.',
     constraints:
       'sub-second mobile load for showroom and social traffic, transparent tabular pricing, and cloudflare edge seo/geo/aeo.',
-    verification: 'verified zero-cls mobile calculator rendering, live edge headers, and google business profile alignment.',
+    verification: 'live production deployment at serahgold.in with verified mobile calculator rendering, edge headers, and whatsapp conversion flow.',
     stack: ['cloudflare pages', 'live rate calculators', 'seo / geo / aeo', 'whatsapp funnel'],
+    liveUrl: 'https://serahgold.in/',
   },
   {
     id: 'L⁰-003',
