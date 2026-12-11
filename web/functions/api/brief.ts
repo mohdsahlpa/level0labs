@@ -73,8 +73,8 @@ export async function onRequestPost(context: {
     return respond({ ok: false, fallback: true, reason: 'mail_provider_not_configured' }, 503);
   }
 
-  const toEmail = context.env.RESEND_TO_EMAIL || 'brief@level0labs.com';
-  const fromEmail = context.env.RESEND_FROM_EMAIL || 'L⁰ labs <brief@level0labs.com>';
+  const toEmail = context.env.RESEND_TO_EMAIL || 'brief@level0labs.dev';
+  const fromEmail = context.env.RESEND_FROM_EMAIL || 'L⁰ labs <brief@level0labs.dev>';
 
   const metaLines = [
     tier ? `tier: ${tier}` : '',
@@ -93,7 +93,7 @@ export async function onRequestPost(context: {
       from: fromEmail,
       to: [toEmail],
       subject: `L⁰ briefing // ${sender.toLowerCase()}`,
-      text: `from: ${sender}\nreply via: ${contact}${metaLines ? `\n${metaLines}` : ''}\n\nscope:\n${notes}\n\nsource: https://level0labs.com/#briefing`,
+      text: `from: ${sender}\nreply via: ${contact}${metaLines ? `\n${metaLines}` : ''}\n\nscope:\n${notes}\n\nsource: https://level0labs.dev/#briefing`,
     }),
   });
 

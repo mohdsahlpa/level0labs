@@ -64,7 +64,7 @@ zero layers. pure signal.
 sahl
 principal & founder — L⁰ labs
 zero layers. pure signal.
-level0labs.com
+level0labs.dev
 ```
 
 ### Short WhatsApp Introduction (Local SMB / Manufacturing Decision-Makers)

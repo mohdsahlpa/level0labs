@@ -30,4 +30,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://level0labs.com/sitemap-index.xml
+Sitemap: https://level0labs.dev/sitemap-index.xml

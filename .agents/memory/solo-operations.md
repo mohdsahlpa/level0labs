@@ -26,6 +26,7 @@ updated: 2026-12-11
 
 ## Operational Mechanics
 - **Live Capacity & SLA Truth:** maintained in `ops/CAPACITY.json` (up to 5 concurrent project slots, **48h direct principal response**) and updated via `.\l0.ps1 slots --open N --sla 48`.
-- **Direct Channels:** `brief@level0labs.com`, WhatsApp `+91 9562684814`, GitHub (`mohdsahlpa`), LinkedIn (`mohdsahl`), and `/api/brief` with scope chips & tier pre-selection.
+- **Domains:** `level0labs.dev` (public brand, landing page, dossiers & `brief@level0labs.dev`) + `l0sys.tech` (dedicated infra, DNS resolution, tunnels, staging & IoT endpoints).
+- **Direct Channels:** `brief@level0labs.dev`, WhatsApp `+91 9562684814`, GitHub (`mohdsahlpa`), LinkedIn (`mohdsahl`), and `/api/brief` with scope chips & tier pre-selection.
 - **Proposal Standard:** numbered `brief // L⁰-xxx` Archival Chalk dossiers generated via `.\l0.ps1 brief`.
 - **Discovery & Inbound:** verified `mfg-prospect-intel` regional batches + shared profile links + organic search (SEO/AEO/GEO).

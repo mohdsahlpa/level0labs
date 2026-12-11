@@ -5,11 +5,11 @@
 L⁰ labs is an engineering-led technology lab for custom software, systems & infra, security engineering, websites & online stores, and original lab products. active divisions today: `00 L⁰ engineering` (websites, online stores, custom software, workflow automations, system design, infra management, networking, electronics/iot assistance, offline industrial apps, agency offload) and `01 L⁰ research` (applied ai, local-first wasm/voice engines, on-device security, original lab products). upcoming divisions: `02 L⁰ cybersecurity` and `03 L⁰ intelligence`.
 
 ## primary pages
-- [home monolith](https://level0labs.com/): overview of L⁰ labs, four zero-indexed divisions (`00` L⁰ engineering [active], `01` L⁰ research [active], `02` L⁰ cybersecurity [upcoming], `03` L⁰ intelligence [upcoming]), split services & lab products proof, engagement tiers, faqs, and briefing intake.
-- [field log (client builds & lab products)](https://level0labs.com/field-log): filterable archive separating client builds (`L⁰-002` serahgold.in) and lab products/prototypes (`L⁰-003` sketch2cad, `L⁰-005` phishy, `L⁰-004` local-vox, `L⁰-001` qr traceability) with honest lifecycle labels, live deployment urls, and verifiable github source links.
-- [L⁰ cybersecurity (upcoming division)](https://level0labs.com/security): upcoming division notice for L⁰ cybersecurity.
-- [L⁰ intelligence (upcoming division)](https://level0labs.com/intelligence): upcoming division notice for L⁰ intelligence.
+- [home monolith](https://level0labs.dev/): overview of L⁰ labs, four zero-indexed divisions (`00` L⁰ engineering [active], `01` L⁰ research [active], `02` L⁰ cybersecurity [upcoming], `03` L⁰ intelligence [upcoming]), split services & lab products proof, engagement tiers, faqs, and briefing intake.
+- [field log (client builds & lab products)](https://level0labs.dev/field-log): filterable archive separating client builds (`L⁰-002` serahgold.in) and lab products/prototypes (`L⁰-003` sketch2cad, `L⁰-005` phishy, `L⁰-004` local-vox, `L⁰-001` qr traceability) with honest lifecycle labels, live deployment urls, and verifiable github source links.
+- [L⁰ cybersecurity (upcoming division)](https://level0labs.dev/security): upcoming division notice for L⁰ cybersecurity.
+- [L⁰ intelligence (upcoming division)](https://level0labs.dev/intelligence): upcoming division notice for L⁰ intelligence.
 
 ## optional
-- [complete machine-readable reference](https://level0labs.com/llms-full.txt): full structured overview of divisions, offers, field log records, and faqs.
-- [xml sitemap](https://level0labs.com/sitemap-index.xml): canonical url index across all static routes.
+- [complete machine-readable reference](https://level0labs.dev/llms-full.txt): full structured overview of divisions, offers, field log records, and faqs.
+- [xml sitemap](https://level0labs.dev/sitemap-index.xml): canonical url index across all static routes.

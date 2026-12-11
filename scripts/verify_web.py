@@ -14,22 +14,22 @@ DIST = ROOT / "web" / "dist"
 ROUTES = [
     (
         "index.html",
-        "https://level0labs.com/",
+        "https://level0labs.dev/",
         {"ProfessionalService", "Person", "WebSite", "WebPage", "FAQPage"},
     ),
     (
         "field-log/index.html",
-        "https://level0labs.com/field-log",
+        "https://level0labs.dev/field-log",
         {"ProfessionalService", "CollectionPage", "ItemList", "BreadcrumbList"},
     ),
     (
         "security/index.html",
-        "https://level0labs.com/security",
+        "https://level0labs.dev/security",
         {"ProfessionalService", "WebPage", "BreadcrumbList"},
     ),
     (
         "intelligence/index.html",
-        "https://level0labs.com/intelligence",
+        "https://level0labs.dev/intelligence",
         {"ProfessionalService", "WebPage", "BreadcrumbList"},
     ),
 ]
@@ -213,15 +213,15 @@ def check_geo_and_sitemap(errors: list[str]) -> None:
         if required_id not in llms_full:
             geo_errors.append(f"llms-full.txt missing field log entry: {required_id}")
     for expected_url in (
-        "https://level0labs.com/",
-        "https://level0labs.com/field-log",
+        "https://level0labs.dev/",
+        "https://level0labs.dev/field-log",
     ):
         if expected_url not in sitemap:
             geo_errors.append(f"sitemap-0.xml missing route: {expected_url}")
     for excluded_url in (
-        "https://level0labs.com/security",
-        "https://level0labs.com/intelligence",
-        "https://level0labs.com/404",
+        "https://level0labs.dev/security",
+        "https://level0labs.dev/intelligence",
+        "https://level0labs.dev/404",
     ):
         if excluded_url in sitemap:
             geo_errors.append(

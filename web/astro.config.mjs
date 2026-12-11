@@ -8,7 +8,7 @@ const capacity = JSON.parse(
 );
 
 export default defineConfig({
-  site: 'https://level0labs.com',
+  site: 'https://level0labs.dev',
   trailingSlash: 'never',
   output: 'static',
   compressHTML: true,
