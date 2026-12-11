@@ -58,11 +58,12 @@ This repository is a **single company monolith** designed so major subsystems ca
 
 - `brand/` — Identity spec, messaging, SVG vector marks, visual specimen
 - `tokens/` — Design tokens (`tokens.json`, `tokens.css`) derived from `DESIGN.md`
-- `ops/` — Solo OS, offers, live `CAPACITY.json`, ADRs, Git workflow, client briefs (ignored or private)
+- `ops/` — Solo OS, offers, live `CAPACITY.json` (5 slots max, 48h SLA), ADRs (`ADR-0001`–`ADR-0005`), Git workflow, client briefs (gitignored)
 - `templates/` — Reusable proposal dossiers, verification ledgers, field log schemas
-- `web/` — Astro + Cloudflare Pages site blueprint & source (separable)
+- `web/` — Astro 5 + Tailwind v4 + `pnpm 12` + Cloudflare Pages site & `/api/brief` function (separable)
 - `lab/` — Standalone browser-local WASM / engineering instruments (separable)
-- `scripts/` — Deterministic QA (`verify_monolith.py`) and operational CLIs (`new_brief.py`)
+- `scripts/` — Deterministic QA (`verify_monolith.py`, `verify_web.py`) and operational CLIs (`new_brief.py`, `set_capacity.py`, `generate_og.py`)
+- Root automation — `l0.ps1` (Windows PowerShell runner), `justfile`, `lefthook.yml` (local git hooks), and `.github/workflows/verify.yml` (CI)
 
 **Rule:** Keep `web/` and `lab/` decoupled from `ops/` private client files. Never commit client credentials, private keys, or unredacted sensitive client data.
 
@@ -70,11 +71,12 @@ This repository is a **single company monolith** designed so major subsystems ca
 
 ## 05 / Verification Gate
 
-Before committing changes to brand tokens, capacity config, SVGs, or `web/`, run:
+Before committing changes to brand tokens, capacity config, SVGs, scripts, or `web/`, run the unified gate from the monolith root:
 
 ```powershell
-python scripts/verify_monolith.py
-python scripts/verify_web.py
+.\l0.ps1 check
 ```
 
-All checks (YAML schema, token resolution, WCAG 2.2 AA contrast audit, SVG validity, JSON schemas) must pass with exit code `0`.
+(Or manually: `pnpm --dir web run lint`, `uvx ruff check scripts`, `pnpm --dir web run build`, `python scripts/verify_monolith.py`, `python scripts/verify_web.py`.)
+
+Lefthook automatically enforces `biome`, `ruff`, and `verify_monolith.py` on `pre-commit`, and `pnpm --dir web run build && python scripts/verify_web.py` on `pre-push`. All checks must pass with exit code `0`.

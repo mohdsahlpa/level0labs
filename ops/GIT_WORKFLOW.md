@@ -13,9 +13,14 @@ While L⁰ Labs is solo-led, a **single company monolith** beats 8 scattered hal
 
 ---
 
-## 01 / Branching & Commit Rules
+## 01 / Branching, Hooks & Commit Rules
 
-- **`main`:** Always verified, clean, and deployable. Never commit directly without passing `python scripts/verify_monolith.py`.
+- **`main`:** Always verified, clean, and deployable. Run `.\l0.ps1 check` (or `just check`) before shipping significant changes.
+- **Automated Local Git Hooks (`lefthook.yml`):**
+  - `pre-commit` (parallel, ~500ms): runs `Biome` (`pnpm --dir web run lint`), `Ruff` (`uvx ruff check scripts`), and `python scripts/verify_monolith.py`.
+  - `pre-push`: runs `pnpm --dir web run build && python scripts/verify_web.py`.
+  - Re-sync hooks on a fresh clone with `.\l0.ps1 hooks` (`pnpm --dir web exec lefthook install`).
+- **Automated CI Gate (`.github/workflows/verify.yml`):** Runs `pnpm install --frozen-lockfile`, `Biome`, `Ruff`, `astro check && astro build`, `verify_monolith.py`, and `verify_web.py` on every push and pull request targeting `main`.
 - **Feature Branches:** Use short-lived branches for significant work:
   - `brand/<slug>` — identity, SVGs, messaging changes
   - `web/<slug>` — Astro site builds, pages, components
@@ -23,10 +28,10 @@ While L⁰ Labs is solo-led, a **single company monolith** beats 8 scattered hal
   - `ops/<slug>` — offers, templates, scripts, ADRs
 - **Conventional Commits (Mandatory):**
   ```text
-  feat(web): scaffold Astro monolith homepage with inspect toggle
+  feat(web): integrate serahgold.in live proof into field log
   fix(tokens): raise chalk oxide contrast to WCAG AA 5.2:1
-  docs(ops): add ADR-0002 pricing tier revisions
-  chore(capacity): mark Q4 build slot 2 reserved
+  docs(ops): add ADR-0005 pnpm and solo dev automation workflow
+  chore(capacity): update open project slots to 2 of 5
   ```
 
 ---

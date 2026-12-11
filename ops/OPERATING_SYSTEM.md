@@ -15,18 +15,19 @@
 - **Inbound (High-Signal Mystique):** Publish **1 deep technical Field Note per month** (architecture teardown, industrial UX study, security baseline breakdown, or browser-local WASM tool release). Skip daily social media churn.
 
 ### Stage 01 — Briefing & Diagnostic (Filter Fast)
-- Every qualified lead enters via one door: **`initiate a briefing`** (`/#briefing` 3-field underline intake or direct email `brief@level0labs.com`).
+- Every qualified lead enters via one door: **`initiate a briefing`** (`/#briefing` with optional tier pre-selection, clickable scope chips, direct `/api/brief` delivery, WhatsApp `+91 9562684814`, or `brief@level0labs.com` with one-click copy).
+- **Principal SLA:** Direct reply from `sahl` within **48 hours** (managed via `ops/CAPACITY.json`).
 - Generate a numbered Archival Chalk proposal in under 15 minutes using:
   ```powershell
-  python scripts/new_brief.py --client "acme forgings" --discipline 00 --scope "custom order automation system"
+  .\l0.ps1 brief --client "acme forgings" --discipline 00 --scope "custom order automation system"
   ```
 - Export `brief.html` to PDF (`Ctrl+P` → Save as PDF) and send as `brief // L⁰-xxx`.
 - **Rule:** Never build custom software for free during pre-sales. If discovery requires real technical investigation, sell **`L⁰ / diagnostic`** first.
 
 ### Stage 02 — Fixed-Scope Build (Zero Scope Creep)
-- Cap concurrent projects strictly via `ops/CAPACITY.json` (max: **5 active project slots**, tracked live on the site).
+- Cap concurrent projects strictly via `ops/CAPACITY.json` (max: **5 active project slots**, tracked live on the site and updated via `.\l0.ps1 slots --open N`).
 - Enforce written **In-Scope / Out-of-Scope** boundaries before writing line one of code.
-- Default to **zero-ops architectures** (Astro + Cloudflare Pages for web; offline-first SQLite for field apps) so completed builds do not create 2 AM server maintenance debt.
+- Default to **zero-ops architectures** (Astro + `pnpm` + Cloudflare Pages for web; offline-first SQLite for field apps) so completed builds do not create 2 AM server maintenance debt.
 
 ### Stage 03 — Verification Handoff (Client-Owned Proof)
 - Close every project by filling out `templates/verification-ledger.md` and exporting it alongside final credentials/repo access.
@@ -35,7 +36,7 @@
 
 ### Stage 04 — Field Log Compounding
 - Extract an anonymized (or permissioned) technical summary using `templates/field-log-entry.md`.
-- Add it to the public **Field Log** with its accurate status (`[DEPLOYED]`, `[FIELD PROTOTYPE]`, `[INTERNAL R&D]`).
+- Add it to the public **Field Log** (`web/src/data/site.ts`, plus `web/public/llms.txt` and `llms-full.txt`) with its accurate lowercase status (`[deployed]`, `[field prototype]`, `[prototype]`, `[internal r&d]`) and verifiable `liveUrl` / `repoUrl`.
 - Every completed project automatically lowers acquisition friction for the next client.
 
 ---
@@ -45,5 +46,5 @@
 | Block | Focus | Target Allocation |
 | :--- | :--- | :--- |
 | **Mon – Thu (Deep Core)** | Active client `L⁰ / build` & `L⁰ / diagnostic` execution | ~70% |
-| **Friday AM (Pipeline & Ops)** | Run 1 `mfg-prospect-intel` outreach wave, send `brief // L⁰-xxx` dossiers, update `ops/CAPACITY.json`, commit monolith changes | ~15% |
+| **Friday AM (Pipeline & Ops)** | Run 1 `mfg-prospect-intel` outreach wave, send `brief // L⁰-xxx` dossiers, update slots (`.\l0.ps1 slots --open N`), run `.\l0.ps1 check`, commit monolith changes | ~15% |
 | **Friday PM / Weekend Lab** | `01 / L⁰ research` original product IP, local-first prototypes, or monthly Field Note | ~15% |

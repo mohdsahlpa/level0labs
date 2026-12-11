@@ -1,16 +1,23 @@
 ---
 type: project
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Solo Operations & Commercial System
 
 ## Four Zero-Indexed Divisions (Services + Products Lab)
 - `00 / L⁰ engineering` (`active`): client services & systems delivery — websites, landing pages, online stores (Shopify/custom), custom software, AI-assisted workflow automations, offline industrial apps (Android/SQLite/QR/thermal), CAD plugins, fixed-scope agency offload.
-- `01 / L⁰ research` (`active`): applied AI, browser-local WASM/OPFS engines, local ONNX voice agents, experimental systems, original lab product & IP development.
+- `01 / L⁰ research` (`active`): applied AI, browser-local WASM/OPFS engines, local voice microservices (`local-vox`), on-device mobile security (`phishy`), original lab product & IP development.
 - `02 / L⁰ cybersecurity` (`upcoming division`): minimal placeholder at `/security` until formally activated.
 - `03 / L⁰ intelligence` (`upcoming division`): minimal placeholder at `/intelligence` until formally activated.
+
+## Current Verifiable Field Log Proofs (5 Records)
+- `L⁰-002` — `serah gold` (`client build`, `[deployed]`): live bullion commerce & bilingual conversion site (`https://serahgold.in/`).
+- `L⁰-003` — `sketch2cad (s2c)` (`lab product`, `[prototype]`): C# AutoCAD `.NET` plugin + Python rule-engine backend (`https://github.com/mohdsahlpa/s2c`).
+- `L⁰-005` — `phishy` (`lab product`, `[prototype]`): Kotlin Android on-device `VpnService` phishing & adware filter (`https://github.com/mohdsahlpa/phishy`).
+- `L⁰-004` — `local-vox` (`lab product`, `[internal r&d]`): Dockerized 4-service local voice-AI pipeline (`https://github.com/mohdsahlpa/voice-agent`).
+- `L⁰-001` — `offline-first steel forging qr traceability` (`lab product`, `[field prototype]`): Flutter + SQLite + Crockford-32 QR + thermal print pilot.
 
 ## Productized Offer Ladder
 1. **L⁰ / diagnostic** (3–5 days, fixed fee): measured audit & archival brief (`brief // L⁰-xxx`) with concrete findings and architecture plan.
@@ -18,6 +25,7 @@ updated: 2026-12-09
 3. **L⁰ / retainer** (monthly, capped at 2–3 active clients): ongoing principal engineering and automation partner.
 
 ## Operational Mechanics
-- **Live Capacity Truth:** maintained in `ops/CAPACITY.json`.
-- **Proposal Standard:** numbered `brief // L⁰-xxx` Archival Chalk dossiers generated via `python scripts/new_brief.py`.
+- **Live Capacity & SLA Truth:** maintained in `ops/CAPACITY.json` (up to 5 concurrent project slots, **48h direct principal response**) and updated via `.\l0.ps1 slots --open N --sla 48`.
+- **Direct Channels:** `brief@level0labs.com`, WhatsApp `+91 9562684814`, GitHub (`mohdsahlpa`), LinkedIn (`mohdsahl`), and `/api/brief` with scope chips & tier pre-selection.
+- **Proposal Standard:** numbered `brief // L⁰-xxx` Archival Chalk dossiers generated via `.\l0.ps1 brief`.
 - **Discovery & Inbound:** verified `mfg-prospect-intel` regional batches + shared profile links + organic search (SEO/AEO/GEO).
