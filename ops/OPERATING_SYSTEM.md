@@ -15,7 +15,7 @@
 - **Inbound (High-Signal Mystique):** Publish **1 deep technical Field Note per month** (architecture teardown, industrial UX study, security baseline breakdown, or browser-local WASM tool release). Skip daily social media churn.
 
 ### Stage 01 — Briefing & Diagnostic (Filter Fast)
-- Every qualified lead enters via one door: **`initiate a briefing`** (`https://level0labs.dev/#briefing` with optional tier pre-selection, clickable scope chips, direct `/api/brief` delivery, WhatsApp `+91 9562684814`, or `brief@level0labs.dev` with one-click copy).
+- Every qualified lead enters via one door: **`initiate a briefing`** (`https://level0labs.dev/#briefing` with optional tier pre-selection, clickable scope chips, direct `/api/brief` delivery, WhatsApp `+91 9562684814`, or `sahl@level0labs.dev` with one-click copy).
 - **Principal SLA:** Direct reply from `sahl` within **48 hours** (managed via `ops/CAPACITY.json`).
 - Generate a numbered Archival Chalk proposal in under 15 minutes using:
   ```powershell

@@ -38,7 +38,7 @@ Following ADR-0004 (four canonical divisions, Services + Products model, raised-
 - Standardized principal SLA to **48 hours** (`direct to principal · 48h response`, `ops/CAPACITY.json`).
 - Made `00 index` ⇄ `04 about` nav active state hash-aware, click-intercepted on `/`, zero-flash across View Transitions, and scroll-synced.
 - Wired verifiable live & GitHub proofs into `FIELD_LOG`: `L⁰-002` (`https://serahgold.in/`), `L⁰-003` (`s2c`), `L⁰-005` (`phishy`), and `L⁰-004` (`local-vox` / `voice-agent`), featuring `L⁰-002`, `L⁰-003`, and `L⁰-004` on `/`.
-- Adopted a **dual-domain architecture**: **`level0labs.dev`** (HSTS-preloaded public brand, Cloudflare Pages site, SEO/GEO canonicals, and `brief@level0labs.dev`) cleanly isolated from **`l0sys.tech`** (infrastructure management, DNS resolution, WireGuard/Cloudflare tunnels, staging previews, and embedded/IoT endpoints).
+- Adopted a **dual-domain architecture**: **`level0labs.dev`** (HSTS-preloaded public brand, Cloudflare Pages site, SEO/GEO canonicals, and `sahl@level0labs.dev`) cleanly isolated from **`l0sys.tech`** (infrastructure management, DNS resolution, WireGuard/Cloudflare tunnels, staging previews, and embedded/IoT endpoints).
 
 ---
 

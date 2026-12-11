@@ -39,11 +39,11 @@ Run `.\l0.ps1 check` from the monolith root (automatically enforced by Lefthook 
 - **Wrangler config:** `wrangler.jsonc` (`compatibility_date: 2026-12-07`, `pages_build_output_dir: ./dist`)
 - **Edge headers:** Applied from `public/_headers` (strict `CSP`, `HSTS`, `COOP`, `CORP`, immutable `/_astro/*` caching, and `X-L0-Signal` headers).
 - **Production domains:**
-  - **Public brand, site & email:** `https://level0labs.dev` (`brief@level0labs.dev`, HSTS-preloaded)
+  - **Public brand, site & email:** `https://level0labs.dev` (`sahl@level0labs.dev`, HSTS-preloaded)
   - **Infra, DNS, staging & IoT:** `l0sys.tech` (isolated operational/resolution domain for tunnels, previews, networking & hardware endpoints)
 - **Briefing intake function (`functions/api/brief.ts`):**
   - Accepts `sender`, `contact`, `notes`, optional `tier`, optional `scopes[]`, and a hidden honeypot field.
-  - Optional environment secrets in Cloudflare Pages: `RESEND_API_KEY` (required for direct email delivery), plus optional `RESEND_TO_EMAIL` (defaults to `brief@level0labs.dev`) and `RESEND_FROM_EMAIL`.
+  - Optional environment secrets in Cloudflare Pages: `RESEND_API_KEY` (required for direct email delivery), plus optional `RESEND_TO_EMAIL` (defaults to `sahl@level0labs.dev`) and `RESEND_FROM_EMAIL`.
   - If `RESEND_API_KEY` is unset (or running locally without secrets), `#briefing` gracefully surfaces pre-filled direct WhatsApp (`+91 9562684814`) and `mailto:` links carrying the selected tier and scope tags so zero inquiries are lost.
 
 ## Updating Live Capacity, Proofs & Contact

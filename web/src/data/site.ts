@@ -6,7 +6,7 @@ export const SITE = {
   name: 'L⁰ labs',
   legalName: 'level0 labs',
   url: 'https://level0labs.dev',
-  email: 'brief@level0labs.dev',
+  email: 'sahl@level0labs.dev',
   whatsapp: {
     display: '+91 9562684814',
     e164: '+91-9562684814',

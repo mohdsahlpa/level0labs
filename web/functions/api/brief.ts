@@ -73,8 +73,8 @@ export async function onRequestPost(context: {
     return respond({ ok: false, fallback: true, reason: 'mail_provider_not_configured' }, 503);
   }
 
-  const toEmail = context.env.RESEND_TO_EMAIL || 'brief@level0labs.dev';
-  const fromEmail = context.env.RESEND_FROM_EMAIL || 'L⁰ labs <brief@level0labs.dev>';
+  const toEmail = context.env.RESEND_TO_EMAIL || 'sahl@level0labs.dev';
+  const fromEmail = context.env.RESEND_FROM_EMAIL || 'L⁰ labs <sahl@level0labs.dev>';
 
   const metaLines = [
     tier ? `tier: ${tier}` : '',
