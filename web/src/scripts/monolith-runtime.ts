@@ -74,7 +74,8 @@ function bindGlobalListeners(): void {
       if (briefModal && !briefModal.hidden) flipBriefPolarity();
       else washPolarity();
     } else if (e.key === 'Escape') {
-      if (mobileDrawer?.getAttribute('data-state') === 'open') setMobileMenu(false, true, toggleScrollLock);
+      if (mobileDrawer?.getAttribute('data-state') === 'open')
+        setMobileMenu(false, true, toggleScrollLock);
       else if (cmdModal && !cmdModal.hidden) setCmdOpen(false);
       else if (briefModal && !briefModal.hidden) setBriefOpen(false);
     }

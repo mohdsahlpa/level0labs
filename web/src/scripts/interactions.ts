@@ -36,8 +36,12 @@ export function cleanupInteractions(handles: PageHandles): void {
   if (handles.rafId) cancelAnimationFrame(handles.rafId);
   if (handles.crosshairRafId) cancelAnimationFrame(handles.crosshairRafId);
   handles.resizeObserver?.disconnect();
-  handles.observers.forEach((io) => io.disconnect());
-  handles.timers.forEach((id) => window.clearInterval(id));
+  handles.observers.forEach((io) => {
+    io.disconnect();
+  });
+  handles.timers.forEach((id) => {
+    window.clearInterval(id);
+  });
   handles.lenis?.destroy();
   handles.rafId = 0;
   handles.crosshairRafId = 0;
@@ -47,7 +51,11 @@ export function cleanupInteractions(handles: PageHandles): void {
   handles.lenis = null;
 }
 
-export function initSmoothScroll(handles: PageHandles, reducedMotion: boolean, isCoarse: boolean): void {
+export function initSmoothScroll(
+  handles: PageHandles,
+  reducedMotion: boolean,
+  isCoarse: boolean
+): void {
   if (reducedMotion || isCoarse) return;
 
   const parallaxEl = document.querySelector<HTMLElement>('[data-parallax-img]');
@@ -108,7 +116,9 @@ export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean):
     });
     handles.observers.push(io);
   } else {
-    revealNodes.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+    revealNodes.forEach((el) => {
+      el.setAttribute('data-reveal', 'visible');
+    });
   }
 
   const sections = document.querySelectorAll<HTMLElement>('[data-depth-index]');
@@ -129,7 +139,9 @@ export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean):
     },
     { rootMargin: '-35% 0px -55% 0px' }
   );
-  sections.forEach((sec) => railIo.observe(sec));
+  sections.forEach((sec) => {
+    railIo.observe(sec);
+  });
   handles.observers.push(railIo);
 }
 
@@ -220,11 +232,15 @@ export function initDisciplinesAndDecode(handles: PageHandles, reducedMotion: bo
     handles.timers.add(tid);
   };
 
-  const disciplineTriggers = document.querySelectorAll<HTMLButtonElement>('[data-discipline-trigger]');
+  const disciplineTriggers = document.querySelectorAll<HTMLButtonElement>(
+    '[data-discipline-trigger]'
+  );
   disciplineTriggers.forEach((btn) => {
     btn.addEventListener('click', () => {
       const expanded = btn.getAttribute('aria-expanded') === 'true';
-      disciplineTriggers.forEach((other) => setAccordionState(other, other === btn ? !expanded : false));
+      disciplineTriggers.forEach((other) => {
+        setAccordionState(other, other === btn ? !expanded : false);
+      });
       scheduleLayoutSync();
     });
   });
@@ -444,7 +460,12 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
     const checks: Array<[string, string]> = [
       ['sender', sender ? '' : 'enter your name & organization.'],
       ['contact', contact ? '' : 'enter an email or whatsapp number.'],
-      ['notes', notes.length >= MIN_NOTES_LENGTH ? '' : `share a short note (${MIN_NOTES_LENGTH}+ characters).`],
+      [
+        'notes',
+        notes.length >= MIN_NOTES_LENGTH
+          ? ''
+          : `share a short note (${MIN_NOTES_LENGTH}+ characters).`,
+      ],
     ];
 
     let firstInvalid: HTMLElement | null = null;

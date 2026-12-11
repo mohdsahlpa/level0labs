@@ -65,7 +65,9 @@ export function setCmdOpen(open: boolean): void {
       input.focus();
     }
     if (output) output.hidden = true;
-    actions.forEach((btn) => (btn.hidden = false));
+    actions.forEach((btn) => {
+      btn.hidden = false;
+    });
   } else {
     modal.hidden = true;
     setBackgroundInert(false);
@@ -74,7 +76,11 @@ export function setCmdOpen(open: boolean): void {
   }
 }
 
-export function setMobileMenu(open: boolean, restoreFocus = false, onScrollLock?: (locked: boolean) => void): void {
+export function setMobileMenu(
+  open: boolean,
+  restoreFocus = false,
+  onScrollLock?: (locked: boolean) => void
+): void {
   const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
   const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
   if (!toggle || !drawer) return;
@@ -148,10 +154,12 @@ function bindCommandPalette(): void {
   const output = document.querySelector<HTMLElement>('[data-cmd-output]');
   const actions = Array.from(document.querySelectorAll<HTMLElement>('[data-cmd-action]'));
 
-  document.querySelectorAll<HTMLButtonElement>('[data-cmd-open]').forEach((btn) =>
-    btn.addEventListener('click', () => setCmdOpen(true))
-  );
-  document.querySelector<HTMLButtonElement>('[data-cmd-close]')?.addEventListener('click', () => setCmdOpen(false));
+  document.querySelectorAll<HTMLButtonElement>('[data-cmd-open]').forEach((btn) => {
+    btn.addEventListener('click', () => setCmdOpen(true));
+  });
+  document
+    .querySelector<HTMLButtonElement>('[data-cmd-close]')
+    ?.addEventListener('click', () => setCmdOpen(false));
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) setCmdOpen(false);
   });
@@ -181,26 +189,32 @@ function bindCommandPalette(): void {
     }
   });
 
-  actions.forEach((btn) =>
-    btn.addEventListener('click', () => executeCommand(btn.getAttribute('data-cmd-action') || '', output))
-  );
+  actions.forEach((btn) => {
+    btn.addEventListener('click', () =>
+      executeCommand(btn.getAttribute('data-cmd-action') || '', output)
+    );
+  });
 }
 
 export function initOverlays(onScrollLock?: (locked: boolean) => void): void {
-  document.querySelectorAll<HTMLButtonElement>('[data-polarity-wash]').forEach((btn) =>
+  document.querySelectorAll<HTMLButtonElement>('[data-polarity-wash]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const rect = btn.getBoundingClientRect();
       const ox = e.clientX > 0 ? e.clientX : rect.left + rect.width / 2;
       const oy = e.clientY > 0 ? e.clientY : rect.top + rect.height / 2;
       washPolarity(ox, oy);
-    })
-  );
+    });
+  });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-brief-open]').forEach((btn) =>
-    btn.addEventListener('click', () => setBriefOpen(true))
-  );
-  document.querySelector<HTMLButtonElement>('[data-brief-close]')?.addEventListener('click', () => setBriefOpen(false));
-  document.querySelector<HTMLButtonElement>('[data-polarity-toggle]')?.addEventListener('click', flipBriefPolarity);
+  document.querySelectorAll<HTMLButtonElement>('[data-brief-open]').forEach((btn) => {
+    btn.addEventListener('click', () => setBriefOpen(true));
+  });
+  document
+    .querySelector<HTMLButtonElement>('[data-brief-close]')
+    ?.addEventListener('click', () => setBriefOpen(false));
+  document
+    .querySelector<HTMLButtonElement>('[data-polarity-toggle]')
+    ?.addEventListener('click', flipBriefPolarity);
   const briefModal = document.querySelector<HTMLElement>('[data-brief-modal]');
   briefModal?.addEventListener('click', (e) => {
     if (e.target === briefModal) setBriefOpen(false);

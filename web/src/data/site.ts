@@ -133,7 +133,8 @@ export const FIELD_LOG: FieldLogItem[] = [
       'conversion-focused bullion and pledged-gold web storefront combining instant rate calculators, bilingual en/malayalam clarity, and structured whatsapp rate-locks.',
     constraints:
       'sub-second mobile load for showroom and social traffic, transparent tabular pricing, and cloudflare edge seo/geo/aeo.',
-    verification: 'live production deployment at serahgold.in with verified mobile calculator rendering, edge headers, and whatsapp conversion flow.',
+    verification:
+      'live production deployment at serahgold.in with verified mobile calculator rendering, edge headers, and whatsapp conversion flow.',
     stack: ['cloudflare pages', 'live rate calculators', 'seo / geo / aeo', 'whatsapp funnel'],
     liveUrl: 'https://serahgold.in/',
   },
@@ -148,7 +149,8 @@ export const FIELD_LOG: FieldLogItem[] = [
       'native c# autocad .net plugin and python rule-engine backend reading closed plot-boundary polylines and generating editable room layouts inside autocad via an installable .bundle.',
     constraints:
       'multi-targeted across .net 8 and .net framework 4.8 with native palette ui hosting and deterministic rule-engine layout validation.',
-    verification: 'public source repository with native autocad plugin commands, geometry models, palette host, and python api backend.',
+    verification:
+      'public source repository with native autocad plugin commands, geometry models, palette host, and python api backend.',
     stack: ['c#', '.net 8 / net48', 'autocad .net api', 'python api', 'rule engine'],
     repoUrl: 'https://github.com/mohdsahlpa/s2c',
   },
@@ -163,7 +165,8 @@ export const FIELD_LOG: FieldLogItem[] = [
       'native kotlin android application using a local vpnservice tunnel with an on-device domain blocklist and heuristic classifier to drop phishing domains and adware locally.',
     constraints:
       'strict on-device packet and domain inspection so user traffic is filtered locally without forwarding through external third-party vpn servers.',
-    verification: 'public kotlin source implementing android vpnservice, local domain blocklist, heuristic domain classifier, and jetpack compose ui.',
+    verification:
+      'public kotlin source implementing android vpnservice, local domain blocklist, heuristic domain classifier, and jetpack compose ui.',
     stack: ['kotlin', 'android vpnservice', 'jetpack compose', 'local domain classifier'],
     repoUrl: 'https://github.com/mohdsahlpa/phishy',
   },
@@ -178,7 +181,8 @@ export const FIELD_LOG: FieldLogItem[] = [
       'dockerized four-service voice inference pipeline (fastapi gateway, stt wrapper, local ollama llm service, and tts engine) coordinated through redis job state and websockets.',
     constraints:
       'full local execution over docker compose and local ollama so voice audio and prompts stay inside private hardware with zero third-party api lock-in.',
-    verification: 'public multi-container repository with shared pydantic schemas, redis orchestration, websocket client test harness, and swappable whisper/piper engines.',
+    verification:
+      'public multi-container repository with shared pydantic schemas, redis orchestration, websocket client test harness, and swappable whisper/piper engines.',
     stack: ['python', 'fastapi', 'docker compose', 'redis', 'ollama', 'websockets'],
     repoUrl: 'https://github.com/mohdsahlpa/voice-agent',
   },
@@ -193,7 +197,8 @@ export const FIELD_LOG: FieldLogItem[] = [
       'offline android material tracking and 2x2-inch thermal label pipeline built for spotty factory wi-fi and gloved operators.',
     constraints:
       'zero cloud dependency on shop floor, 56dp high-contrast dark ui targets, and unambiguous crockford base32 serial tags.',
-    verification: 'tested live qr scan legibility, offline sqlite persistence, and direct tsc/zebra thermal print output.',
+    verification:
+      'tested live qr scan legibility, offline sqlite persistence, and direct tsc/zebra thermal print output.',
     stack: ['flutter', 'sqlite', 'crockford-32 qr', 'tsc / zebra print'],
   },
 ];

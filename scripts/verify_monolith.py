@@ -159,7 +159,7 @@ def check_inventory(errors: list[str]) -> None:
 def check_design_md(errors: list[str]) -> dict[str, str]:
     try:
         sections, refs, headings = parse_design_md(ROOT / "DESIGN.md")
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         errors.append(f"DESIGN.md parse failure: {exc}")
         return {}
 
@@ -210,7 +210,7 @@ def check_json_files(errors: list[str]) -> None:
                     errors.append(f"ops/CAPACITY.json missing fields: {missing_fields}")
                     continue
             print(f"[PASS] json valid: {rel}")
-        except Exception as exc:
+        except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"invalid json in {rel}: {exc}")
 
 
@@ -221,7 +221,7 @@ def check_svgs(errors: list[str]) -> None:
         try:
             ET.parse(svg)
             ok += 1
-        except Exception as exc:
+        except (OSError, ET.ParseError) as exc:
             errors.append(f"invalid svg xml in {svg.name}: {exc}")
     if ok == len(svg_files) and ok > 0:
         print(f"[PASS] svg vector integrity ({ok}/{len(svg_files)} valid xml)")

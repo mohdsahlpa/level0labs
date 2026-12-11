@@ -1,0 +1,52 @@
+name: verify-monolith
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: lint, build & QA gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install web dependencies
+        run: pnpm --dir web install --frozen-lockfile
+
+      - name: Lint TypeScript, JSON & Python
+        run: |
+          pnpm --dir web run lint
+          uvx ruff check scripts
+
+      - name: Typecheck & build 4-route Astro site
+        run: pnpm --dir web run build
+
+      - name: Run monolith & web QA gates
+        run: |
+          python scripts/verify_monolith.py
+          python scripts/verify_web.py

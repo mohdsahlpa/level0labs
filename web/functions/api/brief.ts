@@ -38,19 +38,34 @@ export async function onRequestPost(context: {
     return respond({ ok: true });
   }
 
-  const sender = String(payload.sender || '').trim().slice(0, 140);
-  const contact = String(payload.contact || '').trim().slice(0, 160);
-  const notes = String(payload.notes || '').trim().slice(0, 4000);
-  const tier = String(payload.tier || '').trim().slice(0, 60);
+  const sender = String(payload.sender || '')
+    .trim()
+    .slice(0, 140);
+  const contact = String(payload.contact || '')
+    .trim()
+    .slice(0, 160);
+  const notes = String(payload.notes || '')
+    .trim()
+    .slice(0, 4000);
+  const tier = String(payload.tier || '')
+    .trim()
+    .slice(0, 60);
   const scopes = Array.isArray(payload.scopes)
     ? payload.scopes
-        .map((s) => String(s || '').trim().slice(0, 40))
+        .map((s) =>
+          String(s || '')
+            .trim()
+            .slice(0, 40)
+        )
         .filter(Boolean)
         .slice(0, 6)
     : [];
 
   if (!sender || !contact || notes.length < 10) {
-    return respond({ ok: false, error: 'complete all required fields (10+ characters in scope)' }, 400);
+    return respond(
+      { ok: false, error: 'complete all required fields (10+ characters in scope)' },
+      400
+    );
   }
 
   const apiKey = context.env.RESEND_API_KEY;

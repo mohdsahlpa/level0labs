@@ -73,7 +73,7 @@ def audit_route(rel_path: str, expected_canon: str, needed_types: set[str], erro
     unescaped_html = html_lib.unescape(raw_html)
     size_kb = len(raw_html.encode("utf-8")) / 1024.0
 
-    title_m = re.search(r"<title>(.*?)</title>", raw_html, re.S)
+    title_m = re.search(r"<title>(.*?)</title>", raw_html, re.DOTALL)
     desc_m = re.search(r'<meta\s+name="description"\s+content="([^"]+)"', raw_html)
     canon_m = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', raw_html)
     og_m = re.search(r'<meta\s+property="og:image"\s+content="([^"]+)"', raw_html)
@@ -87,7 +87,7 @@ def audit_route(rel_path: str, expected_canon: str, needed_types: set[str], erro
     if not og_m or not og_m.group(1).endswith("/og-image.png"):
         route_errors.append(f"[{rel_path}] missing PNG og:image")
 
-    ld_blocks = re.findall(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>', raw_html, re.S)
+    ld_blocks = re.findall(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>', raw_html, re.DOTALL)
     if not ld_blocks:
         route_errors.append(f"[{rel_path}] missing JSON-LD block")
     else:
@@ -115,23 +115,23 @@ def audit_route(rel_path: str, expected_canon: str, needed_types: set[str], erro
     if leaked:
         route_errors.append(f"[{rel_path}] external tracker/font URLs leaked: {leaked}")
 
-    if re.search(r"\son(?:click|change|input|submit|keydown)\s*=", raw_html, re.I):
+    if re.search(r"\son(?:click|change|input|submit|keydown)\s*=", raw_html, re.IGNORECASE):
         route_errors.append(f"[{rel_path}] inline JS event handler violates script-src 'self'")
-    if re.search(r'href\s*=\s*"javascript:', raw_html, re.I):
+    if re.search(r'href\s*=\s*"javascript:', raw_html, re.IGNORECASE):
         route_errors.append(f"[{rel_path}] javascript: URI detected")
 
-    inline_scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", raw_html, re.S | re.I)
+    inline_scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", raw_html, re.DOTALL | re.IGNORECASE)
     for attrs, body in inline_scripts:
         is_ld = 'application/ld+json' in attrs
-        has_src = bool(re.search(r"\bsrc=", attrs, re.I))
+        has_src = bool(re.search(r"\bsrc=", attrs, re.IGNORECASE))
         if not is_ld and not has_src and body.strip():
             route_errors.append(f"[{rel_path}] unexpected inline executable <script> tag")
 
-    if len(re.findall(r"<h1[\s>]", raw_html, re.I)) != 1:
+    if len(re.findall(r"<h1[\s>]", raw_html, re.IGNORECASE)) != 1:
         route_errors.append(f"[{rel_path}] expected exactly 1 <h1>")
     if 'class="skip-link"' not in raw_html or '<main id="main"' not in raw_html:
         route_errors.append(f"[{rel_path}] missing skip-link or <main id=\"main\">")
-    imgs = re.findall(r"<img\b[^>]*>", raw_html, re.I)
+    imgs = re.findall(r"<img\b[^>]*>", raw_html, re.IGNORECASE)
     if any(not re.search(r'\balt="[^"]+"', im) for im in imgs):
         route_errors.append(f"[{rel_path}] image missing descriptive alt text")
 

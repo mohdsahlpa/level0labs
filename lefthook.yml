@@ -1,0 +1,17 @@
+# L⁰ labs — automated local git quality gates
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "web/**/*.{ts,mjs,json,jsonc}"
+      run: pnpm --dir web run lint
+    ruff:
+      glob: "scripts/**/*.py"
+      run: uvx ruff check scripts
+    monolith-qa:
+      run: python scripts/verify_monolith.py
+
+pre-push:
+  commands:
+    web-build-and-qa:
+      run: pnpm --dir web run build && python scripts/verify_web.py

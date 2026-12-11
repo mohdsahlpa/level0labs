@@ -54,16 +54,21 @@ level0labs/
 
 ## 01 / core commands
 
-### Verify Monolith & Built 4-Route Site
+Use the zero-dependency PowerShell runner (`.\l0.ps1`) on Windows — or `just` (`justfile`) on any OS:
+
 ```powershell
-pnpm --dir web run build
-python scripts/verify_monolith.py
-python scripts/verify_web.py
+.\l0.ps1 dev                 # Astro dev server on http://localhost:4321
+.\l0.ps1 check               # Biome + Ruff + astro check/build + verify_monolith + verify_web
+.\l0.ps1 edge                # Build + local Cloudflare Pages runtime (tests /api/brief & _headers)
+.\l0.ps1 format              # Auto-format TS/JSON (Biome) & Python (Ruff)
+.\l0.ps1 slots --open 2      # Update ops/CAPACITY.json slots/SLA/quarter cleanly
+.\l0.ps1 og                  # Regenerate og-image.png & icons via uv
+.\l0.ps1 hooks               # Sync Lefthook pre-commit & pre-push git hooks
 ```
 
 ### Generate a Numbered Archival Client Brief (`brief // L⁰-xxx`)
 ```powershell
-python scripts/new_brief.py --client "acme forgings" --discipline 00 --scope "custom order automation system" --tier "L⁰ / build" --timeline "2–3 weeks"
+.\l0.ps1 brief --client "acme forgings" --discipline 00 --scope "custom order automation system" --tier "L⁰ / build" --timeline "2–3 weeks"
 ```
 Open the generated `ops/briefs/L0-001-acme-forgings/brief.html` in a browser and press `Ctrl+P` → **Save as PDF**.
 

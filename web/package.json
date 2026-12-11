@@ -13,6 +13,10 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "preview:edge": "wrangler pages dev ./dist --port 8788",
+    "deploy:pages": "wrangler pages deploy ./dist",
+    "lint": "biome check src/scripts src/data functions astro.config.mjs package.json tsconfig.json biome.json wrangler.jsonc",
+    "format": "biome check --write src/scripts src/data functions astro.config.mjs package.json tsconfig.json biome.json wrangler.jsonc",
     "astro": "astro"
   },
   "dependencies": {
@@ -27,6 +31,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.8.0"
+    "@biomejs/biome": "^2.6.10",
+    "lefthook": "^2.3.2",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.172.1"
   }
 }

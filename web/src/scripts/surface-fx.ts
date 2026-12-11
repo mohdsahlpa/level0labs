@@ -1,6 +1,7 @@
 import type { PageHandles } from './interactions';
 
-const TAP_INTERACTIVE_SELECTOR = 'a, button, summary, [data-field-filter], [data-discipline-trigger]';
+const TAP_INTERACTIVE_SELECTOR =
+  'a, button, summary, [data-field-filter], [data-discipline-trigger]';
 const MOBILE_FOCUS_SELECTOR = '[data-spotlight-item], [data-proof-plate], [data-field-entry]';
 const RIPPLE_FAILSAFE_MS = 420;
 const HAPTIC_MS = 8;
@@ -55,7 +56,9 @@ export function bindSurfaceGlobals(): void {
     'pointerdown',
     (e) => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(TAP_INTERACTIVE_SELECTOR);
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+        TAP_INTERACTIVE_SELECTOR
+      );
       if (!target) return;
 
       const isTouchLike = e.pointerType !== 'mouse';
@@ -97,7 +100,9 @@ export function initMobileScrollSpotlight(
     { rootMargin: '-36% 0px -42% 0px', threshold: 0.05 }
   );
 
-  targets.forEach((el) => io.observe(el));
+  targets.forEach((el) => {
+    io.observe(el);
+  });
   handles.observers.push(io);
 }
 
@@ -129,7 +134,9 @@ export function setActiveNavMatch(
   root: Document = document,
   flowSide?: FlowSide | null
 ): void {
-  const desktopLinks = root.querySelectorAll<HTMLAnchorElement>('[data-pill-group="nav"] [data-nav-pill]');
+  const desktopLinks = root.querySelectorAll<HTMLAnchorElement>(
+    '[data-pill-group="nav"] [data-nav-pill]'
+  );
   desktopLinks.forEach((link) => {
     const isActive = link.getAttribute('data-nav-match') === match;
     if (isActive) {
@@ -154,7 +161,9 @@ export function setActiveNavMatch(
     }
   });
 
-  const mobileLinks = root.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link][data-nav-match]');
+  const mobileLinks = root.querySelectorAll<HTMLAnchorElement>(
+    '[data-mobile-nav-link][data-nav-match]'
+  );
   mobileLinks.forEach((link) => {
     const isActive = link.getAttribute('data-nav-match') === match;
     if (isActive) link.setAttribute('aria-current', 'page');
@@ -192,7 +201,8 @@ export function initDirectionalNavPills(handles: PageHandles, reducedMotion: boo
     link.addEventListener('click', (e) => {
       const match = link.getAttribute('data-nav-match') || '/';
       const side = detectClickFlowSide(link, e.clientX);
-      const isAlreadyHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+      const isAlreadyHome =
+        window.location.pathname === '/' || window.location.pathname === '/index.html';
 
       if (isAlreadyHome && match === '/#about') {
         e.preventDefault();
@@ -230,12 +240,16 @@ export function initDirectionalNavPills(handles: PageHandles, reducedMotion: boo
   };
 
   if (navGroup) {
-    navGroup.querySelectorAll<HTMLAnchorElement>('[data-nav-pill]').forEach((link) => bindNavLink(link, true));
+    navGroup.querySelectorAll<HTMLAnchorElement>('[data-nav-pill]').forEach((link) => {
+      bindNavLink(link, true);
+    });
   }
 
   document
     .querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link][data-nav-match]')
-    .forEach((link) => bindNavLink(link, false));
+    .forEach((link) => {
+      bindNavLink(link, false);
+    });
 
   if (!isHome || !('IntersectionObserver' in window)) return;
   const aboutSection = document.getElementById('about');

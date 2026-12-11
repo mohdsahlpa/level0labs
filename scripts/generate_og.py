@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pillow>=10.0"]
+# ///
 """Generate 1200x630 Void Graphite OpenGraph PNG for L⁰ labs with strict bounding-box guards."""
 
 from __future__ import annotations
 
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -166,7 +171,7 @@ def generate_icons() -> None:
 
     f16 = render_l0_icon(16)
     f32.save(pub / "favicon.ico", format="ICO", sizes=[(32, 32), (16, 16)], append_images=[f16])
-    print(f"[OK] generated apple-touch-icon.png (180x180), favicon-32x32.png & favicon.ico")
+    print("[OK] generated apple-touch-icon.png (180x180), favicon-32x32.png & favicon.ico")
 
 
 if __name__ == "__main__":

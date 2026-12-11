@@ -55,7 +55,11 @@ export function preservePolarityAcrossSwap(newDocument: Document): void {
 export function washPolarity(originX?: number, originY?: number): void {
   const next: SurfacePolarity = getCurrentPolarity() === 'chalk' ? 'void' : 'chalk';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const startVT = (document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } }).startViewTransition;
+  const startVT = (
+    document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> };
+    }
+  ).startViewTransition;
 
   if (reducedMotion || typeof startVT !== 'function') {
     applyPolarity(next);

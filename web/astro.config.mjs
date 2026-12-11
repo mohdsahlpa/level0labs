@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'astro/config';
 
-const capacity = JSON.parse(readFileSync(new URL('../ops/CAPACITY.json', import.meta.url), 'utf-8'));
+const capacity = JSON.parse(
+  readFileSync(new URL('../ops/CAPACITY.json', import.meta.url), 'utf-8')
+);
 
 export default defineConfig({
   site: 'https://level0labs.com',
