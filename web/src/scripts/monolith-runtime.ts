@@ -27,6 +27,7 @@ const HEADER_SCROLL_THRESHOLD = 18;
 const handles = createPageHandles();
 let globalBound = false;
 let consolePrinted = false;
+let pageInitialized = false;
 
 function toggleScrollLock(locked: boolean): void {
   if (locked) handles.lenis?.stop();
@@ -129,5 +130,20 @@ function initPage(): void {
   });
 }
 
-document.addEventListener('astro:before-swap', cleanupPage);
-document.addEventListener('astro:page-load', initPage);
+function bootPage(): void {
+  if (pageInitialized) return;
+  pageInitialized = true;
+  initPage();
+}
+
+document.addEventListener('astro:before-swap', (e) => {
+  pageInitialized = false;
+  cleanupPage(e);
+});
+document.addEventListener('astro:page-load', bootPage);
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootPage, { once: true });
+} else {
+  bootPage();
+}

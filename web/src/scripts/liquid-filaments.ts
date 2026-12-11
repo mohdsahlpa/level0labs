@@ -1,11 +1,11 @@
 const NODE_COUNT = 17;
-const BASE_Y = 22;
+const BASE_Y = 28;
 const VIEW_WIDTH = 1000;
-const MAX_DEFLECTION = 17;
-const SPRING_K = 0.048;
-const NEIGHBOR_TENSION = 0.24;
-const DAMPING = 0.875;
-const POINTER_HIT_BAND = 42;
+const MAX_DEFLECTION = 24;
+const SPRING_K = 0.042;
+const NEIGHBOR_TENSION = 0.25;
+const DAMPING = 0.89;
+const POINTER_HIT_BAND = 54;
 const ENERGY_EPSILON = 0.025;
 
 interface FilamentState {
@@ -39,7 +39,7 @@ function buildSmoothPath(y: Float32Array): string {
   return d;
 }
 
-function exciteFilament(f: FilamentState, normX: number, impulse: number, spread = 2.1): void {
+function exciteFilament(f: FilamentState, normX: number, impulse: number, spread = 2.2): void {
   const centerIdx = Math.max(1, Math.min(NODE_COUNT - 2, normX * (NODE_COUNT - 1)));
   for (let i = 1; i < NODE_COUNT - 1; i++) {
     const dist = i - centerIdx;
@@ -81,7 +81,7 @@ function stepSimulation(): void {
       const d = buildSmoothPath(f.y);
       f.basePath.setAttribute('d', d);
       f.energyPath.setAttribute('d', d);
-      f.energyPath.style.opacity = Math.min(0.85, maxEnergy / 12).toFixed(3);
+      f.energyPath.style.opacity = Math.min(0.92, maxEnergy / 9).toFixed(3);
       anyActive = true;
     }
   }
@@ -110,9 +110,9 @@ function bindFilamentGlobals(): void {
       if (e.pointerType !== 'mouse' || !filaments.length) return;
       const dy = prevPointerY === null ? 0 : e.clientY - prevPointerY;
       prevPointerY = e.clientY;
-      if (Math.abs(dy) < 0.8) return;
+      if (Math.abs(dy) < 0.3) return;
 
-      const clampedDy = Math.max(-14, Math.min(14, dy * 0.42));
+      const clampedDy = Math.max(-18, Math.min(18, dy * 0.85));
       for (const f of filaments) {
         const rect = f.wrap.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
@@ -120,7 +120,7 @@ function bindFilamentGlobals(): void {
         if (Math.abs(e.clientY - midY) > POINTER_HIT_BAND) continue;
         if (e.clientX < rect.left || e.clientX > rect.right) continue;
         const normX = (e.clientX - rect.left) / Math.max(1, rect.width);
-        exciteFilament(f, normX, clampedDy, 1.9);
+        exciteFilament(f, normX, clampedDy, 2.1);
       }
     },
     { passive: true }
@@ -132,17 +132,17 @@ function bindFilamentGlobals(): void {
       const curY = window.scrollY;
       const dy = curY - prevScrollY;
       prevScrollY = curY;
-      if (!filaments.length || Math.abs(dy) < 3) return;
+      if (!filaments.length || Math.abs(dy) < 0.6) return;
 
-      const impulse = Math.max(-5.5, Math.min(5.5, -dy * 0.085));
+      const impulse = Math.max(-7.5, Math.min(7.5, -dy * 0.22));
       const vh = window.innerHeight;
       for (const f of filaments) {
         const rect = f.wrap.getBoundingClientRect();
         const midY = rect.top + rect.height * 0.5;
-        if (midY < vh * 0.1 || midY > vh * 0.9) continue;
-        const centerProximity = 1 - Math.abs(midY / vh - 0.5) * 1.6;
+        if (midY < vh * 0.08 || midY > vh * 0.92) continue;
+        const centerProximity = 1 - Math.abs(midY / vh - 0.5) * 1.5;
         if (centerProximity <= 0) continue;
-        exciteFilament(f, 0.5, impulse * centerProximity, 3.4);
+        exciteFilament(f, 0.5, impulse * centerProximity, 3.6);
       }
     },
     { passive: true }
@@ -162,6 +162,7 @@ export function initLiquidFilaments(reducedMotion: boolean): void {
   if (reducedMotion) return;
 
   bindFilamentGlobals();
+  prevScrollY = window.scrollY;
   const nodes = document.querySelectorAll<HTMLElement>('[data-liquid-filament]');
   nodes.forEach((wrap) => {
     const basePath = wrap.querySelector<SVGPathElement>('[data-filament-base]');

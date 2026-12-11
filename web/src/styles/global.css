@@ -373,8 +373,8 @@ html.js-motion [data-reveal="visible"] {
 /* ── Liquid Titanium Filaments ──────────────────────────────────────────── */
 .liquid-filament-wrap {
   position: relative;
-  height: 44px;
-  margin-block: -22px;
+  height: 56px;
+  margin-block: -28px;
   pointer-events: none;
   z-index: 2;
 }
