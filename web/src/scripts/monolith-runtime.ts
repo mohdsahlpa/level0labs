@@ -127,7 +127,7 @@ function initPage(): void {
   initDisciplinesAndDecode(handles, reducedMotion);
   initFieldLogFilter(handles, reducedMotion);
   initLiquidFilaments(reducedMotion);
-  initDirectionalNavPills(reducedMotion);
+  initDirectionalNavPills(handles, reducedMotion);
   initSpecularPlates(reducedMotion, isCoarse);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);

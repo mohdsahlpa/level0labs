@@ -42,6 +42,7 @@ const navLinks = [
             <a
               href={link.href}
               data-nav-pill
+              data-nav-match={link.match}
               aria-current={isCurrent ? 'page' : undefined}
               class:list={[
                 'nav-pill inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 text-[13px]',
@@ -51,6 +52,7 @@ const navLinks = [
               <span aria-hidden="true" class="nav-pill-fill"></span>
               <span
                 aria-hidden="true"
+                data-nav-index
                 class:list={[
                   'font-mono text-[11px] tnum transition-colors',
                   isCurrent ? 'text-oxide' : 'text-ink-dark-muted',
@@ -131,12 +133,14 @@ const navLinks = [
           <a
             href={link.href}
             data-mobile-nav-link
+            data-nav-match={link.match}
             aria-current={isCurrent ? 'page' : undefined}
             class="mobile-drawer-item group flex min-h-[72px] items-baseline justify-between py-4"
           >
             <div class="flex items-baseline gap-4">
               <span aria-hidden="true" class="font-mono text-xs text-oxide tnum">{link.index}</span>
               <span
+                data-mobile-nav-label
                 class:list={[
                   'text-2xl font-medium tracking-[-0.02em] transition-colors',
                   isCurrent ? 'text-ink-dark' : 'text-ink-dark-muted group-hover:text-ink-dark',
