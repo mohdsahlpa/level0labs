@@ -149,17 +149,14 @@ html.polarity-transitioning::view-transition-new(root) {
 html.js-motion [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
-  clip-path: inset(0 0 14% 0);
   transition:
     opacity 460ms var(--ease-machined),
-    transform 460ms var(--ease-machined),
-    clip-path 480ms var(--ease-machined);
+    transform 460ms var(--ease-machined);
 }
 
 html.js-motion [data-reveal="visible"] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  clip-path: inset(0 0 0% 0);
 }
 
 @media (hover: hover) {
@@ -210,40 +207,39 @@ html.js-motion [data-reveal="visible"] {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  padding-inline: 0.625rem;
   transition: color 200ms var(--ease-machined);
 }
 
 .link-draw::before {
   content: "";
   position: absolute;
-  inset: 7px -9px;
+  inset: 7px 0;
   z-index: -1;
   border-radius: 3px;
   pointer-events: none;
-  opacity: 0;
-  background-color: color-mix(in srgb, var(--color-oxide) 8%, var(--color-elevated));
-  border: 1px solid color-mix(in srgb, var(--color-oxide) 22%, var(--color-border-dark));
-  transform: scale(0.97);
+  background-color: color-mix(in srgb, var(--color-elevated) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-dark) 82%, transparent);
   transition:
-    opacity 220ms var(--ease-machined),
-    transform 260ms var(--ease-liquid);
+    background-color 220ms var(--ease-machined),
+    border-color 220ms var(--ease-machined);
 }
 
 html[data-polarity="chalk"] .link-draw::before {
-  background-color: color-mix(in srgb, var(--color-oxide) 7%, var(--color-elevated));
-  border-color: color-mix(in srgb, var(--color-oxide) 22%, var(--color-border-dark-strong));
+  background-color: color-mix(in srgb, var(--color-elevated) 45%, transparent);
+  border-color: color-mix(in srgb, var(--color-border-dark-strong) 75%, transparent);
 }
 
 @media (hover: hover) {
   .link-draw:hover::before {
-    opacity: 1;
-    transform: scale(1);
+    background-color: color-mix(in srgb, var(--color-oxide) 10%, var(--color-elevated));
+    border-color: color-mix(in srgb, var(--color-oxide) 32%, var(--color-border-dark-strong));
   }
 }
 
 .link-draw:focus-visible::before {
-  opacity: 1;
-  transform: scale(1);
+  background-color: color-mix(in srgb, var(--color-oxide) 10%, var(--color-elevated));
+  border-color: color-mix(in srgb, var(--color-oxide) 32%, var(--color-border-dark-strong));
 }
 
 .link-draw > [aria-hidden="true"] {
