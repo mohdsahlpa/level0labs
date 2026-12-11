@@ -82,8 +82,9 @@ const scopeChips = [
                   type="text"
                   required
                   autocomplete="name"
+                  placeholder="name · organization"
                   aria-describedby="brief-sender-error"
-                  class="field-line"
+                  class="field-line placeholder:text-ink-dark-muted/50"
                 />
               </div>
               <span
@@ -105,8 +106,9 @@ const scopeChips = [
                   type="text"
                   required
                   autocomplete="email"
+                  placeholder="you@domain.com or +91 ..."
                   aria-describedby="brief-contact-error"
-                  class="field-line"
+                  class="field-line placeholder:text-ink-dark-muted/50"
                 />
               </div>
               <span
@@ -131,7 +133,7 @@ const scopeChips = [
                     type="button"
                     data-scope-chip={chip}
                     aria-pressed="false"
-                    class="nav-pill inline-flex items-center border border-border-dark/80 px-2.5 py-1 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted hover:text-ink-dark"
+                    class="nav-pill inline-flex items-center border border-border-dark bg-graphite/70 px-2.5 py-1 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted hover:border-border-dark-strong hover:text-ink-dark"
                   >
                     <span aria-hidden="true" class="nav-pill-fill"></span>
                     <span>{chip}</span>
@@ -153,7 +155,7 @@ const scopeChips = [
                 required
                 placeholder="goal, timeline, or current bottleneck..."
                 aria-describedby="brief-notes-error"
-                class="field-line resize-y placeholder:text-ink-dark-muted/55"
+                class="field-line resize-y placeholder:text-ink-dark-muted/50"
               ></textarea>
             </div>
             <span
