@@ -44,7 +44,7 @@ const filters = [
           data-field-filter-bar
         >
           <div
-            class="flex flex-wrap items-center gap-2"
+            class="flex flex-wrap items-center gap-1.5"
             role="group"
             data-pill-group="filter"
             aria-label="filter field log by track"
@@ -57,7 +57,7 @@ const filters = [
                   data-nav-pill
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class:list={[
-                    'nav-pill inline-flex min-h-10 items-center px-3.5 py-2 font-mono text-xs tracking-[0.04em]',
+                    'nav-pill inline-flex items-center px-2.5 py-1.5 font-mono text-xs tracking-[0.04em]',
                     idx === 0 ? 'text-ink-dark' : 'text-ink-dark-muted hover:text-ink-dark',
                   ]}
                 >

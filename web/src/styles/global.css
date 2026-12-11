@@ -219,26 +219,41 @@ html.js-motion [data-reveal="visible"] {
   transform: scaleX(1);
 }
 
-/* ── Grainy Directional Active Highlight (Nav & /field-log Filters) ─────── */
-@keyframes l0-grain-flow-left {
+/* ── Compact Matte Active Highlight + Feathered Directional Sweep ───────── */
+@keyframes l0-pill-bloom {
   from {
-    opacity: 0.25;
-    clip-path: inset(0 100% 0 0 round 3px);
+    opacity: 0;
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0 round 3px);
   }
 }
 
-@keyframes l0-grain-flow-right {
-  from {
-    opacity: 0.25;
-    clip-path: inset(0 0 0 100% round 3px);
+@keyframes l0-sweep-from-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-110%, 0, 0);
   }
-  to {
+  25% {
     opacity: 1;
-    clip-path: inset(0 0 0 0 round 3px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(115%, 0, 0);
+  }
+}
+
+@keyframes l0-sweep-from-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(115%, 0, 0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-110%, 0, 0);
   }
 }
 
@@ -246,11 +261,11 @@ html.js-motion [data-reveal="visible"] {
   position: relative;
   isolation: isolate;
   border-radius: 3px;
-  transition: color 220ms var(--ease-machined), background-color 220ms var(--ease-machined);
+  transition: color 200ms var(--ease-machined), background-color 200ms var(--ease-machined);
 }
 
 .nav-pill:not([aria-current="page"]):not([aria-pressed="true"]):hover {
-  background-color: color-mix(in srgb, var(--color-elevated) 55%, transparent);
+  background-color: color-mix(in srgb, var(--color-elevated) 48%, transparent);
 }
 
 .nav-pill-fill {
@@ -260,28 +275,44 @@ html.js-motion [data-reveal="visible"] {
   border-radius: 3px;
   pointer-events: none;
   opacity: 0;
-  background-color: color-mix(in srgb, var(--color-oxide) 13%, var(--color-elevated));
-  border: 1px solid color-mix(in srgb, var(--color-oxide) 30%, var(--color-border-dark-strong));
-  transition: opacity 260ms var(--ease-machined);
+  background-color: color-mix(in srgb, var(--color-oxide) 10%, var(--color-elevated));
+  border: 1px solid color-mix(in srgb, var(--color-oxide) 24%, var(--color-border-dark));
+  transition: opacity 240ms var(--ease-machined);
   overflow: hidden;
 }
 
+/* Soft feathered liquid sheen sweeping from the clicked side */
+.nav-pill-fill::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-oxide) 30%, transparent) 48%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+}
+
+/* Whisper-fine anodized matte micro-grain (no coarse static noise) */
 .nav-pill-fill::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.16;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 120px 120px;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
 }
 
 html[data-polarity="chalk"] .nav-pill-fill {
-  background-color: color-mix(in srgb, var(--color-oxide) 11%, var(--color-elevated));
-  border-color: color-mix(in srgb, var(--color-oxide) 28%, var(--color-border-dark-strong));
+  background-color: color-mix(in srgb, var(--color-oxide) 9%, var(--color-elevated));
+  border-color: color-mix(in srgb, var(--color-oxide) 24%, var(--color-border-dark-strong));
 }
 
 html[data-polarity="chalk"] .nav-pill-fill::after {
-  opacity: 0.12;
+  opacity: 0.045;
 }
 
 .nav-pill[aria-current="page"] .nav-pill-fill,
@@ -289,12 +320,17 @@ html[data-polarity="chalk"] .nav-pill-fill::after {
   opacity: 1;
 }
 
-.nav-pill[data-flow="left"] .nav-pill-fill {
-  animation: l0-grain-flow-left 480ms var(--ease-machined) both;
+.nav-pill[data-flow="left"] .nav-pill-fill,
+.nav-pill[data-flow="right"] .nav-pill-fill {
+  animation: l0-pill-bloom 320ms var(--ease-machined) both;
 }
 
-.nav-pill[data-flow="right"] .nav-pill-fill {
-  animation: l0-grain-flow-right 480ms var(--ease-machined) both;
+.nav-pill[data-flow="left"] .nav-pill-fill::before {
+  animation: l0-sweep-from-left 560ms var(--ease-machined) both;
+}
+
+.nav-pill[data-flow="right"] .nav-pill-fill::before {
+  animation: l0-sweep-from-right 560ms var(--ease-machined) both;
 }
 
 .field-line {

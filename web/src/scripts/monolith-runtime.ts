@@ -20,6 +20,7 @@ import {
   setMobileMenu,
 } from './overlays';
 import {
+  applyPendingNavFlowToSwap,
   bindSurfaceGlobals,
   initDirectionalNavPills,
   initMobileScrollSpotlight,
@@ -102,6 +103,7 @@ function cleanupPage(e?: Event): void {
   const swapEvent = e as (Event & { newDocument?: Document }) | undefined;
   if (swapEvent?.newDocument) {
     preservePolarityAcrossSwap(swapEvent.newDocument);
+    applyPendingNavFlowToSwap(swapEvent.newDocument);
   }
   resetOverlays(toggleScrollLock);
   cleanupInteractions(handles);

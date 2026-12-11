@@ -101,9 +101,9 @@ export function initMobileScrollSpotlight(
   handles.observers.push(io);
 }
 
-const NAV_FLOW_KEY = 'l0-nav-flow';
-
 export type FlowSide = 'left' | 'right';
+
+let pendingNavFlow: FlowSide | null = null;
 
 export function detectClickFlowSide(el: HTMLElement, clientX: number): FlowSide {
   const rect = el.getBoundingClientRect();
@@ -113,10 +113,18 @@ export function detectClickFlowSide(el: HTMLElement, clientX: number): FlowSide 
 
 export function triggerPillFlow(el: HTMLElement, side: FlowSide): void {
   el.removeAttribute('data-flow');
-  // Force one clean animation restart for repeated same-element clicks
-  requestAnimationFrame(() => {
-    el.setAttribute('data-flow', side);
-  });
+  // Restart animation cleanly in the same frame so there is zero flash on click
+  void el.offsetWidth;
+  el.setAttribute('data-flow', side);
+}
+
+export function applyPendingNavFlowToSwap(newDocument: Document): void {
+  if (!pendingNavFlow) return;
+  const side = pendingNavFlow;
+  pendingNavFlow = null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const active = newDocument.querySelector<HTMLElement>('[data-pill-group="nav"] [aria-current="page"]');
+  if (active) active.setAttribute('data-flow', side);
 }
 
 export function initDirectionalNavPills(reducedMotion: boolean): void {
@@ -126,33 +134,13 @@ export function initDirectionalNavPills(reducedMotion: boolean): void {
   const links = navGroup.querySelectorAll<HTMLAnchorElement>('[data-nav-pill]');
   links.forEach((link) => {
     link.addEventListener('click', (e) => {
+      if (reducedMotion) return;
       const side = detectClickFlowSide(link, e.clientX);
-      try {
-        window.sessionStorage.setItem(NAV_FLOW_KEY, side);
-      } catch {
-        // Ignore restricted storage
-      }
-      if (link.getAttribute('aria-current') === 'page' && !reducedMotion) {
+      if (link.getAttribute('aria-current') === 'page') {
         triggerPillFlow(link, side);
+      } else {
+        pendingNavFlow = side;
       }
     });
   });
-
-  if (reducedMotion) return;
-
-  let pendingSide: FlowSide | null = null;
-  try {
-    const raw = window.sessionStorage.getItem(NAV_FLOW_KEY);
-    if (raw === 'left' || raw === 'right') {
-      pendingSide = raw;
-      window.sessionStorage.removeItem(NAV_FLOW_KEY);
-    }
-  } catch {
-    pendingSide = null;
-  }
-
-  if (pendingSide) {
-    const activeLink = navGroup.querySelector<HTMLElement>('[aria-current="page"]');
-    if (activeLink) triggerPillFlow(activeLink, pendingSide);
-  }
 }

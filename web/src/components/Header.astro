@@ -34,7 +34,7 @@ const navLinks = [
       </span>
     </a>
 
-    <nav aria-label="primary" data-pill-group="nav" class="hidden items-center gap-1.5 md:flex lg:gap-2">
+    <nav aria-label="primary" data-pill-group="nav" class="hidden items-center gap-1 md:flex lg:gap-1.5">
       {
         navLinks.map((link) => {
           const isCurrent = activePath === link.match;
@@ -44,7 +44,7 @@ const navLinks = [
               data-nav-pill
               aria-current={isCurrent ? 'page' : undefined}
               class:list={[
-                'nav-pill inline-flex min-h-10 items-center gap-2 whitespace-nowrap px-3.5 py-2 text-sm',
+                'nav-pill inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 text-[13px]',
                 isCurrent ? 'text-ink-dark' : 'text-ink-dark-muted hover:text-ink-dark',
               ]}
             >
