@@ -208,9 +208,19 @@ def check_headers(errors: list[str]) -> None:
 def check_geo_and_sitemap(errors: list[str]) -> None:
     llms = (DIST / "llms.txt").read_text(encoding="utf-8")
     llms_full = (DIST / "llms-full.txt").read_text(encoding="utf-8")
+    robots = (DIST / "robots.txt").read_text(encoding="utf-8")
     sitemap = (DIST / "sitemap-0.xml").read_text(encoding="utf-8")
 
     geo_errors: list[str] = []
+    if (
+        "Content-Signal:" not in robots
+        or "ai-train=" not in robots
+        or "search=" not in robots
+        or "ai-input=" not in robots
+    ):
+        geo_errors.append(
+            "robots.txt missing Content-Signal directive (ai-train, search, ai-input)"
+        )
     if (
         not llms.startswith("# ")
         or "/field-log" not in llms
