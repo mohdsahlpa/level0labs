@@ -6,7 +6,7 @@ pre-commit:
       glob: "web/**/*.{ts,mjs,json,jsonc}"
       run: pnpm --dir web run lint
     ruff:
-      glob: "scripts/**/*.py"
+      glob: "*.py"
       run: uvx ruff check scripts
     monolith-qa:
       run: python scripts/verify_monolith.py
