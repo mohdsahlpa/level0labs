@@ -1,5 +1,5 @@
 ---
-import { FIELD_LOG, STATUS_COLOR_CLASS, fieldLogAnchorId } from '../data/site';
+import { FIELD_LOG, STATUS_COLOR_CLASS, TRACK_BADGE_CLASS, fieldLogAnchorId } from '../data/site';
 import FieldLogVisual from './FieldLogVisual.astro';
 
 const byId = (id: string) => FIELD_LOG.find((e) => e.id === id)!;
@@ -67,8 +67,9 @@ const featured = [
             </div>
 
             <div class:list={['lg:col-span-5', idx % 2 === 1 && 'lg:order-1']}>
-              <div class="font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted tnum">
-                {lane}
+              <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px] tracking-[0.04em] tnum">
+                <span class={TRACK_BADGE_CLASS[entry.track]}>{entry.track}</span>
+                <span class="text-ink-dark-muted">{lane.split('//')[1]?.trim()}</span>
               </div>
 
               <div class="mt-3 flex items-center gap-3 font-mono text-xs tnum">
@@ -83,12 +84,16 @@ const featured = [
                 {entry.title}
               </h3>
 
-              <p class="mt-4 text-sm leading-[1.7] text-ink-dark-muted">
-                {entry.summary}
+              <p class="mt-4 text-sm leading-[1.7] text-ink-dark">
+                {entry.outcome}
               </p>
 
-              <p class="mt-4 font-mono text-xs leading-[1.65] text-ink-dark-muted">
-                {entry.verification}
+              <p class="mt-2.5 text-xs leading-[1.65] text-ink-dark-muted">
+                <span class="font-mono text-ink-dark/90">problem:</span> {entry.problem}
+              </p>
+
+              <p class="mt-3 font-mono text-xs leading-[1.65] text-ink-dark-muted">
+                <span class="text-oxide">verified:</span> {entry.verification}
               </p>
 
               <div class="mt-5 flex flex-wrap items-center gap-6">

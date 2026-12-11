@@ -4,7 +4,13 @@ import Header from '../components/Header.astro';
 import BriefingAndFooter from '../components/BriefingAndFooter.astro';
 import FieldLogVisual from '../components/FieldLogVisual.astro';
 import Overlays from '../components/Overlays.astro';
-import { FIELD_LOG, SITE, STATUS_COLOR_CLASS, fieldLogAnchorId } from '../data/site';
+import {
+  FIELD_LOG,
+  SITE,
+  STATUS_COLOR_CLASS,
+  TRACK_BADGE_CLASS,
+  fieldLogAnchorId,
+} from '../data/site';
 
 const filters = [
   { key: 'all', label: 'all' },
@@ -82,12 +88,11 @@ const filters = [
                 class="grid grid-cols-1 gap-10 py-14 lg:grid-cols-12 lg:gap-14"
               >
                 <div class="lg:col-span-5">
-                  <div class="flex flex-wrap items-center gap-3 font-mono text-xs tnum">
+                  <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs tnum">
+                    <span class={TRACK_BADGE_CLASS[entry.track]}>{entry.track}</span>
                     <span class="font-medium text-oxide" data-decode={entry.id}>{entry.id}</span>
                     <span aria-hidden="true" class="opacity-40">/</span>
                     <span class={STATUS_COLOR_CLASS[entry.status]}>[{entry.status}]</span>
-                    <span aria-hidden="true" class="opacity-40">/</span>
-                    <span class="text-ink-dark-muted">{entry.track}</span>
                   </div>
 
                   <h2 class="mt-3 text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-ink-dark md:text-[28px]">
@@ -98,9 +103,17 @@ const filters = [
                     {entry.division} · {entry.attribution}
                   </div>
 
-                  <p class="mt-5 text-sm leading-[1.7] text-ink-dark-muted">{entry.summary}</p>
+                  <p class="mt-5 text-sm leading-[1.7] text-ink-dark">{entry.outcome}</p>
 
                   <dl class="mt-6 space-y-3 border-t border-border-dark/70 pt-5 text-xs leading-[1.65]">
+                    <div>
+                      <dt class="inline font-mono text-ink-dark">problem: </dt>
+                      <dd class="inline text-ink-dark-muted">{entry.problem}</dd>
+                    </div>
+                    <div>
+                      <dt class="inline font-mono text-ink-dark">approach: </dt>
+                      <dd class="inline text-ink-dark-muted">{entry.approach}</dd>
+                    </div>
                     <div>
                       <dt class="inline font-mono text-ink-dark">constraints: </dt>
                       <dd class="inline text-ink-dark-muted">{entry.constraints}</dd>

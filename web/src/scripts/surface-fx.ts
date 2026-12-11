@@ -184,18 +184,28 @@ export function applyPendingNavFlowToSwap(newDocument: Document): void {
   pendingNavFlow = null;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   setActiveNavMatch(match, newDocument, reduced ? null : side);
-  if (match === '/#about') {
+  if (match === '/#about' || match === '/#disciplines') {
     navSpyLockUntil = performance.now() + 1000;
   }
 }
+
+const HOME_ANCHOR_SECTIONS: Record<string, string> = {
+  '/#disciplines': 'disciplines',
+  '/#about': 'about',
+};
 
 export function initDirectionalNavPills(handles: PageHandles, reducedMotion: boolean): void {
   const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
   const navGroup = document.querySelector<HTMLElement>('[data-pill-group="nav"]');
 
-  if (isHome && window.location.hash === '#about') {
-    setActiveNavMatch('/#about', document, null);
-    navSpyLockUntil = performance.now() + 900;
+  if (isHome) {
+    const hashMatch = Object.entries(HOME_ANCHOR_SECTIONS).find(
+      ([, secId]) => window.location.hash === `#${secId}`
+    )?.[0];
+    if (hashMatch) {
+      setActiveNavMatch(hashMatch, document, null);
+      navSpyLockUntil = performance.now() + 900;
+    }
   }
 
   const bindNavLink = (link: HTMLAnchorElement, animateDesktop: boolean) => {
@@ -205,17 +215,18 @@ export function initDirectionalNavPills(handles: PageHandles, reducedMotion: boo
       const isAlreadyHome =
         window.location.pathname === '/' || window.location.pathname === '/index.html';
 
-      if (isAlreadyHome && match === '/#about') {
+      const targetSecId = HOME_ANCHOR_SECTIONS[match];
+      if (isAlreadyHome && targetSecId) {
         e.preventDefault();
         navSpyLockUntil = performance.now() + 950;
-        setActiveNavMatch('/#about', document, animateDesktop && !reducedMotion ? side : null);
-        if (window.location.hash !== '#about') {
-          history.replaceState(null, '', '/#about');
+        setActiveNavMatch(match, document, animateDesktop && !reducedMotion ? side : null);
+        if (window.location.hash !== `#${targetSecId}`) {
+          history.replaceState(null, '', `/#${targetSecId}`);
         }
-        const aboutEl = document.getElementById('about');
-        if (aboutEl) {
-          if (handles.lenis) handles.lenis.scrollTo(aboutEl, { offset: -72 });
-          else aboutEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        const secEl = document.getElementById(targetSecId);
+        if (secEl) {
+          if (handles.lenis) handles.lenis.scrollTo(secEl, { offset: -72 });
+          else secEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
         }
         return;
       }
@@ -253,30 +264,47 @@ export function initDirectionalNavPills(handles: PageHandles, reducedMotion: boo
     });
 
   if (!isHome || !('IntersectionObserver' in window)) return;
-  const aboutSection = document.getElementById('about');
-  if (!aboutSection) return;
+  const visibleSections = new Map<string, boolean>();
+  const spyTargets = Object.entries(HOME_ANCHOR_SECTIONS)
+    .map(([match, secId]) => ({ match, el: document.getElementById(secId) }))
+    .filter((item): item is { match: string; el: HTMLElement } => Boolean(item.el));
 
-  const aboutIo = new IntersectionObserver(
+  if (!spyTargets.length) return;
+
+  const sectionOrder = ['/', '/#disciplines', '/#about'];
+  const spyIo = new IntersectionObserver(
     (entries) => {
+      for (const entry of entries) {
+        const matched = spyTargets.find((t) => t.el === entry.target);
+        if (matched) visibleSections.set(matched.match, entry.isIntersecting);
+      }
       if (performance.now() < navSpyLockUntil) return;
-      const entry = entries[0];
-      if (!entry) return;
-      const targetMatch = entry.isIntersecting ? '/#about' : '/';
-      const current = document
-        .querySelector<HTMLElement>('[data-pill-group="nav"] [aria-current="page"]')
-        ?.getAttribute('data-nav-match');
+
+      const targetMatch = visibleSections.get('/#about')
+        ? '/#about'
+        : visibleSections.get('/#disciplines')
+          ? '/#disciplines'
+          : '/';
+      const current =
+        document
+          .querySelector<HTMLElement>('[data-pill-group="nav"] [aria-current="page"]')
+          ?.getAttribute('data-nav-match') || '/';
       if (current === targetMatch) return;
+
       const flowSide: FlowSide | null = reducedMotion
         ? null
-        : targetMatch === '/#about'
+        : sectionOrder.indexOf(targetMatch) > sectionOrder.indexOf(current)
           ? 'left'
           : 'right';
       setActiveNavMatch(targetMatch, document, flowSide);
     },
-    { rootMargin: '-32% 0px -45% 0px', threshold: 0.01 }
+    { rootMargin: '-28% 0px -45% 0px', threshold: 0.01 }
   );
-  aboutIo.observe(aboutSection);
-  handles.observers.push(aboutIo);
+
+  for (const target of spyTargets) {
+    spyIo.observe(target.el);
+  }
+  handles.observers.push(spyIo);
 }
 
 let webMcpRegistered = false;

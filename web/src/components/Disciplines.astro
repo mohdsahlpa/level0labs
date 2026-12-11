@@ -66,14 +66,39 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
                       <p class="text-sm leading-[1.7] text-ink-dark-muted">{d.summary}</p>
                     </div>
                     <div class="lg:col-span-7">
-                      <ul class="space-y-2.5 text-sm text-ink-dark">
-                        {d.deliverables.map((item) => (
-                          <li class="flex items-start gap-3">
-                            <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-oxide"></span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      {d.tracks && d.tracks.length > 0 ? (
+                        <div class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+                          {d.tracks.map((track) => (
+                            <div class="border-t border-border-dark/60 pt-3.5">
+                              <div class="flex items-baseline justify-between gap-2">
+                                <h3 class="text-sm font-medium text-ink-dark">{track.name}</h3>
+                                <span class="font-mono text-[10px] text-oxide tnum">{track.code}</span>
+                              </div>
+                              <p class="mt-1.5 text-xs leading-[1.6] text-ink-dark-muted">{track.outcome}</p>
+                              <p class="mt-1.5 font-mono text-[11px] leading-[1.5] text-ink-dark/85">
+                                {track.deliverable}
+                              </p>
+                              <button
+                                type="button"
+                                data-track-scope={track.scopeTag}
+                                class="link-draw mt-2.5 min-h-9 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted hover:text-oxide"
+                              >
+                                <span>scope this track</span>
+                                <span aria-hidden="true" data-arrow="down">↓</span>
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <ul class="space-y-2.5 text-sm text-ink-dark">
+                          {d.deliverables.map((item) => (
+                            <li class="flex items-start gap-3">
+                              <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-oxide"></span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-dark-muted">
                         <span>
                           status: <span class="text-status-deployed">active</span>

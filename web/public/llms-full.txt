@@ -22,7 +22,11 @@
 ## 00 / four zero-indexed divisions
 
 ### 00 / L⁰ engineering (`active`)
-full-stack client engineering from the browser down to servers, networks, and hardware: focused landing pages, company websites (astro, next.js, cloudflare pages), online stores (shopify or custom), custom web/desktop/mobile software, ai-assisted workflow automations, system architecture design, server/cloud infra management, networking setup, electronics & iot project assistance, offline-first industrial apps (flutter/sqlite + crockford-32 qr + thermal printing), and native c#/.net autocad plugins.
+direct client engineering structured into four commercial tracks:
+- **00.a web & commerce:** conversion-ready landing pages, company websites (astro, next.js, cloudflare pages), and shopify or custom online stores on cloudflare edge.
+- **00.b software & automation:** custom web, desktop, and backend applications, ai-assisted operational workflows, and native c#/.net autocad plugins.
+- **00.c systems & infrastructure:** architecture design, server/cloud infra management, networking setup, dns/tunnels (`l0sys.tech`), and hardened deployment pipelines.
+- **00.d iot & field hardware:** electronics/iot telemetry pipelines, offline-first industrial android apps (flutter/sqlite + crockford-32 qr + thermal printing).
 
 ### 01 / L⁰ research (`active`)
 applied ai, browser-native webassembly/opfs data engines, local onnx voice agents, experimental systems, and original research-led product development.
@@ -37,11 +41,11 @@ scheduled to become functional in a later phase.
 
 ## 01 / field log (client builds & lab products)
 
-- **L⁰-002 · serah gold · live bullion commerce & bilingual conversion site** (`client build`, `00 / L⁰ engineering`, `[deployed]`): conversion-focused bullion and pledged-gold web storefront combining instant rate calculators, bilingual en/malayalam clarity, and structured whatsapp rate-locks. live: https://serahgold.in/. stack: cloudflare pages, live rate calculators, seo / geo / aeo, whatsapp funnel.
-- **L⁰-003 · sketch2cad (s2c) · generative floor-plan autocad .net plugin** (`lab product`, `00 / L⁰ engineering`, `[prototype]`): native c# autocad .net plugin and python rule-engine backend reading closed plot-boundary polylines and generating editable room layouts inside autocad via an installable .bundle. source: https://github.com/mohdsahlpa/s2c. stack: c#, .net 8 / net48, autocad .net api, python api, rule engine.
-- **L⁰-005 · phishy · on-device android vpn phishing & adware filter** (`lab product`, `01 / L⁰ research`, `[prototype]`): native kotlin android application using a local vpnservice tunnel with an on-device domain blocklist and heuristic classifier to drop phishing domains and adware locally without external proxy servers. source: https://github.com/mohdsahlpa/phishy. stack: kotlin, android vpnservice, jetpack compose, local domain classifier.
-- **L⁰-004 · local-vox · distributed local voice-ai microservices** (`lab product`, `01 / L⁰ research`, `[internal r&d]`): dockerized four-service voice inference pipeline (fastapi gateway, stt wrapper, local ollama llm service, and tts engine) coordinated through redis job state and websockets with zero cloud audio upload. source: https://github.com/mohdsahlpa/voice-agent. stack: python, fastapi, docker compose, redis, ollama, websockets.
-- **L⁰-001 · offline-first steel forging qr traceability** (`lab product`, `00 / L⁰ engineering`, `[field prototype]`): offline android material tracking and 2x2-inch thermal label pipeline built for spotty factory wi-fi and gloved operators. stack: flutter, sqlite, crockford-32 qr, tsc / zebra print.
+- **L⁰-002 · serah gold · live bullion commerce & bilingual conversion site** (`client build`, `00 / L⁰ engineering`, `[deployed]`): live bullion & pledged-gold storefront solving mobile price ambiguity via instant en/malayalam rate estimators and structured whatsapp quote locks. live: https://serahgold.in/. stack: cloudflare pages, live rate calculators, seo / geo / aeo, whatsapp funnel.
+- **L⁰-003 · sketch2cad (s2c) · generative floor-plan autocad .net plugin** (`lab product`, `00 / L⁰ engineering`, `[prototype]`): turns closed autocad plot polylines into editable native room layouts via an installable c#/.net 8 & net48 bundle and python rule engine, cutting repetitive manual drafting. source: https://github.com/mohdsahlpa/s2c. stack: c#, .net 8 / net48, autocad .net api, python api, rule engine.
+- **L⁰-005 · phishy · on-device android vpn phishing & adware filter** (`lab product`, `01 / L⁰ research`, `[prototype]`): filters phishing domains and adware locally inside a kotlin android vpnservice tunnel with zero external proxy servers. source: https://github.com/mohdsahlpa/phishy. stack: kotlin, android vpnservice, jetpack compose, local domain classifier.
+- **L⁰-004 · local-vox · private offline voice-ai desk pipeline** (`lab product`, `01 / L⁰ research`, `[internal r&d]`): private self-hosted four-service voice-ai agent pipeline keeping audio, ollama llm reasoning, and speech synthesis 100% local with zero per-minute cloud voice billing. source: https://github.com/mohdsahlpa/voice-agent. stack: python, fastapi, docker compose, redis, ollama, websockets.
+- **L⁰-001 · offline-first steel forging qr traceability** (`lab product`, `00 / L⁰ engineering`, `[field prototype]`): eliminates shop-floor batch downtime during wi-fi drops via offline sqlite tracking, 56dp gloved ui targets, and direct 2x2-inch tsc/zebra thermal qr labels. stack: flutter, sqlite, crockford-32 qr, tsc / zebra print.
 
 ---
 

@@ -372,21 +372,55 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
     });
   };
 
+  const scrollToBriefing = (): void => {
+    const section = document.getElementById('briefing');
+    if (section) {
+      if (handles.lenis) handles.lenis.scrollTo(section, { offset: HEADER_OFFSET });
+      else section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+    const tid = window.setTimeout(() => {
+      handles.timers.delete(tid);
+      notesField?.focus({ preventScroll: true });
+    }, 360);
+    handles.timers.add(tid);
+  };
+
+  const setChipActive = (
+    chip: HTMLButtonElement,
+    active: boolean,
+    flowSide?: 'left' | 'right'
+  ): void => {
+    const name = chip.getAttribute('data-scope-chip') || '';
+    if (!name) return;
+    if (active) selectedScopes.add(name);
+    else selectedScopes.delete(name);
+
+    chip.setAttribute('aria-pressed', String(active));
+    chip.classList.toggle('text-ink-dark', active);
+    chip.classList.toggle('text-ink-dark-muted', !active);
+    if (active && flowSide && !reducedMotion) {
+      triggerPillFlow(chip, flowSide);
+    } else if (!active) {
+      chip.removeAttribute('data-flow');
+    }
+  };
+
   document.querySelectorAll<HTMLButtonElement>('[data-tier-select]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const code = btn.getAttribute('data-tier-select') || '';
       if (!code) return;
       setTier(code);
-      const section = document.getElementById('briefing');
-      if (section) {
-        if (handles.lenis) handles.lenis.scrollTo(section, { offset: HEADER_OFFSET });
-        else section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-      }
-      const tid = window.setTimeout(() => {
-        handles.timers.delete(tid);
-        notesField?.focus({ preventScroll: true });
-      }, 360);
-      handles.timers.add(tid);
+      scrollToBriefing();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-track-scope]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tag = btn.getAttribute('data-track-scope') || '';
+      if (!tag) return;
+      const matchingChip = scopeChips.find((c) => c.getAttribute('data-scope-chip') === tag);
+      if (matchingChip) setChipActive(matchingChip, true, 'left');
+      scrollToBriefing();
     });
   });
 
@@ -397,17 +431,7 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
       const name = chip.getAttribute('data-scope-chip') || '';
       if (!name) return;
       const isNowActive = !selectedScopes.has(name);
-      if (isNowActive) selectedScopes.add(name);
-      else selectedScopes.delete(name);
-
-      chip.setAttribute('aria-pressed', String(isNowActive));
-      chip.classList.toggle('text-ink-dark', isNowActive);
-      chip.classList.toggle('text-ink-dark-muted', !isNowActive);
-      if (isNowActive && !reducedMotion) {
-        triggerPillFlow(chip, detectClickFlowSide(chip, e.clientX));
-      } else {
-        chip.removeAttribute('data-flow');
-      }
+      setChipActive(chip, isNowActive, detectClickFlowSide(chip, e.clientX));
     });
   });
 

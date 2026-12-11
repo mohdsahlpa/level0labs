@@ -23,9 +23,13 @@ export function renderHomeMarkdown(): string {
 
   const divisionBlocks = DISCIPLINES.map((d) => {
     const meta = d.href ? `[${d.status}] · route: ${SITE.url}${d.href}` : `[${d.status}]`;
-    const deliverables =
-      d.deliverables.length > 0 ? `\n${d.deliverables.map((item) => `- ${item}`).join('\n')}` : '';
-    return `### ${d.index} / ${d.name} (${meta})\n\n${d.summary}${deliverables}`;
+    const bodyList =
+      d.tracks && d.tracks.length > 0
+        ? `\n${d.tracks.map((t) => `- **${t.code} ${t.name}** — ${t.outcome} (${t.deliverable})`).join('\n')}`
+        : d.deliverables.length > 0
+          ? `\n${d.deliverables.map((item) => `- ${item}`).join('\n')}`
+          : '';
+    return `### ${d.index} / ${d.name} (${meta})\n\n${d.summary}${bodyList}`;
   }).join('\n\n');
 
   const featuredIds = new Set(['L⁰-002', 'L⁰-003', 'L⁰-004']);
@@ -36,7 +40,7 @@ export function renderHomeMarkdown(): string {
         : entry.repoUrl
           ? `source: ${entry.repoUrl}`
           : '';
-      return `- **${entry.id} · ${entry.title}** (${entry.track} · [${entry.status}]): ${entry.summary}${link ? ` (${link})` : ''}`;
+      return `- **${entry.id} · ${entry.title}** (${entry.track} · [${entry.status}]): ${entry.outcome} problem: ${entry.problem}${link ? ` (${link})` : ''}`;
     })
     .join('\n');
 
@@ -48,9 +52,11 @@ export function renderHomeMarkdown(): string {
 
   return `${header}
 
-# L⁰ labs — zero layers. pure signal.
+# engineering software, systems and infrastructure.
 
-${SITE.description}
+> ${SITE.motto}
+
+L⁰ labs (level0 labs) is a solo-principal engineering lab in ${SITE.principal.city}, ${SITE.principal.region} — shipping focused websites, online stores, custom software, workflow automations, and cloud/iot infrastructure alongside original browser-local and on-device products.
 
 - **website:** ${SITE.url}/
 - **principal:** ${SITE.principal.name} (${SITE.principal.title} · ${SITE.principal.city}, ${SITE.principal.region})
@@ -61,7 +67,7 @@ ${SITE.description}
 - **capacity:** ${CAPACITY.slots.build_open} of ${CAPACITY.slots.build_max} project slots open (${CAPACITY.quarter}) · ${CAPACITY.response_sla_hours}h principal response
 - **archive:** [field log](${SITE.url}/field-log) · [llms.txt](${SITE.url}/llms.txt) · [llms-full.txt](${SITE.url}/llms-full.txt)
 
-## 00 / divisions
+## 00 / divisions & commercial tracks
 
 ${divisionBlocks}
 
@@ -69,7 +75,7 @@ ${divisionBlocks}
 
 ${selectedBlocks}
 
-full archive with constraints, verification ledgers, and source links: [field log](${SITE.url}/field-log) ([markdown](${SITE.url}/field-log.md)).
+full archive with problem, approach, outcome, verification ledgers, and source links: [field log](${SITE.url}/field-log) ([markdown](${SITE.url}/field-log.md)).
 
 ## 02 / signed architecture & engagement tiers
 
@@ -82,6 +88,10 @@ ${offerBlocks}
 ${faqBlocks}
 
 ## 04 / initiate a briefing
+
+1. **01 / scope:** free initial scoping & direct principal reply within ${CAPACITY.response_sla_hours}h.
+2. **02 / brief:** fixed-scope build proposal or a 3–5 day \`L⁰ / diagnostic\` teardown.
+3. **03 / handoff:** 100% client-owned repo, infra & signed verification ledger at close.
 
 - direct email: [${SITE.email}](mailto:${SITE.email})
 - direct whatsapp: [${SITE.whatsapp.display}](${SITE.whatsapp.url})
@@ -114,7 +124,9 @@ export function renderFieldLogMarkdown(): string {
 - **division:** ${entry.division}
 - **status:** [${entry.status}]
 - **attribution:** ${entry.attribution}
-- **summary:** ${entry.summary}
+- **outcome:** ${entry.outcome}
+- **problem:** ${entry.problem}
+- **approach:** ${entry.approach}
 - **constraints:** ${entry.constraints}
 - **verification:** ${entry.verification}
 - **stack:** ${entry.stack.join(', ')}${links ? `\n${links}` : ''}`;

@@ -42,8 +42,23 @@ export const STATUS_COLOR_CLASS: Record<LifecycleStatus, string> = {
   'internal r&d': 'text-status-rd',
 };
 
+export const TRACK_BADGE_CLASS: Record<FieldLogTrack, string> = {
+  'client build':
+    'rounded-[2px] border border-oxide/55 bg-oxide/10 px-2 py-0.5 font-medium text-oxide',
+  'lab product':
+    'rounded-[2px] border border-border-dark-strong bg-graphite/70 px-2 py-0.5 text-ink-dark',
+};
+
 export function fieldLogAnchorId(id: string): string {
   return id.toLowerCase().replace('⁰', '0');
+}
+
+export interface CommercialTrack {
+  code: string;
+  name: string;
+  outcome: string;
+  deliverable: string;
+  scopeTag: string;
 }
 
 export interface Division {
@@ -54,6 +69,7 @@ export interface Division {
   href?: string;
   summary: string;
   deliverables: string[];
+  tracks?: CommercialTrack[];
   proofRef?: string;
 }
 
@@ -64,12 +80,44 @@ export const DISCIPLINES: Division[] = [
     shortTag: 'web & commerce · software · infra & networking · iot',
     status: 'active',
     summary:
-      'full-stack client engineering from the browser down to servers, networks, and hardware: landing pages, online stores, custom software, system design, infra management, and electronics/iot builds.',
+      'direct client engineering packaged into four clear commercial tracks — from fast conversion websites and storefronts to custom operational software, cloud/network infrastructure, and iot hardware tools.',
     deliverables: [
       'fast landing pages, company websites, and online stores (shopify or custom) on cloudflare edge',
       'custom web, desktop, mobile, and backend software with ai-assisted workflow automations & cad plugins',
       'system architecture design, server/cloud infra management, networking setup & hardened deployment pipelines',
       'electronics & iot project assistance, embedded/sensor pipelines, offline shop-floor apps & qr/thermal hardware',
+    ],
+    tracks: [
+      {
+        code: '00.a',
+        name: 'web & commerce',
+        outcome:
+          'conversion-ready sites & storefronts that load sub-second with zero tracker bloat.',
+        deliverable: 'landing pages, company websites, shopify or custom stores on cloudflare edge',
+        scopeTag: 'landing page',
+      },
+      {
+        code: '00.b',
+        name: 'software & automation',
+        outcome: 'eliminate repetitive manual ops, spreadsheets, and multi-hour drafting work.',
+        deliverable: 'custom web/desktop apps, ai-assisted workflows, apis & autocad .net plugins',
+        scopeTag: 'custom software',
+      },
+      {
+        code: '00.c',
+        name: 'systems & infrastructure',
+        outcome: 'resilient deployments, clean dns/tunnels, and hardened linux/cloud architecture.',
+        deliverable: 'server/cloud infra management, networking setup, ci/cd & observability',
+        scopeTag: 'infra & iot',
+      },
+      {
+        code: '00.d',
+        name: 'iot & field hardware',
+        outcome:
+          'reliable shop-floor & sensor systems built to work offline under real factory conditions.',
+        deliverable: 'embedded/iot telemetry, offline android apps & qr/thermal label pipelines',
+        scopeTag: 'infra & iot',
+      },
     ],
     proofRef: 'L⁰-002',
   },
@@ -114,6 +162,9 @@ export interface FieldLogItem {
   division: string;
   status: LifecycleStatus;
   attribution: string;
+  problem: string;
+  approach: string;
+  outcome: string;
   summary: string;
   constraints: string;
   verification: string;
@@ -132,12 +183,18 @@ export const FIELD_LOG: FieldLogItem[] = [
     division: '00 / L⁰ engineering',
     status: 'deployed',
     attribution: 'serah gold · precious metals & bullion desk',
+    problem:
+      'bullion & pledged-gold buyers checking mobile prices needed instant rate clarity in english and malayalam and a frictionless way to lock desk quotes without calling blindly.',
+    approach:
+      'engineered a lightweight storefront with real-time weight/rate estimators, bilingual copy, structured whatsapp rate-lock slips, and cloudflare edge security headers.',
+    outcome:
+      'live commercial storefront handling bullion & pledged-gold inquiries directly over structured whatsapp quotes with zero tracker bloat.',
     summary:
-      'conversion-focused bullion and pledged-gold web storefront combining instant rate calculators, bilingual en/malayalam clarity, and structured whatsapp rate-locks.',
+      'live bullion & pledged-gold storefront solving mobile price ambiguity via instant en/malayalam rate estimators and structured whatsapp quote locks.',
     constraints:
-      'sub-second mobile load for showroom and social traffic, transparent tabular pricing, and cloudflare edge seo/geo/aeo.',
+      'fast mobile showroom load, transparent tabular pricing across scripts, and zero third-party ad/analytics bloat.',
     verification:
-      'live production deployment at serahgold.in with bilingual en/ml calculators, zero-cls mobile layout, cloudflare edge headers, and direct whatsapp rate-lock funnel.',
+      'live production deployment at serahgold.in with bilingual en/ml calculators, cloudflare edge delivery, and active whatsapp rate-lock funnel.',
     stack: ['cloudflare pages', 'live rate calculators', 'seo / geo / aeo', 'whatsapp funnel'],
     liveUrl: 'https://serahgold.in/',
     runtimePlatform: 'Cloudflare Pages',
@@ -149,12 +206,18 @@ export const FIELD_LOG: FieldLogItem[] = [
     division: '00 / L⁰ engineering',
     status: 'prototype',
     attribution: 'L⁰ labs cad engineering prototype',
+    problem:
+      'architectural drafters repeatedly spend hours laying out repetitive preliminary room partitions inside closed site boundary polylines.',
+    approach:
+      'built a native c# autocad .net bundle paired with a python rule-engine api that reads plot boundaries and generates editable native cad room entities inside autocad.',
+    outcome:
+      'automates first-pass boundary-to-floorplan generation inside standard autocad workstations without cloud CAD lock-in.',
     summary:
-      'native c# autocad .net plugin and python rule-engine backend reading closed plot-boundary polylines and generating editable room layouts inside autocad via an installable .bundle.',
+      'turns closed autocad plot polylines into editable native room layouts via an installable .net bundle and deterministic layout rule engine.',
     constraints:
-      'dual-targeted across .net 8 and .net framework 4.8 with native palette ui hosting and deterministic rule-engine layout validation.',
+      'dual-targeted across .net 8 and .net framework 4.8 with native palette ui hosting and deterministic geometry validation.',
     verification:
-      'public github repository (mohdsahlpa/s2c) shipping dual-target .net 8 / net48 autocad plugin commands, geometry models, palette host, and python fastapi rule-engine backend.',
+      'public github repository (mohdsahlpa/s2c) shipping dual-target .net 8 / net48 autocad plugin commands, geometry models, palette host, and python fastapi backend.',
     stack: ['c#', '.net 8 / net48', 'autocad .net api', 'python api', 'rule engine'],
     repoUrl: 'https://github.com/mohdsahlpa/s2c',
     programmingLanguage: ['C#', 'Python'],
@@ -167,12 +230,18 @@ export const FIELD_LOG: FieldLogItem[] = [
     division: '01 / L⁰ research',
     status: 'prototype',
     attribution: 'L⁰ research mobile security prototype',
+    problem:
+      'conventional mobile content filters route every user dns/packet lookup through remote cloud vpn servers, trading privacy for blocking.',
+    approach:
+      'built a native kotlin android vpnservice loop running an on-device domain blocklist and heuristic classifier directly on the handset.',
+    outcome:
+      'drops phishing and adware domains locally at the device interface with zero external vpn servers or telemetry relays.',
     summary:
-      'native kotlin android application using a local vpnservice tunnel with an on-device domain blocklist and heuristic classifier to drop phishing domains and adware locally.',
+      'filters phishing domains and adware directly inside an on-device android vpnservice tunnel with zero third-party proxy servers.',
     constraints:
-      '100% on-device packet and domain inspection so user traffic is filtered locally with 0 external third-party vpn proxy servers.',
+      '100% on-device packet and domain inspection so user traffic never leaves to external filtering relays.',
     verification:
-      'public kotlin repository (mohdsahlpa/phishy) implementing android vpnservice, local domain blocklist, heuristic domain classifier, and jetpack compose ui.',
+      'public kotlin repository (mohdsahlpa/phishy) implementing android vpnservice, local domain blocklist, heuristic classifier, and jetpack compose ui.',
     stack: ['kotlin', 'android vpnservice', 'jetpack compose', 'local domain classifier'],
     repoUrl: 'https://github.com/mohdsahlpa/phishy',
     programmingLanguage: ['Kotlin'],
@@ -180,17 +249,23 @@ export const FIELD_LOG: FieldLogItem[] = [
   },
   {
     id: 'L⁰-004',
-    title: 'local-vox · distributed local voice-ai microservices',
+    title: 'local-vox · private offline voice-ai desk pipeline',
     track: 'lab product',
     division: '01 / L⁰ research',
     status: 'internal r&d',
     attribution: 'L⁰ research local ai architecture',
+    problem:
+      'teams wanting automated voice intake or support triage often avoid cloud voice apis due to per-minute fees and sensitive customer audio leaving premise.',
+    approach:
+      'separated speech-to-text, llm reasoning, and speech synthesis into a self-hosted dockerized microservice pipeline running on local ollama, whisper, and piper.',
+    outcome:
+      'enables full-duplex private voice agents on local hardware with zero per-minute api charges and zero audio leaving the network.',
     summary:
-      'dockerized 4-service voice inference pipeline (fastapi gateway :8000, stt :8001, local ollama llm :8002, and tts :8003) coordinated through redis job state and websockets.',
+      'private self-hosted voice-ai agent pipeline keeping audio, llm reasoning, and speech synthesis 100% local with zero per-minute cloud voice billing.',
     constraints:
-      '100% local execution over docker compose and local ollama with 0 cloud audio upload and 0 third-party voice api lock-in.',
+      '100% local execution over docker compose, redis job queues, and local ollama with zero third-party cloud voice api lock-in.',
     verification:
-      'public multi-container repository (mohdsahlpa/voice-agent) with 4 fastapi microservices, shared pydantic schemas, redis orchestration, websocket harness, and swappable whisper/piper engines.',
+      'public multi-container repository (mohdsahlpa/voice-agent) with 4 fastapi microservices (:8000–:8003), shared pydantic schemas, redis orchestration, and websockets.',
     stack: ['python', 'fastapi', 'docker compose', 'redis', 'ollama', 'websockets'],
     repoUrl: 'https://github.com/mohdsahlpa/voice-agent',
     programmingLanguage: ['Python'],
@@ -203,8 +278,14 @@ export const FIELD_LOG: FieldLogItem[] = [
     division: '00 / L⁰ engineering',
     status: 'field prototype',
     attribution: 'L⁰ labs industrial product pilot',
+    problem:
+      'forging shop floors suffer spotty wi-fi and gloved handling, causing cloud-only erp tracking apps to stall and grease-smudged labels to fail scans.',
+    approach:
+      'built an offline sqlite android tracking app generating crockford base32 serial tags straight to 2x2-inch tsc/zebra thermal printers.',
+    outcome:
+      'keeps batch tracking operational during full plant network drops with high-contrast 56dp gloved controls and crisp durable tags.',
     summary:
-      'offline android material tracking and 2x2-inch thermal label pipeline built for spotty factory wi-fi and gloved operators.',
+      'eliminates shop-floor batch downtime during wi-fi drops via offline sqlite tracking, gloved ui targets, and direct 2x2-inch thermal qr labels.',
     constraints:
       '0 cloud dependency on shop floor, 56dp high-contrast dark ui targets, and unambiguous crockford base32 serial tags.',
     verification:
