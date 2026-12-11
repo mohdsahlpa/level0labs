@@ -42,9 +42,10 @@ import { SITE } from '../data/site';
         <div class="mt-14 flex flex-wrap items-center gap-7 border-t border-border-dark/80 pt-10">
           <a
             href="/#briefing"
-            class="btn-hardware inline-flex min-h-11 items-center rounded-[2px] bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
+            class="btn-hardware inline-flex min-h-11 items-center gap-2.5 rounded-[2px] bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
           >
-            {SITE.primaryCta}
+            <span>{SITE.primaryCta}</span>
+            <span aria-hidden="true" data-arrow="right">→</span>
           </a>
           <a href="/field-log" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
             <span>inspect active builds &amp; products</span>

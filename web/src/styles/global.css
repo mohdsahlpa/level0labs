@@ -220,13 +220,39 @@ html.js-motion [data-reveal="visible"] {
   height: 1px;
   background-color: var(--color-oxide);
   transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 240ms var(--ease-machined);
+  transform-origin: right center;
+  transition: transform 280ms var(--ease-liquid);
 }
 
 .link-draw:hover::after,
 .link-draw:focus-visible::after {
   transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.link-draw > [aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 260ms var(--ease-liquid);
+}
+
+.link-draw:hover > [aria-hidden="true"],
+.link-draw:focus-visible > [aria-hidden="true"] {
+  transform: translate3d(3px, 0, 0);
+}
+
+.link-draw:hover > [data-arrow="up-right"],
+.link-draw:focus-visible > [data-arrow="up-right"] {
+  transform: translate3d(2.5px, -2.5px, 0);
+}
+
+.link-draw:hover > [data-arrow="down"],
+.link-draw:focus-visible > [data-arrow="down"] {
+  transform: translate3d(0, 3px, 0);
+}
+
+.link-draw:hover > [data-arrow="left"],
+.link-draw:focus-visible > [data-arrow="left"] {
+  transform: translate3d(-3px, 0, 0);
 }
 
 /* ── Compact Matte Active Highlight + Feathered Directional Sweep ───────── */
@@ -351,26 +377,169 @@ html[data-polarity="chalk"] .nav-pill-fill::after {
   color: var(--color-oxide);
 }
 
-.field-line {
-  width: 100%;
+.field-line-wrap {
+  position: relative;
   margin-top: 0.5rem;
+}
+
+.field-line-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--color-oxide);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 320ms var(--ease-liquid);
+}
+
+.field-line-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+
+.field-line {
+  display: block;
+  width: 100%;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--color-border-dark-strong);
   padding: 0.65rem 0;
   color: var(--color-ink-dark);
   font-size: 0.95rem;
-  transition: border-color 180ms var(--ease-machined);
+  transition: border-color 220ms var(--ease-machined);
 }
 
 .field-line:focus {
   outline: none;
-  border-bottom-color: var(--color-oxide);
 }
 
 .field-line:focus-visible {
   outline: 2px solid var(--color-oxide);
-  outline-offset: 2px;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ── Precision Left Oxide Rail & Matte Row Wash (Divisions & Tiers) ─────── */
+.rail-row {
+  position: relative;
+  transition: background-color 240ms var(--ease-machined);
+}
+
+.rail-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background-color: var(--color-oxide);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top center;
+  pointer-events: none;
+  transition:
+    transform 320ms var(--ease-liquid),
+    opacity 220ms var(--ease-machined);
+}
+
+.rail-row:has([aria-expanded="true"])::before,
+.rail-row[data-selected="true"]::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.rail-row:has([aria-expanded="true"]),
+.rail-row[data-selected="true"] {
+  background-color: color-mix(in srgb, var(--color-elevated) 32%, transparent);
+}
+
+@media (hover: hover) {
+  .rail-row:hover::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .rail-row:hover {
+    background-color: color-mix(in srgb, var(--color-elevated) 38%, transparent);
+  }
+}
+
+/* ── Specular Light-Reactive Proof Plates ───────────────────────────────── */
+.proof-plate {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 2px;
+  transition: border-color 280ms var(--ease-machined);
+}
+
+.proof-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--px, 50%) var(--py, 50%),
+    color-mix(in srgb, var(--color-oxide) 13%, transparent) 0%,
+    color-mix(in srgb, var(--color-ink-dark) 5%, transparent) 36%,
+    transparent 74%
+  );
+  transition: opacity 280ms var(--ease-machined);
+}
+
+.proof-plate:hover,
+.proof-plate:focus-visible {
+  border-color: color-mix(in srgb, var(--color-oxide) 46%, var(--color-border-dark-strong));
+}
+
+@media (hover: hover) {
+  .proof-plate:hover::after {
+    opacity: 1;
+  }
+}
+
+.proof-plate-media {
+  transition: transform 520ms var(--ease-liquid);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .proof-plate:hover .proof-plate-media {
+    transform: scale(1.016);
+  }
+}
+
+.proof-plate-chip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 5px 10px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--color-oxide) 35%, var(--color-border-dark-strong));
+  background-color: color-mix(in srgb, var(--color-void) 86%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  pointer-events: none;
+  transition:
+    opacity 260ms var(--ease-machined),
+    transform 300ms var(--ease-liquid);
+}
+
+.proof-plate:hover .proof-plate-chip,
+.proof-plate:focus-visible .proof-plate-chip {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 @keyframes l0-signal-pulse {
@@ -388,12 +557,73 @@ html[data-polarity="chalk"] .nav-pill-fill::after {
   animation: l0-signal-pulse 2.6s var(--ease-machined) infinite;
 }
 
+@keyframes l0-btn-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(135%, 0, 0) skewX(-18deg);
+  }
+}
+
 .btn-hardware {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent);
   transition:
     background-color 180ms var(--ease-machined),
     border-color 180ms var(--ease-machined),
     color 180ms var(--ease-machined),
     transform 120ms var(--ease-machined);
+}
+
+.btn-hardware::before {
+  content: "";
+  position: absolute;
+  inset: -4px -20%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, #fff 26%, transparent) 50%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+}
+
+.btn-hardware::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23b)'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+@media (hover: hover) {
+  .btn-hardware:hover::before {
+    animation: l0-btn-sheen 620ms var(--ease-liquid) both;
+  }
+}
+
+.btn-hardware > [data-arrow] {
+  display: inline-block;
+  transition: transform 240ms var(--ease-liquid);
+}
+
+.btn-hardware:hover > [data-arrow],
+.btn-hardware:focus-visible > [data-arrow] {
+  transform: translate3d(3px, 0, 0);
 }
 
 .btn-hardware:active {

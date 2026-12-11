@@ -9,26 +9,38 @@ const PARALLAX_MAX_PX = 48;
 const DECODE_FRAMES = 8;
 const DECODE_INTERVAL_MS = 20;
 const MIN_NOTES_LENGTH = 10;
+const CROSSHAIR_LERP = 0.14;
+const CROSSHAIR_EPSILON = 0.25;
 
 export interface PageHandles {
   lenis: Lenis | null;
   rafId: number;
+  crosshairRafId: number;
   resizeObserver: ResizeObserver | null;
   observers: IntersectionObserver[];
   timers: Set<number>;
 }
 
 export function createPageHandles(): PageHandles {
-  return { lenis: null, rafId: 0, resizeObserver: null, observers: [], timers: new Set() };
+  return {
+    lenis: null,
+    rafId: 0,
+    crosshairRafId: 0,
+    resizeObserver: null,
+    observers: [],
+    timers: new Set(),
+  };
 }
 
 export function cleanupInteractions(handles: PageHandles): void {
   if (handles.rafId) cancelAnimationFrame(handles.rafId);
+  if (handles.crosshairRafId) cancelAnimationFrame(handles.crosshairRafId);
   handles.resizeObserver?.disconnect();
   handles.observers.forEach((io) => io.disconnect());
   handles.timers.forEach((id) => window.clearInterval(id));
   handles.lenis?.destroy();
   handles.rafId = 0;
+  handles.crosshairRafId = 0;
   handles.resizeObserver = null;
   handles.observers = [];
   handles.timers.clear();
@@ -121,31 +133,69 @@ export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean):
   handles.observers.push(railIo);
 }
 
-export function initCrosshair(reducedMotion: boolean, isCoarse: boolean): void {
+export function initCrosshair(
+  handles: PageHandles,
+  reducedMotion: boolean,
+  isCoarse: boolean
+): void {
   const field = document.querySelector<HTMLElement>('[data-crosshair-field]');
   if (!field || reducedMotion || isCoarse) return;
 
   const xBar = field.querySelector<HTMLElement>('[data-crosshair-x]');
   const yBar = field.querySelector<HTMLElement>('[data-crosshair-y]');
   const readout = field.querySelector<HTMLElement>('[data-crosshair-readout]');
-  let pending = false;
-  let lx = 0;
-  let ly = 0;
+  let cx = 0;
+  let cy = 0;
+  let tx = 0;
+  let ty = 0;
+  let seeded = false;
+
+  const render = () => {
+    if (xBar) xBar.style.transform = `translate3d(${cx.toFixed(1)}px, 0, 0)`;
+    if (yBar) yBar.style.transform = `translate3d(0, ${cy.toFixed(1)}px, 0)`;
+    if (readout) {
+      readout.textContent = `x:${String(Math.round(cx)).padStart(4, '0')} · y:${String(Math.round(cy)).padStart(4, '0')}`;
+    }
+  };
+
+  const step = () => {
+    cx += (tx - cx) * CROSSHAIR_LERP;
+    cy += (ty - cy) * CROSSHAIR_LERP;
+    if (Math.abs(tx - cx) < CROSSHAIR_EPSILON && Math.abs(ty - cy) < CROSSHAIR_EPSILON) {
+      cx = tx;
+      cy = ty;
+      render();
+      handles.crosshairRafId = 0;
+      return;
+    }
+    render();
+    handles.crosshairRafId = requestAnimationFrame(step);
+  };
+
+  field.addEventListener('pointerenter', (e) => {
+    const rect = field.getBoundingClientRect();
+    tx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+    ty = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+    cx = tx;
+    cy = ty;
+    seeded = true;
+    render();
+  });
 
   field.addEventListener('pointermove', (e) => {
     const rect = field.getBoundingClientRect();
-    lx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-    ly = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(() => {
-      if (xBar) xBar.style.transform = `translate3d(${lx.toFixed(1)}px, 0, 0)`;
-      if (yBar) yBar.style.transform = `translate3d(0, ${ly.toFixed(1)}px, 0)`;
-      if (readout) {
-        readout.textContent = `x:${String(Math.round(lx)).padStart(4, '0')} · y:${String(Math.round(ly)).padStart(4, '0')}`;
-      }
-      pending = false;
-    });
+    tx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+    ty = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+    if (!seeded) {
+      cx = tx;
+      cy = ty;
+      seeded = true;
+      render();
+      return;
+    }
+    if (!handles.crosshairRafId) {
+      handles.crosshairRafId = requestAnimationFrame(step);
+    }
   });
 }
 
@@ -276,10 +326,17 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
   const scopeChips = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-scope-chip]'));
   const selectedScopes = new Set<string>();
 
+  const tierRows = Array.from(document.querySelectorAll<HTMLElement>('[data-tier-row]'));
+
   const setTier = (tier: string): void => {
     if (tierInput) tierInput.value = tier;
     if (tierLabel) tierLabel.textContent = tier;
     if (tierBanner) tierBanner.hidden = !tier;
+    tierRows.forEach((row) => {
+      const match = Boolean(tier) && row.getAttribute('data-tier-row') === tier;
+      if (match) row.setAttribute('data-selected', 'true');
+      else row.removeAttribute('data-selected');
+    });
   };
 
   document.querySelectorAll<HTMLButtonElement>('[data-tier-select]').forEach((btn) => {

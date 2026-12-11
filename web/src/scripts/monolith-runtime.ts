@@ -24,6 +24,7 @@ import {
   bindSurfaceGlobals,
   initDirectionalNavPills,
   initMobileScrollSpotlight,
+  initSpecularPlates,
   syncScrollVernier,
 } from './surface-fx';
 
@@ -122,11 +123,12 @@ function initPage(): void {
 
   initSmoothScroll(handles, reducedMotion, isCoarse);
   initRevealAndRail(handles, reducedMotion);
-  initCrosshair(reducedMotion, isCoarse);
+  initCrosshair(handles, reducedMotion, isCoarse);
   initDisciplinesAndDecode(handles, reducedMotion);
   initFieldLogFilter(handles, reducedMotion);
   initLiquidFilaments(reducedMotion);
   initDirectionalNavPills(reducedMotion);
+  initSpecularPlates(reducedMotion, isCoarse);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);
   initBriefingForm(handles, reducedMotion);

@@ -51,9 +51,18 @@ const featured = [
               <a
                 href={`/field-log#${fieldLogAnchorId(entry.id)}`}
                 data-proof-plate
-                class="group block overflow-hidden"
+                class="proof-plate group block"
               >
-                <FieldLogVisual id={entry.id} interactive={true} />
+                <div class="proof-plate-media">
+                  <FieldLogVisual id={entry.id} interactive={true} />
+                </div>
+                <span
+                  aria-hidden="true"
+                  class="proof-plate-chip font-mono text-[10px] tracking-[0.05em] text-ink-dark"
+                >
+                  <span>inspect {entry.id}</span>
+                  <span class="text-oxide">→</span>
+                </span>
               </a>
             </div>
 

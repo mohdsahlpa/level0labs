@@ -144,3 +144,32 @@ export function initDirectionalNavPills(reducedMotion: boolean): void {
     });
   });
 }
+
+export function initSpecularPlates(reducedMotion: boolean, isCoarse: boolean): void {
+  if (reducedMotion || isCoarse) return;
+  const plates = document.querySelectorAll<HTMLElement>('[data-proof-plate]');
+  if (!plates.length) return;
+
+  plates.forEach((plate) => {
+    let pending = false;
+    let px = 0;
+    let py = 0;
+
+    plate.addEventListener(
+      'pointermove',
+      (e) => {
+        const rect = plate.getBoundingClientRect();
+        px = e.clientX - rect.left;
+        py = e.clientY - rect.top;
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+          plate.style.setProperty('--px', `${px.toFixed(1)}px`);
+          plate.style.setProperty('--py', `${py.toFixed(1)}px`);
+          pending = false;
+        });
+      },
+      { passive: true }
+    );
+  });
+}

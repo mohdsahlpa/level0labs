@@ -43,7 +43,10 @@ import { OFFERS, SITE } from '../data/site';
         <div class="mt-5 divide-y divide-border-dark/80 border-y border-border-dark/80">
           {
             OFFERS.map((offer) => (
-              <div class="py-6">
+              <div
+                data-tier-row={offer.code}
+                class="rail-row -mx-4 px-4 py-6 sm:-mx-5 sm:px-5"
+              >
                 <div class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs tnum">
                   <span class="font-medium text-oxide">{offer.code}</span>
                   <span class="text-ink-dark-muted">{offer.duration}</span>
@@ -56,7 +59,7 @@ import { OFFERS, SITE } from '../data/site';
                   class="link-draw mt-3 min-h-10 font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted hover:text-oxide"
                 >
                   <span>start with {offer.code}</span>
-                  <span aria-hidden="true">↓</span>
+                  <span aria-hidden="true" data-arrow="down">↓</span>
                 </button>
               </div>
             ))
@@ -70,7 +73,7 @@ import { OFFERS, SITE } from '../data/site';
             class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
           >
             <span>inspect a sample archival brief (L⁰-000)</span>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true" data-arrow="up-right">↗</span>
           </button>
           <span class="font-mono text-xs text-ink-dark-muted">
             white-label &amp; agency offload builds available on fixed scope.

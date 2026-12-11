@@ -35,9 +35,10 @@ import CapacityLine from './CapacityLine.astro';
       <div class="mt-10 flex flex-wrap items-center gap-7">
         <a
           href="#briefing"
-          class="btn-hardware inline-flex min-h-12 items-center whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
+          class="btn-hardware inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
         >
-          {SITE.primaryCta}
+          <span>{SITE.primaryCta}</span>
+          <span aria-hidden="true" data-arrow="right">→</span>
         </a>
         <a
           href="/field-log"
@@ -72,6 +73,23 @@ import CapacityLine from './CapacityLine.astro';
         </div>
 
         <div aria-hidden="true" class="hero-edge-dissolve pointer-events-none absolute inset-0"></div>
+
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 border-t border-l border-border-dark-strong/70 transition-colors duration-300 group-hover:border-oxide/80"
+        ></span>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 border-t border-r border-border-dark-strong/70 transition-colors duration-300 group-hover:border-oxide/80"
+        ></span>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-border-dark-strong/70 transition-colors duration-300 group-hover:border-oxide/80"
+        ></span>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute right-2.5 bottom-2.5 h-2.5 w-2.5 border-r border-b border-border-dark-strong/70 transition-colors duration-300 group-hover:border-oxide/80"
+        ></span>
 
         <div
           aria-hidden="true"

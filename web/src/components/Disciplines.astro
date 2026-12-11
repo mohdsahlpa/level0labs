@@ -27,7 +27,7 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
         DISCIPLINES.map((d) => {
           const defaultOpen = d.index === '00';
           return d.status === 'active' ? (
-            <div data-spotlight-item class="border-b border-border-dark/80">
+            <div data-spotlight-item class="rail-row -mx-4 border-b border-border-dark/80 px-4 sm:-mx-5 sm:px-5">
               <button
                 type="button"
                 data-discipline-trigger
@@ -97,7 +97,7 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
               </div>
             </div>
           ) : (
-            <div data-spotlight-item class="border-b border-border-dark/80">
+            <div data-spotlight-item class="rail-row -mx-4 border-b border-border-dark/80 px-4 sm:-mx-5 sm:px-5">
               <a
                 href={d.href}
                 class="group flex w-full min-h-[84px] items-center justify-between gap-6 py-6 text-left"
