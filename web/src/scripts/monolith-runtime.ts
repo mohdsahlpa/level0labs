@@ -121,11 +121,12 @@ function initPage(): void {
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);
   initBriefingForm();
-  syncScrollVernier();
-
-  document
-    .querySelector<HTMLElement>('[data-site-header]')
-    ?.classList.toggle('is-scrolled', window.scrollY > HEADER_SCROLL_THRESHOLD);
+  requestAnimationFrame(() => {
+    syncScrollVernier();
+    document
+      .querySelector<HTMLElement>('[data-site-header]')
+      ?.classList.toggle('is-scrolled', window.scrollY > HEADER_SCROLL_THRESHOLD);
+  });
 }
 
 document.addEventListener('astro:before-swap', cleanupPage);

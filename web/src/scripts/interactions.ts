@@ -71,9 +71,8 @@ export function initSmoothScroll(handles: PageHandles, reducedMotion: boolean, i
 }
 
 export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean): void {
-  const revealNodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
   if (!reducedMotion && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('js-motion');
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -85,12 +84,15 @@ export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean):
       },
       { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
     );
-    revealNodes.forEach((el) => {
-      if (el.getBoundingClientRect().top <= window.innerHeight * 1.05) {
-        el.setAttribute('data-reveal', 'visible');
-      } else {
-        io.observe(el);
-      }
+    // Defer initial geometry reads into rAF to prevent forced reflow right after astro:page-load writes
+    requestAnimationFrame(() => {
+      const vh = window.innerHeight * 1.05;
+      const aboveFold = revealNodes.map((el) => el.getBoundingClientRect().top <= vh);
+      document.documentElement.classList.add('js-motion');
+      revealNodes.forEach((el, idx) => {
+        if (aboveFold[idx]) el.setAttribute('data-reveal', 'visible');
+        else io.observe(el);
+      });
     });
     handles.observers.push(io);
   } else {

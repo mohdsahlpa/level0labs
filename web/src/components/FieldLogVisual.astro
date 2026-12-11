@@ -19,6 +19,9 @@ const { id, showCaption = false, interactive = false } = Astro.props;
         alt="precision machined steel blocks representing offline forging material traceability hardware"
         width={820}
         height={460}
+        widths={[420, 640, 820]}
+        sizes="(max-width: 1024px) 100vw, 640px"
+        quality={78}
         loading="lazy"
         class:list={[
           'aspect-[16/9] w-full object-cover opacity-85',
