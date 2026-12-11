@@ -31,20 +31,27 @@ Run `.\l0.ps1 check` from the monolith root (automatically enforced by Lefthook 
 - **Monolith & Web QA:** `scripts/verify_monolith.py` (inventory, `DESIGN.md` tokens, 19/19 WCAG 2.2 AA contrast pairs, JSON, SVGs) and `scripts/verify_web.py` (4 routes, JSON-LD, CSP, a11y, `/llms.txt`, `/llms-full.txt`, sitemap, ADR-0002 lowercase check).
 
 ## Cloudflare Pages Deployment Settings
+Connect the GitHub repository in **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**:
+
+- **Production branch:** `main`
+- **Root directory:** `web`
 - **Build command:** `pnpm run build`
 - **Build output directory:** `dist`
-- **Root directory:** `web`
-- **Package manager:** `pnpm` (auto-detected via `pnpm-lock.yaml`, `pnpm-workspace.yaml` `allowBuilds`, and `packageManager` field)
-- **Node version:** `20+` (tested on Node 22/24)
-- **Wrangler config:** `wrangler.jsonc` (`compatibility_date: 2026-12-07`, `pages_build_output_dir: ./dist`)
-- **Edge headers:** Applied from `public/_headers` (strict `CSP`, `HSTS`, `COOP`, `CORP`, immutable `/_astro/*` caching, and `X-L0-Signal` headers).
-- **Production domains:**
-  - **Public brand, site & email:** `https://level0labs.dev` (`sahl@level0labs.dev`, HSTS-preloaded)
-  - **Infra, DNS, staging & IoT:** `l0sys.tech` (isolated operational/resolution domain for tunnels, previews, networking & hardware endpoints)
-- **Briefing intake function (`functions/api/brief.ts`):**
-  - Accepts `sender`, `contact`, `notes`, optional `tier`, optional `scopes[]`, and a hidden honeypot field.
-  - Optional environment secrets in Cloudflare Pages: `RESEND_API_KEY` (required for direct email delivery), plus optional `RESEND_TO_EMAIL` (defaults to `sahl@level0labs.dev`) and `RESEND_FROM_EMAIL`.
-  - If `RESEND_API_KEY` is unset (or running locally without secrets), `#briefing` gracefully surfaces pre-filled direct WhatsApp (`+91 9562684814`) and `mailto:` links carrying the selected tier and scope tags so zero inquiries are lost.
+- **Build environment variables (Production & Preview):**
+  - `NODE_VERSION` = `22` (also pinned in `web/.node-version`)
+  - `PNPM_VERSION` = `12.4.1` (matches `web/package.json` `packageManager` & `lockfileVersion: '9.0'`)
+- **Runtime secrets (Production — Encrypted):**
+  - `RESEND_API_KEY` — Resend API key (required for direct email delivery from `/api/brief`)
+  - `RESEND_TO_EMAIL` *(optional)* — defaults to `sahl@level0labs.dev`
+  - `RESEND_FROM_EMAIL` *(optional)* — defaults to `L⁰ labs <sahl@level0labs.dev>`
+  - For local edge testing (`.\l0.ps1 edge`), copy `web/.dev.vars.example` → `web/.dev.vars` (gitignored).
+  - If `RESEND_API_KEY` is unset, `#briefing` gracefully surfaces pre-filled direct WhatsApp (`+91 9562684814`) and `mailto:` links carrying the selected tier and scope tags so zero inquiries are lost.
+- **Custom domain & edge features:**
+  - Attach **`level0labs.dev`** (and optional `www.level0labs.dev` redirect to apex `https://level0labs.dev`).
+  - Keep **`l0sys.tech`** isolated for infra, DNS resolution, WireGuard/Cloudflare tunnels, staging, and IoT endpoints.
+  - Toggle **Agent Readiness → Markdown for Agents** (`Accept: text/markdown`) on the `level0labs.dev` zone.
+- **Wrangler config:** `wrangler.jsonc` (`compatibility_date: 2026-12-07`, `pages_build_output_dir: ./dist`).
+- **Edge headers:** Applied from `public/_headers` (strict `CSP`, `HSTS`, `COOP`, `CORP`, `Link: </llms.txt>` discovery, UTF-8 `text/markdown` on `/llms*.txt`, immutable `/_astro/*` caching, and `X-L0-Signal` headers).
 
 ## Updating Live Capacity, Proofs & Contact
 - **Capacity & SLA:** Run `.\l0.ps1 slots --open 2` (or `--sla 48`, `--quarter "q1 2027"`) to update `../ops/CAPACITY.json` cleanly across the Hero, Mobile Drawer, Briefing section, Command Palette, JSON-LD `dateModified`, and sitemap `lastmod`.

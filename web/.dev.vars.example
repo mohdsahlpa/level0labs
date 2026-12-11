@@ -1,0 +1,5 @@
+# Local Cloudflare Pages Function secrets for `pnpm --dir web run preview:edge`
+# Copy to `web/.dev.vars` (gitignored) and never commit real keys.
+RESEND_API_KEY=re_replace_with_your_key
+RESEND_TO_EMAIL=sahl@level0labs.dev
+RESEND_FROM_EMAIL=L⁰ labs <sahl@level0labs.dev>
