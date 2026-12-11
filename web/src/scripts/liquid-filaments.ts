@@ -1,10 +1,10 @@
-const NODE_COUNT = 17;
+const NODE_COUNT = 25;
 const BASE_Y = 28;
 const VIEW_WIDTH = 1000;
 const MAX_DEFLECTION = 24;
-const SPRING_K = 0.042;
-const NEIGHBOR_TENSION = 0.25;
-const DAMPING = 0.89;
+const SPRING_K = 0.04;
+const NEIGHBOR_TENSION = 0.28;
+const DAMPING = 0.895;
 const POINTER_HIT_BAND = 54;
 const ENERGY_EPSILON = 0.025;
 
@@ -120,7 +120,7 @@ function bindFilamentGlobals(): void {
         if (Math.abs(e.clientY - midY) > POINTER_HIT_BAND) continue;
         if (e.clientX < rect.left || e.clientX > rect.right) continue;
         const normX = (e.clientX - rect.left) / Math.max(1, rect.width);
-        exciteFilament(f, normX, clampedDy, 2.1);
+        exciteFilament(f, normX, clampedDy, 1.9);
       }
     },
     { passive: true }
@@ -142,7 +142,7 @@ function bindFilamentGlobals(): void {
         if (midY < vh * 0.08 || midY > vh * 0.92) continue;
         const centerProximity = 1 - Math.abs(midY / vh - 0.5) * 1.5;
         if (centerProximity <= 0) continue;
-        exciteFilament(f, 0.5, impulse * centerProximity, 3.6);
+        exciteFilament(f, 0.5, impulse * centerProximity, 4.2);
       }
     },
     { passive: true }
