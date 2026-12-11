@@ -171,53 +171,76 @@ def main() -> int:
     return 0
 
 
-def render_l0_icon(size: int) -> Image.Image:
+def render_l0_icon(size: int, *, maskable: bool = False) -> Image.Image:
     ss = 4
     w = size * ss
     icon = Image.new("RGB", (w, w), COLOR_VOID)
     d = ImageDraw.Draw(icon)
     s = w / 120.0
-    # Subtle 1px frame at larger sizes
-    if size >= 64:
-        d.rectangle([0, 0, w - 1, w - 1], outline=COLOR_BORDER, width=max(1, int(ss)))
+    # Subtle 1px frame at >=32px for non-maskable icons so dark tabs frame the badge
+    if not maskable and size >= 32:
+        d.rectangle([0, 0, w - 1, w - 1], outline=COLOR_BORDER, width=ss)
+
+    scale = 0.65 if maskable else 1.0
+    cy_origin = 61.5 if maskable else 60.0
+
+    def tx(x: float) -> float:
+        return (60.0 + (x - 60.0) * scale) * s
+
+    def ty(y: float) -> float:
+        return (60.0 + (y - cy_origin) * scale) * s
+
     # Exact raised-exponent L⁰ master coordinates (21..77 / 28..108, 0 at 73..99 / 15..53)
     d.polygon(
         [
-            (21 * s, 28 * s),
-            (37 * s, 28 * s),
-            (37 * s, 92 * s),
-            (77 * s, 92 * s),
-            (77 * s, 108 * s),
-            (21 * s, 108 * s),
+            (tx(21), ty(28)),
+            (tx(37), ty(28)),
+            (tx(37), ty(92)),
+            (tx(77), ty(92)),
+            (tx(77), ty(108)),
+            (tx(21), ty(108)),
         ],
         fill=COLOR_CHALK,
     )
     d.rounded_rectangle(
-        [73 * s, 15 * s, 99 * s, 53 * s], radius=13 * s, fill=COLOR_OXIDE
+        [tx(73), ty(15), tx(99), ty(53)],
+        radius=13 * scale * s,
+        fill=COLOR_OXIDE,
     )
     d.rounded_rectangle(
-        [81.5 * s, 23.5 * s, 90.5 * s, 44.5 * s], radius=4.5 * s, fill=COLOR_VOID
+        [tx(81.5), ty(23.5), tx(90.5), ty(44.5)],
+        radius=4.5 * scale * s,
+        fill=COLOR_VOID,
     )
     return icon.resize((size, size), Image.Resampling.LANCZOS)
 
 
 def generate_icons() -> None:
     pub = ROOT / "web" / "public"
-    apple = render_l0_icon(180)
-    apple.save(pub / "apple-touch-icon.png", format="PNG", optimize=True)
+    render_l0_icon(180).save(pub / "apple-touch-icon.png", format="PNG", optimize=True)
+    render_l0_icon(192).save(pub / "icon-192.png", format="PNG", optimize=True)
+    render_l0_icon(512).save(pub / "icon-512.png", format="PNG", optimize=True)
+    render_l0_icon(512, maskable=True).save(
+        pub / "icon-512-maskable.png", format="PNG", optimize=True
+    )
+
+    f48 = render_l0_icon(48)
+    f48.save(pub / "favicon-48x48.png", format="PNG", optimize=True)
 
     f32 = render_l0_icon(32)
     f32.save(pub / "favicon-32x32.png", format="PNG", optimize=True)
 
     f16 = render_l0_icon(16)
-    f32.save(
+    f16.save(pub / "favicon-16x16.png", format="PNG", optimize=True)
+
+    f48.save(
         pub / "favicon.ico",
         format="ICO",
-        sizes=[(32, 32), (16, 16)],
-        append_images=[f16],
+        sizes=[(48, 48), (32, 32), (16, 16)],
+        append_images=[f32, f16],
     )
     print(
-        "[OK] generated apple-touch-icon.png (180x180), favicon-32x32.png & favicon.ico"
+        "[OK] generated favicon.ico (16/32/48), favicon-{16,32,48}.png, apple-touch-icon.png, icon-{192,512,512-maskable}.png"
     )
 
 
