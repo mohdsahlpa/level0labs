@@ -20,7 +20,7 @@ export const SITE = {
   secondaryStatement: 'quiet systems. undeniable proof.',
   title: 'L⁰ labs · custom software, security engineering, web & lab products',
   description:
-    'engineering-led technology lab for custom software, security engineering, websites, online stores, and original lab products. built directly by one principal.',
+    'engineering-led technology lab for custom software, systems & infra, security engineering, websites, online stores, and original lab products.',
   principal: {
     name: 'sahl',
     title: 'principal & founder',
@@ -61,14 +61,15 @@ export const DISCIPLINES: Division[] = [
   {
     index: '00',
     name: 'L⁰ engineering',
-    shortTag: 'websites · commerce · custom software · industrial systems',
+    shortTag: 'web & commerce · software · infra & networking · iot',
     status: 'active',
     summary:
-      'client engineering and systems delivery across focused landing pages, online stores, custom software, workflow automations, and offline-first industrial tools.',
+      'full-stack client engineering from the browser down to servers, networks, and hardware: landing pages, online stores, custom software, system design, infra management, and electronics/iot builds.',
     deliverables: [
       'fast landing pages, company websites, and online stores (shopify or custom) on cloudflare edge',
-      'custom web, desktop, mobile, and backend software with ai-assisted workflow automations',
-      'offline-first shop-floor apps, crockford-32 qr traceability, thermal printing & autocad .net plugins',
+      'custom web, desktop, mobile, and backend software with ai-assisted workflow automations & cad plugins',
+      'system architecture design, server/cloud infra management, networking setup & hardened deployment pipelines',
+      'electronics & iot project assistance, embedded/sensor pipelines, offline shop-floor apps & qr/thermal hardware',
     ],
     proofRef: 'L⁰-002',
   },
@@ -214,26 +215,26 @@ export interface OfferTier {
 export const OFFERS: OfferTier[] = [
   {
     code: 'L⁰ / diagnostic',
-    name: 'architecture teardown & technical blueprint',
+    name: 'system design, teardown & technical blueprint',
     duration: '3–5 days · fixed fee',
     summary:
-      'measured inspection of your website, store, or software architecture before committing to a build.',
+      'measured inspection and system architecture blueprint for your website, software, infrastructure, networking, or iot build before committing.',
     slotKey: 'diagnostic_open',
   },
   {
     code: 'L⁰ / build',
-    name: 'fixed-scope website, store & software delivery',
+    name: 'fixed-scope web, software, infra & iot delivery',
     duration: '5 days – 4 weeks · fixed scope',
     summary:
-      'from focused landing pages and online stores to custom apps, automations, and industrial tools, shipped directly by the principal.',
+      'from focused landing pages and online stores to custom apps, automations, infra setups, and iot/industrial tools, shipped directly by the principal.',
     slotKey: 'build_open',
   },
   {
     code: 'L⁰ / retainer',
-    name: 'direct principal engineering & automation partner',
+    name: 'direct principal engineering & infra partner',
     duration: 'monthly · max 2–3 clients',
     summary:
-      'ongoing engineering support for completed build clients: new pages, store updates, automations, and direct principal access.',
+      'ongoing engineering and infrastructure management for completed build clients: new pages, store updates, server/network upkeep, and automations.',
     slotKey: 'retainer_open',
   },
 ];

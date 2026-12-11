@@ -21,7 +21,7 @@
 ## 00 / four zero-indexed divisions
 
 ### 00 / L⁰ engineering (`active`)
-client engineering and systems delivery: focused landing pages, company websites (astro, next.js, cloudflare pages), online stores (shopify or custom), custom web/desktop/mobile software, ai-assisted workflow automations, offline-first industrial apps (flutter/sqlite + crockford-32 qr + thermal printing), and native c#/.net autocad plugins.
+full-stack client engineering from the browser down to servers, networks, and hardware: focused landing pages, company websites (astro, next.js, cloudflare pages), online stores (shopify or custom), custom web/desktop/mobile software, ai-assisted workflow automations, system architecture design, server/cloud infra management, networking setup, electronics & iot project assistance, offline-first industrial apps (flutter/sqlite + crockford-32 qr + thermal printing), and native c#/.net autocad plugins.
 
 ### 01 / L⁰ research (`active`)
 applied ai, browser-native webassembly/opfs data engines, local onnx voice agents, experimental systems, and original research-led product development.
@@ -46,9 +46,9 @@ scheduled to become functional in a later phase.
 
 ## 02 / productized engagement containers (L⁰ engineering)
 
-1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection of your website, store, or software architecture before committing to a build. delivered as an archival chalk brief (`brief // L⁰-xxx`).
-2. **L⁰ / build (5 days – 4 weeks · fixed scope):** from focused landing pages and online stores to custom apps, automations, and industrial tools, shipped directly by the principal with a signed verification ledger.
-3. **L⁰ / retainer (monthly · capped at 2–3 clients):** ongoing engineering support for completed build clients: new pages, store updates, automations, and direct principal access.
+1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection and system architecture blueprint for your website, software, infrastructure, networking, or iot build before committing. delivered as an archival chalk brief (`brief // L⁰-xxx`).
+2. **L⁰ / build (5 days – 4 weeks · fixed scope):** from focused landing pages and online stores to custom apps, automations, infra setups, and iot/industrial tools, shipped directly by the principal with a signed verification ledger.
+3. **L⁰ / retainer (monthly · capped at 2–3 clients):** ongoing engineering and infrastructure management for completed build clients: new pages, store updates, server/network upkeep, and automations.
 
 ---
 
