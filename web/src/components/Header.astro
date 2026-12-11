@@ -34,20 +34,21 @@ const navLinks = [
       </span>
     </a>
 
-    <nav aria-label="primary" data-liquid-rail data-ink-offset="16" class="relative hidden h-full items-center gap-5 md:flex lg:gap-7">
+    <nav aria-label="primary" data-pill-group="nav" class="hidden items-center gap-1.5 md:flex lg:gap-2">
       {
         navLinks.map((link) => {
           const isCurrent = activePath === link.match;
           return (
             <a
               href={link.href}
-              data-liquid-item
+              data-nav-pill
               aria-current={isCurrent ? 'page' : undefined}
               class:list={[
-                'nav-item inline-flex h-full items-center gap-2 whitespace-nowrap text-sm transition-colors',
+                'nav-pill inline-flex min-h-10 items-center gap-2 whitespace-nowrap px-3.5 py-2 text-sm',
                 isCurrent ? 'text-ink-dark' : 'text-ink-dark-muted hover:text-ink-dark',
               ]}
             >
+              <span aria-hidden="true" class="nav-pill-fill"></span>
               <span
                 aria-hidden="true"
                 class:list={[
@@ -62,7 +63,6 @@ const navLinks = [
           );
         })
       }
-      <span aria-hidden="true" data-liquid-ink class="liquid-ink-bar"></span>
     </nav>
 
     <div class="flex items-center gap-2 sm:gap-4">

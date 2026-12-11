@@ -101,173 +101,58 @@ export function initMobileScrollSpotlight(
   handles.observers.push(io);
 }
 
-const INK_STIFFNESS = 0.16;
-const INK_DAMPING = 0.72;
-const INK_EPSILON = 0.15;
-const LEAVE_GRACE_MS = 90;
+const NAV_FLOW_KEY = 'l0-nav-flow';
 
-interface InkRailState {
-  syncImmediate: () => void;
-  syncSmooth: () => void;
-  cleanup: () => void;
+export type FlowSide = 'left' | 'right';
+
+export function detectClickFlowSide(el: HTMLElement, clientX: number): FlowSide {
+  const rect = el.getBoundingClientRect();
+  if (!rect.width || clientX <= 0) return 'left';
+  return clientX - rect.left <= rect.width / 2 ? 'left' : 'right';
 }
 
-let activeRails: InkRailState[] = [];
-let railResizeBound = false;
-
-export function syncLiquidInkRails(immediate = false): void {
-  activeRails.forEach((r) => (immediate ? r.syncImmediate() : r.syncSmooth()));
+export function triggerPillFlow(el: HTMLElement, side: FlowSide): void {
+  el.removeAttribute('data-flow');
+  // Force one clean animation restart for repeated same-element clicks
+  requestAnimationFrame(() => {
+    el.setAttribute('data-flow', side);
+  });
 }
 
-export function cleanupLiquidInkRails(): void {
-  activeRails.forEach((r) => r.cleanup());
-  activeRails = [];
-}
+export function initDirectionalNavPills(reducedMotion: boolean): void {
+  const navGroup = document.querySelector<HTMLElement>('[data-pill-group="nav"]');
+  if (!navGroup) return;
 
-export function initLiquidInkRails(reducedMotion: boolean): void {
-  cleanupLiquidInkRails();
-
-  if (!railResizeBound) {
-    railResizeBound = true;
-    window.addEventListener('resize', () => syncLiquidInkRails(true), { passive: true });
-  }
-
-  const rails = document.querySelectorAll<HTMLElement>('[data-liquid-rail]');
-  rails.forEach((rail) => {
-    const ink = rail.querySelector<HTMLElement>('[data-liquid-ink]');
-    const items = Array.from(rail.querySelectorAll<HTMLElement>('[data-liquid-item]'));
-    if (!ink || !items.length) return;
-
-    const bottomOffset = Number(rail.getAttribute('data-ink-offset') || '10');
-
-    let curX = 0;
-    let curY = 0;
-    let curW = 0;
-    let vx = 0;
-    let vy = 0;
-    let vw = 0;
-    let tgtX = 0;
-    let tgtY = 0;
-    let tgtW = 0;
-    let visible = false;
-    let initialized = false;
-    let rafId = 0;
-    let leaveTimer = 0;
-
-    const applyTransform = () => {
-      ink.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scaleX(${Math.max(0, curW).toFixed(2)})`;
-    };
-
-    const tick = () => {
-      vx = (vx + (tgtX - curX) * INK_STIFFNESS) * INK_DAMPING;
-      vy = (vy + (tgtY - curY) * INK_STIFFNESS) * INK_DAMPING;
-      vw = (vw + (tgtW - curW) * INK_STIFFNESS) * INK_DAMPING;
-
-      curX += vx;
-      curY += vy;
-      curW += vw;
-
-      const settled =
-        Math.abs(tgtX - curX) < INK_EPSILON &&
-        Math.abs(tgtY - curY) < INK_EPSILON &&
-        Math.abs(tgtW - curW) < INK_EPSILON &&
-        Math.abs(vx) < INK_EPSILON &&
-        Math.abs(vy) < INK_EPSILON &&
-        Math.abs(vw) < INK_EPSILON;
-
-      if (settled) {
-        curX = tgtX;
-        curY = tgtY;
-        curW = tgtW;
-        vx = vy = vw = 0;
-        applyTransform();
-        rafId = 0;
-      } else {
-        applyTransform();
-        rafId = requestAnimationFrame(tick);
+  const links = navGroup.querySelectorAll<HTMLAnchorElement>('[data-nav-pill]');
+  links.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const side = detectClickFlowSide(link, e.clientX);
+      try {
+        window.sessionStorage.setItem(NAV_FLOW_KEY, side);
+      } catch {
+        // Ignore restricted storage
       }
-    };
-
-    const getRestItem = (): HTMLElement | null =>
-      items.find(
-        (el) => el.getAttribute('aria-current') === 'page' || el.getAttribute('aria-pressed') === 'true'
-      ) || null;
-
-    const aimAt = (target: HTMLElement | null, immediate: boolean): void => {
-      if (leaveTimer) {
-        window.clearTimeout(leaveTimer);
-        leaveTimer = 0;
+      if (link.getAttribute('aria-current') === 'page' && !reducedMotion) {
+        triggerPillFlow(link, side);
       }
-      if (!target || target.offsetWidth === 0) {
-        visible = false;
-        ink.style.opacity = '0';
-        return;
-      }
-
-      tgtX = target.offsetLeft;
-      tgtY = target.offsetTop + target.offsetHeight - bottomOffset - 1;
-      tgtW = target.offsetWidth;
-
-      if (immediate || reducedMotion || !initialized || !visible) {
-        curX = tgtX;
-        curY = tgtY;
-        curW = tgtW;
-        vx = vy = vw = 0;
-        initialized = true;
-        visible = true;
-        applyTransform();
-        ink.style.opacity = '1';
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
-        return;
-      }
-
-      visible = true;
-      ink.style.opacity = '1';
-      if (!rafId) rafId = requestAnimationFrame(tick);
-    };
-
-    const syncImmediate = () => aimAt(getRestItem(), true);
-    const syncSmooth = () => aimAt(getRestItem(), false);
-
-    items.forEach((item) => {
-      item.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        aimAt(item, false);
-      });
-      item.addEventListener('focus', () => aimAt(item, false));
-    });
-
-    rail.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      if (leaveTimer) window.clearTimeout(leaveTimer);
-      leaveTimer = window.setTimeout(() => {
-        leaveTimer = 0;
-        syncSmooth();
-      }, LEAVE_GRACE_MS);
-    });
-
-    rail.addEventListener('focusout', (e) => {
-      const next = e.relatedTarget as Node | null;
-      if (!next || !rail.contains(next)) syncSmooth();
-    });
-
-    requestAnimationFrame(() => {
-      rail.setAttribute('data-liquid-rail', 'ready');
-      syncImmediate();
-    });
-
-    activeRails.push({
-      syncImmediate,
-      syncSmooth,
-      cleanup: () => {
-        if (rafId) cancelAnimationFrame(rafId);
-        if (leaveTimer) window.clearTimeout(leaveTimer);
-        rafId = 0;
-        leaveTimer = 0;
-      },
     });
   });
+
+  if (reducedMotion) return;
+
+  let pendingSide: FlowSide | null = null;
+  try {
+    const raw = window.sessionStorage.getItem(NAV_FLOW_KEY);
+    if (raw === 'left' || raw === 'right') {
+      pendingSide = raw;
+      window.sessionStorage.removeItem(NAV_FLOW_KEY);
+    }
+  } catch {
+    pendingSide = null;
+  }
+
+  if (pendingSide) {
+    const activeLink = navGroup.querySelector<HTMLElement>('[aria-current="page"]');
+    if (activeLink) triggerPillFlow(activeLink, pendingSide);
+  }
 }

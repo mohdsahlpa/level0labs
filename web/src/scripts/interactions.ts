@@ -1,6 +1,6 @@
 import Lenis from 'lenis';
 import { SITE } from '../data/site';
-import { syncLiquidInkRails, syncScrollVernier } from './surface-fx';
+import { detectClickFlowSide, syncScrollVernier, triggerPillFlow } from './surface-fx';
 
 const HEADER_OFFSET = -72;
 const LENIS_LERP = 0.085;
@@ -224,23 +224,27 @@ export function initDisciplinesAndDecode(handles: PageHandles, reducedMotion: bo
   });
 }
 
-export function initFieldLogFilter(handles: PageHandles): void {
+export function initFieldLogFilter(handles: PageHandles, reducedMotion = false): void {
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-field-filter]');
   const entries = document.querySelectorAll<HTMLElement>('[data-field-entry]');
   const countEl = document.querySelector<HTMLElement>('[data-field-filter-count]');
   if (!buttons.length || !entries.length) return;
 
   buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const selected = btn.getAttribute('data-field-filter') || 'all';
+      const side = detectClickFlowSide(btn, e.clientX);
       let visibleCount = 0;
 
       buttons.forEach((other) => {
         const isActive = other === btn;
         other.setAttribute('aria-pressed', String(isActive));
-        other.classList.toggle('text-oxide', isActive);
+        other.classList.toggle('text-ink-dark', isActive);
         other.classList.toggle('text-ink-dark-muted', !isActive);
+        if (!isActive) other.removeAttribute('data-flow');
       });
+
+      if (!reducedMotion) triggerPillFlow(btn, side);
 
       entries.forEach((entry) => {
         const match = selected === 'all' || entry.getAttribute('data-field-entry') === selected;
@@ -254,7 +258,6 @@ export function initFieldLogFilter(handles: PageHandles): void {
       if (countEl) countEl.textContent = `showing ${visibleCount} of ${entries.length} records`;
       handles.lenis?.resize();
       syncScrollVernier();
-      syncLiquidInkRails(false);
     });
   });
 }

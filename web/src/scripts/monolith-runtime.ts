@@ -21,8 +21,7 @@ import {
 } from './overlays';
 import {
   bindSurfaceGlobals,
-  cleanupLiquidInkRails,
-  initLiquidInkRails,
+  initDirectionalNavPills,
   initMobileScrollSpotlight,
   syncScrollVernier,
 } from './surface-fx';
@@ -107,7 +106,6 @@ function cleanupPage(e?: Event): void {
   resetOverlays(toggleScrollLock);
   cleanupInteractions(handles);
   cleanupFilaments();
-  cleanupLiquidInkRails();
 }
 
 function initPage(): void {
@@ -124,9 +122,9 @@ function initPage(): void {
   initRevealAndRail(handles, reducedMotion);
   initCrosshair(reducedMotion, isCoarse);
   initDisciplinesAndDecode(handles, reducedMotion);
-  initFieldLogFilter(handles);
+  initFieldLogFilter(handles, reducedMotion);
   initLiquidFilaments(reducedMotion);
-  initLiquidInkRails(reducedMotion);
+  initDirectionalNavPills(reducedMotion);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);
   initBriefingForm();

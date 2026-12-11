@@ -44,10 +44,9 @@ const filters = [
           data-field-filter-bar
         >
           <div
-            class="relative flex flex-wrap items-center gap-6"
+            class="flex flex-wrap items-center gap-2"
             role="group"
-            data-liquid-rail
-            data-ink-offset="8"
+            data-pill-group="filter"
             aria-label="filter field log by track"
           >
             {
@@ -55,18 +54,18 @@ const filters = [
                 <button
                   type="button"
                   data-field-filter={f.key}
-                  data-liquid-item
+                  data-nav-pill
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class:list={[
-                    'link-draw min-h-11 font-mono text-xs tracking-[0.04em] transition-colors',
-                    idx === 0 ? 'text-oxide' : 'text-ink-dark-muted hover:text-ink-dark',
+                    'nav-pill inline-flex min-h-10 items-center px-3.5 py-2 font-mono text-xs tracking-[0.04em]',
+                    idx === 0 ? 'text-ink-dark' : 'text-ink-dark-muted hover:text-ink-dark',
                   ]}
                 >
-                  {f.label}
+                  <span aria-hidden="true" class="nav-pill-fill"></span>
+                  <span>{f.label}</span>
                 </button>
               ))
             }
-            <span aria-hidden="true" data-liquid-ink class="liquid-ink-bar"></span>
           </div>
           <span data-field-filter-count aria-live="polite" class="font-mono text-xs text-ink-dark-muted tnum">
             showing {FIELD_LOG.length} of {FIELD_LOG.length} records
