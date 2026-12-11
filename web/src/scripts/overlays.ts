@@ -22,10 +22,12 @@ export function setBriefOpen(open: boolean): void {
   if (open) {
     lastFocused = document.activeElement as HTMLElement | null;
     modal.hidden = false;
+    modal.removeAttribute('inert');
     setBackgroundInert(true);
     closeBtn?.focus();
   } else {
     modal.hidden = true;
+    modal.setAttribute('inert', '');
     setBackgroundInert(false);
     lastFocused?.focus();
     lastFocused = null;
@@ -59,6 +61,7 @@ export function setCmdOpen(open: boolean): void {
   if (open) {
     lastFocused = document.activeElement as HTMLElement | null;
     modal.hidden = false;
+    modal.removeAttribute('inert');
     setBackgroundInert(true);
     if (input) {
       input.value = '';
@@ -70,6 +73,7 @@ export function setCmdOpen(open: boolean): void {
     });
   } else {
     modal.hidden = true;
+    modal.setAttribute('inert', '');
     setBackgroundInert(false);
     lastFocused?.focus();
     lastFocused = null;

@@ -52,14 +52,30 @@ export function preservePolarityAcrossSwap(newDocument: Document): void {
   else newDocument.documentElement.removeAttribute('data-polarity');
 }
 
+interface ViewTransitionLike {
+  ready: Promise<void>;
+  finished: Promise<void>;
+  skipTransition?: () => void;
+}
+
+let activeTransition: ViewTransitionLike | null = null;
+
 export function washPolarity(originX?: number, originY?: number): void {
   const next: SurfacePolarity = getCurrentPolarity() === 'chalk' ? 'void' : 'chalk';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const startVT = (
     document as Document & {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> };
+      startViewTransition?: (cb: () => void) => ViewTransitionLike;
     }
   ).startViewTransition;
+
+  if (activeTransition) {
+    activeTransition.skipTransition?.();
+    activeTransition = null;
+    document.documentElement.classList.remove('polarity-transitioning');
+    applyPolarity(next);
+    return;
+  }
 
   if (reducedMotion || typeof startVT !== 'function') {
     applyPolarity(next);
@@ -78,8 +94,10 @@ export function washPolarity(originX?: number, originY?: number): void {
 
   try {
     const vt = startVT.call(document, () => applyPolarity(next));
+    activeTransition = vt;
     vt.ready
       .then(() => {
+        if (activeTransition !== vt) return;
         root.animate(
           {
             clipPath: [
@@ -96,10 +114,14 @@ export function washPolarity(originX?: number, originY?: number): void {
       })
       .catch(() => {});
 
-    vt.finished.finally(() => {
-      root.classList.remove('polarity-transitioning');
-    });
+    vt.finished
+      .catch(() => {})
+      .finally(() => {
+        if (activeTransition === vt) activeTransition = null;
+        root.classList.remove('polarity-transitioning');
+      });
   } catch {
+    activeTransition = null;
     root.classList.remove('polarity-transitioning');
     applyPolarity(next);
   }
