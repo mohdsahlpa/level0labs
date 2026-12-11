@@ -22,10 +22,10 @@ const navLinks = [
   data-site-header
   class="site-header sticky top-0 z-50 h-[68px] border-b border-border-dark/60 bg-void/85 backdrop-blur-md"
 >
-  <div class="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-6 px-5 md:px-6">
+  <div class="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-4 px-5 md:px-6 lg:gap-6">
     <a
       href="/"
-      class="group inline-flex min-h-11 items-center gap-2.5 text-ink-dark transition-colors hover:text-oxide"
+      class="group inline-flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap text-ink-dark transition-colors hover:text-oxide"
       aria-label="level0 labs · home"
     >
       <BrandMark size={28} />
@@ -34,7 +34,7 @@ const navLinks = [
       </span>
     </a>
 
-    <nav aria-label="primary" data-pill-group="nav" class="hidden items-center gap-1 md:flex lg:gap-1.5">
+    <nav aria-label="primary" data-pill-group="nav" class="hidden items-center gap-1 lg:flex xl:gap-1.5">
       {
         navLinks.map((link) => {
           const isCurrent = activePath === link.match;
@@ -67,7 +67,7 @@ const navLinks = [
       }
     </nav>
 
-    <div class="flex items-center gap-2 sm:gap-4">
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
       <button
         type="button"
         data-polarity-wash
@@ -84,14 +84,14 @@ const navLinks = [
         data-cmd-open
         aria-label="⌘k open command palette"
         title="command palette (ctrl+k or /)"
-        class="hidden min-h-11 items-center px-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:text-oxide lg:inline-flex tnum"
+        class="hidden min-h-11 items-center px-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:text-oxide xl:inline-flex tnum"
       >
         ⌘k
       </button>
 
       <a
         href="/#briefing"
-        class="btn-hardware group hidden min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-oxide px-4 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover md:inline-flex"
+        class="btn-hardware group hidden min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-oxide px-4 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover lg:inline-flex"
       >
         <span>{SITE.primaryCta}</span>
         <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
@@ -103,7 +103,7 @@ const navLinks = [
         aria-expanded="false"
         aria-controls="mobile-drawer"
         aria-label="toggle navigation menu"
-        class="inline-flex h-11 w-11 flex-col items-center justify-center gap-[6px] text-ink-dark md:hidden"
+        class="inline-flex h-11 w-11 flex-col items-center justify-center gap-[6px] text-ink-dark lg:hidden"
       >
         <span class="menu-bar menu-bar-top" aria-hidden="true"></span>
         <span class="menu-bar menu-bar-bottom" aria-hidden="true"></span>
@@ -123,7 +123,7 @@ const navLinks = [
   data-state="closed"
   aria-hidden="true"
   inert
-  class="mobile-drawer flex flex-col justify-between px-6 pt-24 pb-10 md:hidden"
+  class="mobile-drawer flex flex-col justify-between px-6 pt-24 pb-10 lg:hidden"
 >
   <nav aria-label="mobile primary" class="divide-y divide-border-dark/60 border-y border-border-dark/60">
     {

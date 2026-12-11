@@ -28,7 +28,7 @@ import {
   syncScrollVernier,
 } from './surface-fx';
 
-const DESKTOP_BREAKPOINT = 768;
+const DESKTOP_BREAKPOINT = 1024;
 const HEADER_SCROLL_THRESHOLD = 18;
 
 const handles = createPageHandles();
