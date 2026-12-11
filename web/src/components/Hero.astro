@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import industrialSurface from '../assets/industrial-surface.jpg';
-import { SITE } from '../data/site';
+import { CAPACITY, SITE } from '../data/site';
 import CapacityLine from './CapacityLine.astro';
 ---
 
@@ -50,7 +50,7 @@ import CapacityLine from './CapacityLine.astro';
       </div>
 
       <p class="mt-5 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted tnum">
-        direct to {SITE.principal.name} · 24h reply · fixed scope &amp; 100% client-owned
+        direct to principal · {CAPACITY.response_sla_hours}h response
       </p>
     </div>
 

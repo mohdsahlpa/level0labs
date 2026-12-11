@@ -206,28 +206,44 @@ html.js-motion [data-reveal="visible"] {
 
 .link-draw {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  transition: color 200ms var(--ease-machined);
 }
 
-.link-draw::after {
+.link-draw::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background-color: var(--color-oxide);
-  transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform 280ms var(--ease-liquid);
+  inset: 7px -9px;
+  z-index: -1;
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0;
+  background-color: color-mix(in srgb, var(--color-oxide) 8%, var(--color-elevated));
+  border: 1px solid color-mix(in srgb, var(--color-oxide) 22%, var(--color-border-dark));
+  transform: scale(0.97);
+  transition:
+    opacity 220ms var(--ease-machined),
+    transform 260ms var(--ease-liquid);
 }
 
-.link-draw:hover::after,
-.link-draw:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left center;
+html[data-polarity="chalk"] .link-draw::before {
+  background-color: color-mix(in srgb, var(--color-oxide) 7%, var(--color-elevated));
+  border-color: color-mix(in srgb, var(--color-oxide) 22%, var(--color-border-dark-strong));
+}
+
+@media (hover: hover) {
+  .link-draw:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.link-draw:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .link-draw > [aria-hidden="true"] {

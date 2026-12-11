@@ -1,5 +1,5 @@
 import Lenis from 'lenis';
-import { SITE } from '../data/site';
+import { CAPACITY, SITE } from '../data/site';
 import { detectClickFlowSide, syncScrollVernier, triggerPillFlow } from './surface-fx';
 
 const HEADER_OFFSET = -72;
@@ -479,7 +479,7 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
       if (res.ok && json.ok) {
         status.replaceChildren(
           document.createTextNode(
-            `[brief delivered] ${SITE.principal.name} received your note and replies directly within 24 hours.`
+            `[brief delivered] ${SITE.principal.name} received your note and replies directly within ${CAPACITY.response_sla_hours} hours.`
           )
         );
         status.hidden = false;
