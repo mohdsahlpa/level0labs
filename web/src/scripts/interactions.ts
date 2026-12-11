@@ -261,12 +261,44 @@ export function initBriefingForm(): void {
   const status = document.querySelector<HTMLElement>('[data-briefing-status]');
   if (!form || !status) return;
 
-  form.addEventListener('submit', (e) => {
+  const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  const renderFallback = (sender: string, contact: string, notes: string): void => {
+    const waText = encodeURIComponent(`hi sahl, L⁰ labs briefing\nfrom: ${sender}\ncontact: ${contact}\n\nscope:\n${notes}`);
+    const waHref = `${SITE.whatsapp.url}?text=${waText}`;
+    const subject = encodeURIComponent(`L⁰ briefing // ${sender.toLowerCase()}`);
+    const body = encodeURIComponent(`from: ${sender}\nreply via: ${contact}\n\nscope:\n${notes}`);
+    const mailtoHref = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+
+    const waLink = document.createElement('a');
+    waLink.href = waHref;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.className = 'underline text-oxide';
+    waLink.textContent = `send directly on whatsapp (${SITE.whatsapp.display})`;
+
+    const mailLink = document.createElement('a');
+    mailLink.href = mailtoHref;
+    mailLink.className = 'underline';
+    mailLink.textContent = `open email (${SITE.email})`;
+
+    status.replaceChildren(
+      document.createTextNode('[brief prepared] '),
+      waLink,
+      document.createTextNode(' or '),
+      mailLink,
+      document.createTextNode('.')
+    );
+    status.hidden = false;
+  };
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
     const sender = String(data.get('sender') || '').trim();
     const contact = String(data.get('contact') || '').trim();
     const notes = String(data.get('notes') || '').trim();
+    const honeypot = String(data.get('company_website') || '').trim();
 
     const checks: Array<[string, string]> = [
       ['sender', sender ? '' : 'enter your name & organization.'],
@@ -289,21 +321,38 @@ export function initBriefingForm(): void {
       return;
     }
 
-    const subject = encodeURIComponent(`L⁰ briefing // ${sender.toLowerCase()}`);
-    const body = encodeURIComponent(`from: ${sender}\nreply via: ${contact}\n\nscope:\n${notes}`);
-    const mailtoHref = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    const originalLabel = submitBtn?.textContent || SITE.primaryCta;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'sending brief...';
+    }
 
-    const link = document.createElement('a');
-    link.href = mailtoHref;
-    link.className = 'underline';
-    link.textContent = `email ${SITE.email} directly`;
+    try {
+      const res = await fetch('/api/brief', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sender, contact, notes, company_website: honeypot }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean };
 
-    status.replaceChildren(
-      document.createTextNode('[brief ready] opening your mail client. if it did not open, '),
-      link,
-      document.createTextNode('.')
-    );
-    status.hidden = false;
-    window.location.href = mailtoHref;
+      if (res.ok && json.ok) {
+        status.replaceChildren(
+          document.createTextNode(
+            `[brief delivered] ${SITE.principal.name} received your note and replies directly within 24 hours.`
+          )
+        );
+        status.hidden = false;
+        form.reset();
+      } else {
+        renderFallback(sender, contact, notes);
+      }
+    } catch {
+      renderFallback(sender, contact, notes);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    }
   });
 }

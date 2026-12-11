@@ -23,6 +23,7 @@ REQUIRED_DIST_FILES = [
     "field-log/index.html",
     "security/index.html",
     "intelligence/index.html",
+    "404.html",
     "_headers",
     "robots.txt",
     "llms.txt",
@@ -30,6 +31,10 @@ REQUIRED_DIST_FILES = [
     "sitemap-index.xml",
     "sitemap-0.xml",
     "favicon.svg",
+    "favicon-32x32.png",
+    "favicon.ico",
+    "apple-touch-icon.png",
+    "site.webmanifest",
     "og-image.png",
 ]
 

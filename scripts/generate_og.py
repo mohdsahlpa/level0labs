@@ -125,7 +125,48 @@ def main() -> int:
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT_PATH, format="PNG", optimize=True)
     print(f"[OK] generated {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} kb · all text bounds verified)")
+
+    generate_icons()
     return 0
+
+
+def render_l0_icon(size: int) -> Image.Image:
+    ss = 4
+    w = size * ss
+    icon = Image.new("RGB", (w, w), COLOR_VOID)
+    d = ImageDraw.Draw(icon)
+    s = w / 120.0
+    # Subtle 1px frame at larger sizes
+    if size >= 64:
+        d.rectangle([0, 0, w - 1, w - 1], outline=COLOR_BORDER, width=max(1, int(ss)))
+    # Exact raised-exponent L⁰ master coordinates (21..77 / 28..108, 0 at 73..99 / 15..53)
+    d.polygon(
+        [
+            (21 * s, 28 * s),
+            (37 * s, 28 * s),
+            (37 * s, 92 * s),
+            (77 * s, 92 * s),
+            (77 * s, 108 * s),
+            (21 * s, 108 * s),
+        ],
+        fill=COLOR_CHALK,
+    )
+    d.rounded_rectangle([73 * s, 15 * s, 99 * s, 53 * s], radius=13 * s, fill=COLOR_OXIDE)
+    d.rounded_rectangle([81.5 * s, 23.5 * s, 90.5 * s, 44.5 * s], radius=4.5 * s, fill=COLOR_VOID)
+    return icon.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def generate_icons() -> None:
+    pub = ROOT / "web" / "public"
+    apple = render_l0_icon(180)
+    apple.save(pub / "apple-touch-icon.png", format="PNG", optimize=True)
+
+    f32 = render_l0_icon(32)
+    f32.save(pub / "favicon-32x32.png", format="PNG", optimize=True)
+
+    f16 = render_l0_icon(16)
+    f32.save(pub / "favicon.ico", format="ICO", sizes=[(32, 32), (16, 16)], append_images=[f16])
+    print(f"[OK] generated apple-touch-icon.png (180x180), favicon-32x32.png & favicon.ico")
 
 
 if __name__ == "__main__":

@@ -7,6 +7,15 @@ export const SITE = {
   legalName: 'level0 labs',
   url: 'https://level0labs.com',
   email: 'brief@level0labs.com',
+  whatsapp: {
+    display: '+91 9562684814',
+    e164: '+91-9562684814',
+    url: 'https://wa.me/919562684814',
+  },
+  social: {
+    github: 'https://github.com/mohdsahlpa',
+    linkedin: 'https://www.linkedin.com/in/mohdsahl/',
+  },
   motto: 'zero layers. pure signal.',
   secondaryStatement: 'quiet systems. undeniable proof.',
   title: 'L⁰ labs · custom software, security engineering, web & lab products',

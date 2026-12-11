@@ -197,6 +197,33 @@ const depthNodes = [
       <button type="button" data-cmd-action="copy-email" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
         <span>copy {SITE.email}</span><span class="text-ink-dark-muted">clipboard</span>
       </button>
+      <a
+        href={SITE.whatsapp.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cmd-action="ext:whatsapp"
+        class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated"
+      >
+        <span>open whatsapp ({SITE.whatsapp.display})</span><span class="text-oxide">direct ↗</span>
+      </a>
+      <a
+        href={SITE.social.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cmd-action="ext:github"
+        class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated"
+      >
+        <span>open github (@mohdsahlpa)</span><span class="text-ink-dark-muted">external ↗</span>
+      </a>
+      <a
+        href={SITE.social.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cmd-action="ext:linkedin"
+        class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated"
+      >
+        <span>open linkedin (/in/mohdsahl)</span><span class="text-ink-dark-muted">external ↗</span>
+      </a>
     </div>
 
     <pre

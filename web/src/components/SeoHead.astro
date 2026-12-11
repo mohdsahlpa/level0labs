@@ -5,7 +5,8 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
-  pageKind?: 'home' | 'field-log' | 'security' | 'intelligence';
+  pageKind?: 'home' | 'field-log' | 'security' | 'intelligence' | 'not-found';
+  noindex?: boolean;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   description = SITE.description,
   canonicalPath = '/',
   pageKind = 'home',
+  noindex = false,
 } = Astro.props;
 
 const normalizedPath =
@@ -33,6 +35,16 @@ const baseGraph: Record<string, unknown>[] = [
     slogan: SITE.motto,
     description: SITE.description,
     email: SITE.email,
+    telephone: SITE.whatsapp.e164,
+    sameAs: [SITE.social.github, SITE.social.linkedin],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'project briefing',
+      email: SITE.email,
+      telephone: SITE.whatsapp.e164,
+      url: SITE.whatsapp.url,
+      availableLanguage: ['en', 'ml'],
+    },
     founder: { '@id': `${SITE.url}/#principal` },
     address: {
       '@type': 'PostalAddress',
@@ -69,6 +81,7 @@ const baseGraph: Record<string, unknown>[] = [
     name: SITE.principal.name,
     jobTitle: SITE.principal.title,
     worksFor: { '@id': `${SITE.url}/#org` },
+    sameAs: [SITE.social.github, SITE.social.linkedin],
     address: {
       '@type': 'PostalAddress',
       addressLocality: SITE.principal.city,
@@ -187,10 +200,17 @@ const jsonLdGraph = {
 <meta name="theme-color" content="#0E1012" />
 <meta
   name="robots"
-  content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+  content={
+    noindex
+      ? 'noindex, follow'
+      : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+  }
 />
 <link rel="canonical" href={canonicalUrl} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="text/plain" title="L⁰ labs llm reference" href="/llms.txt" />
 

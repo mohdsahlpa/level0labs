@@ -15,6 +15,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !page.endsWith('/404') && !page.endsWith('/404/'),
       changefreq: 'weekly',
       priority: 0.8,
       lastmod: new Date(capacity.updated_at),

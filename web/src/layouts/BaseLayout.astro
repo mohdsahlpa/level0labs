@@ -13,7 +13,8 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
-  pageKind?: 'home' | 'field-log' | 'security' | 'intelligence';
+  pageKind?: 'home' | 'field-log' | 'security' | 'intelligence' | 'not-found';
+  noindex?: boolean;
 }
 
 const props = Astro.props;

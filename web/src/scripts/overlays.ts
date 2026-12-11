@@ -105,6 +105,10 @@ function readCapacityJson(): string {
 }
 
 function executeCommand(action: string, output: HTMLElement | null): void {
+  if (action.startsWith('ext:')) {
+    setCmdOpen(false);
+    return;
+  }
   if (action.startsWith('route:')) {
     setCmdOpen(false);
     navigate(action.slice(6));
@@ -142,7 +146,7 @@ function bindCommandPalette(): void {
   const modal = document.querySelector<HTMLElement>('[data-cmd-modal]');
   const input = document.querySelector<HTMLInputElement>('[data-cmd-input]');
   const output = document.querySelector<HTMLElement>('[data-cmd-output]');
-  const actions = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cmd-action]'));
+  const actions = Array.from(document.querySelectorAll<HTMLElement>('[data-cmd-action]'));
 
   document.querySelectorAll<HTMLButtonElement>('[data-cmd-open]').forEach((btn) =>
     btn.addEventListener('click', () => setCmdOpen(true))
@@ -163,7 +167,7 @@ function bindCommandPalette(): void {
   modal?.addEventListener('keydown', (e) => {
     const visible = actions.filter((btn) => !btn.hidden);
     if (!visible.length) return;
-    const currentIndex = visible.indexOf(document.activeElement as HTMLButtonElement);
+    const currentIndex = visible.indexOf(document.activeElement as HTMLElement);
 
     if (e.key === 'ArrowDown') {
       e.preventDefault();

@@ -1,6 +1,6 @@
-# `web/` — L⁰ labs landing page & edge site
+# `web/` — L⁰ labs edge site & briefing intake
 
-> Static-first **Astro 5 + Tailwind CSS v4** 3-route site (`/`, `/field-log`, `/lab`) engineered for **Cloudflare Pages** with zero cookies, zero third-party trackers, full SEO/AEO/GEO metadata, WCAG 2.2 AA accessibility, and modular TypeScript islands.
+> Static-first **Astro 5 + Tailwind CSS v4** 4-route site (`/`, `/field-log`, `/security`, `/intelligence`, plus custom `/404`) engineered for **Cloudflare Pages** with zero cookies, zero third-party trackers, full SEO/AEO/GEO metadata, WCAG 2.2 AA accessibility, dual-polarity radial wash, liquid spring filaments, and a Cloudflare Pages `/api/brief` endpoint.
 
 ## Local Development
 ```powershell
@@ -24,7 +24,10 @@ python scripts/verify_web.py
 - **Root directory:** `web`
 - **Node version:** `20+`
 - **Edge headers:** Applied from `public/_headers` (strict `CSP`, `HSTS`, `COOP`, `CORP`, immutable `/_astro/*` caching, and `X-L0-Signal` headers).
+- **Briefing intake function (`functions/api/brief.ts`):**
+  - Optional environment secrets in Cloudflare Pages: `RESEND_API_KEY` (required for direct email delivery), plus optional `RESEND_TO_EMAIL` (defaults to `brief@level0labs.com`) and `RESEND_FROM_EMAIL`.
+  - If `RESEND_API_KEY` is unset (or running locally), `#briefing` gracefully surfaces pre-filled direct WhatsApp (`+91 9562684814`) and `mailto:` links so zero inquiries are lost.
 
 ## Updating Live Capacity & Contact
-- Edit `../ops/CAPACITY.json` and rebuild to update live slot status across the Hero, Mobile Drawer, Briefing section, Command Palette, JSON-LD `dateModified`, and sitemap `lastmod`.
-- Update `SITE.email` in `src/data/site.ts` and `public/llms-full.txt` before final production cutover.
+- Edit `../ops/CAPACITY.json` (up to 5 concurrent project slots) and rebuild to update live capacity across the Hero, Mobile Drawer, Briefing section, Command Palette, JSON-LD `dateModified`, and sitemap `lastmod`.
+- Verified contact & social profiles live in `src/data/site.ts` and `public/llms-full.txt`.

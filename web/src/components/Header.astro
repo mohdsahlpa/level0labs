@@ -164,8 +164,18 @@ const navLinks = [
       <span aria-hidden="true">→</span>
     </a>
 
-    <div class="flex items-center justify-between pt-2 font-mono text-xs text-ink-dark-muted">
-      <a href={`mailto:${SITE.email}`} class="inline-flex min-h-11 items-center hover:text-oxide">{SITE.email}</a>
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 font-mono text-xs text-ink-dark-muted">
+      <div class="flex items-center gap-4">
+        <a href={`mailto:${SITE.email}`} class="inline-flex min-h-11 items-center hover:text-oxide">{SITE.email}</a>
+        <a
+          href={SITE.whatsapp.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center hover:text-oxide"
+        >
+          whatsapp
+        </a>
+      </div>
       <button
         type="button"
         data-polarity-wash

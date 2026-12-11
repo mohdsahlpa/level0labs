@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import BriefingAndFooter from '../components/BriefingAndFooter.astro';
+import Overlays from '../components/Overlays.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="404 · route not found · L⁰ labs"
+  description="requested route does not exist on L⁰ labs. return to the main index, inspect active builds and products in the field log, or initiate a briefing."
+  canonicalPath="/404"
+  pageKind="not-found"
+  noindex={true}
+>
+  <Header />
+  <main id="main">
+    <section class="py-24 md:py-32">
+      <div class="mx-auto max-w-[1160px] px-5 md:px-6">
+        <div class="max-w-[56ch]">
+          <div class="font-mono text-xs text-oxide tnum">404 // signal not found</div>
+          <h1 class="mt-4 text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[54px]">
+            nothing at this address.
+          </h1>
+          <p class="mt-5 text-base leading-[1.7] text-ink-dark-muted">
+            the page you requested has moved or does not exist. return to the L⁰ labs index or
+            inspect active work in the field log.
+          </p>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center gap-7 border-t border-border-dark/80 pt-10">
+          <a
+            href="/"
+            class="btn-hardware inline-flex min-h-11 items-center rounded-[2px] bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
+          >
+            return to index
+          </a>
+          <a href="/field-log" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
+            <span>open field log</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/#briefing" class="link-draw min-h-11 font-mono text-xs text-ink-dark-muted hover:text-oxide">
+            <span>{SITE.primaryCta}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <BriefingAndFooter showBriefing={false} showFaq={false} />
+  </main>
+  <Overlays showRail={false} />
+</BaseLayout>

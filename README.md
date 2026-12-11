@@ -28,24 +28,25 @@ level0labs/
 │   ├── OFFERS_AND_SCOPE.md   # Productized 3-tier offer ladder & scope boundaries
 │   ├── CAPACITY.json         # Single source of truth for live slot availability
 │   ├── GIT_WORKFLOW.md       # Monolith branching, Conventional Commits & subtree split guide
-│   ├── decisions/            # ADRs (ADR-0001, ADR-0002, ADR-0003)
+│   ├── decisions/            # ADRs (ADR-0001 through ADR-0004)
 │   └── briefs/               # Private numbered client dossiers (gitignored)
 ├── templates/
 │   ├── brief-dossier.html    # Print-ready Archival Chalk client proposal (zero external fonts)
 │   ├── brief-dossier.md      # Markdown source template
 │   ├── verification-ledger.md# Client-owned post-build proof ledger
 │   └── field-log-entry.md    # Honest Field Log / case study schema
-├── web/                      # Astro 5 + Tailwind v4 3-route edge site (/, /field-log, /lab)
-│   ├── README.md             # Local dev & Cloudflare Pages deployment guide
+├── web/                      # Astro 5 + Tailwind v4 4-route edge site (/, /field-log, /security, /intelligence) + /404 & /api/brief
+│   ├── README.md             # Local dev, Cloudflare Pages & Resend env setup guide
 │   ├── SITE_ARCHITECTURE.md  # Route, JSON-LD & modular client runtime overview
-│   ├── public/               # _headers, robots.txt, llms.txt, llms-full.txt, og-image.png
+│   ├── functions/api/        # Cloudflare Pages Function (/api/brief)
+│   ├── public/               # _headers, robots.txt, llms.txt, llms-full.txt, og-image.png, icons, webmanifest
 │   └── src/                  # Astro pages, components, data/site.ts, modular scripts/
 ├── lab/
-│   └── README.md             # Registry of browser-local WASM / engineering instruments
+│   └── README.md             # Internal R&D archive of browser-local WASM / engineering instruments
 └── scripts/
     ├── verify_monolith.py    # Monolith QA: inventory, DESIGN.md, WCAG 2.2 AA contrast, JSON, SVGs
-    ├── verify_web.py         # 3-route Web QA: SEO/AEO/GEO, JSON-LD, CSP, a11y, ADR-0002 casing
-    ├── generate_og.py        # Generates 1200x630 Void Graphite OpenGraph PNG
+    ├── verify_web.py         # 4-route Web QA: SEO/AEO/GEO, JSON-LD, CSP, a11y, ADR-0002 casing, icons & 404
+    ├── generate_og.py        # Generates 1200x630 OpenGraph PNG + apple-touch-icon, PNG & ICO favicons
     └── new_brief.py          # CLI generator for numbered client briefs (brief // L⁰-xxx)
 ```
 
@@ -53,7 +54,7 @@ level0labs/
 
 ## 01 / core commands
 
-### Verify Monolith & Built 3-Route Site
+### Verify Monolith & Built 4-Route Site
 ```powershell
 cd web && npm run build && cd ..
 python scripts/verify_monolith.py

@@ -34,6 +34,16 @@ const { showBriefing = true, showFaq = true } = Astro.props;
         </p>
 
         <form data-briefing-form novalidate class="mt-12 space-y-8">
+          <div class="sr-only" aria-hidden="true">
+            <label for="brief-company-website">leave this field empty</label>
+            <input
+              id="brief-company-website"
+              name="company_website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
           <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
             <div>
               <label for="brief-sender" class="block font-mono text-xs text-ink-dark-muted">
@@ -110,10 +120,20 @@ const { showBriefing = true, showFaq = true } = Astro.props;
             </button>
 
             <a
+              href={`${SITE.whatsapp.url}?text=${encodeURIComponent('hi sahl, reaching out regarding a L⁰ labs briefing.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide"
+            >
+              <span>whatsapp {SITE.whatsapp.display}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
               href={`mailto:${SITE.email}?subject=L⁰%20labs%20briefing`}
               class="link-draw min-h-11 font-mono text-xs text-ink-dark-muted hover:text-oxide"
             >
-              <span>or write directly: {SITE.email}</span>
+              <span>{SITE.email}</span>
             </a>
           </div>
 
@@ -214,6 +234,30 @@ const { showBriefing = true, showFaq = true } = Astro.props;
       >
         ⌘k
       </button>
+      <a
+        href={SITE.social.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center hover:text-oxide"
+      >
+        github
+      </a>
+      <a
+        href={SITE.social.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center hover:text-oxide"
+      >
+        linkedin
+      </a>
+      <a
+        href={SITE.whatsapp.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center hover:text-oxide"
+      >
+        whatsapp
+      </a>
       <a href="/llms.txt" class="inline-flex min-h-11 items-center hover:text-oxide">llms.txt</a>
       <a href="/sitemap-index.xml" class="inline-flex min-h-11 items-center hover:text-oxide">sitemap</a>
       <span>0 trackers</span>
