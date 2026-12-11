@@ -558,19 +558,46 @@ html[data-polarity="chalk"] .nav-pill-fill::after {
   transform: translate3d(0, 0, 0);
 }
 
-@keyframes l0-signal-pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
+/* ── Vintage Industrial LED Bar Flicker (Capacity Slots) ────────────────── */
+@keyframes l0-pip-core {
+  0%, 34%, 38%, 79%, 83%, 100% {
+    opacity: 0.96;
   }
-  50% {
-    opacity: 0.42;
-    transform: scale(0.84);
+  36% {
+    opacity: 0.62;
+  }
+  81% {
+    opacity: 0.72;
   }
 }
 
-.signal-dot {
-  animation: l0-signal-pulse 2.6s var(--ease-machined) infinite;
+@keyframes l0-pip-edge {
+  0%, 58%, 67%, 100% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.34;
+  }
+  62% {
+    opacity: 0.92;
+  }
+  64.5% {
+    opacity: 0.46;
+  }
+  88% {
+    opacity: 0.84;
+  }
+  90% {
+    opacity: 1;
+  }
+}
+
+.slot-pip-core {
+  animation: l0-pip-core var(--pip-dur, 7.1s) steps(1, end) var(--pip-delay, 0s) infinite;
+}
+
+.slot-pip-edge {
+  animation: l0-pip-edge var(--pip-dur, 4.7s) steps(1, end) var(--pip-delay, -0.9s) infinite;
 }
 
 @keyframes l0-btn-sheen {
