@@ -81,6 +81,14 @@ const featured = [
               <p class="mt-4 font-mono text-xs leading-[1.65] text-ink-dark-muted">
                 {entry.verification}
               </p>
+
+              <a
+                href={`/field-log#${fieldLogAnchorId(entry.id)}`}
+                class="link-draw mt-5 min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
+              >
+                <span>inspect {entry.id} dossier</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
         ))

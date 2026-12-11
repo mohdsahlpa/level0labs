@@ -8,6 +8,8 @@ interface BriefPayload {
   sender?: string;
   contact?: string;
   notes?: string;
+  tier?: string;
+  scopes?: string[];
   company_website?: string;
 }
 
@@ -39,6 +41,13 @@ export async function onRequestPost(context: {
   const sender = String(payload.sender || '').trim().slice(0, 140);
   const contact = String(payload.contact || '').trim().slice(0, 160);
   const notes = String(payload.notes || '').trim().slice(0, 4000);
+  const tier = String(payload.tier || '').trim().slice(0, 60);
+  const scopes = Array.isArray(payload.scopes)
+    ? payload.scopes
+        .map((s) => String(s || '').trim().slice(0, 40))
+        .filter(Boolean)
+        .slice(0, 6)
+    : [];
 
   if (!sender || !contact || notes.length < 10) {
     return respond({ ok: false, error: 'complete all required fields (10+ characters in scope)' }, 400);
@@ -52,6 +61,13 @@ export async function onRequestPost(context: {
   const toEmail = context.env.RESEND_TO_EMAIL || 'brief@level0labs.com';
   const fromEmail = context.env.RESEND_FROM_EMAIL || 'L⁰ labs <brief@level0labs.com>';
 
+  const metaLines = [
+    tier ? `tier: ${tier}` : '',
+    scopes.length ? `focus: ${scopes.join(', ')}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
   const mailRes = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -62,7 +78,7 @@ export async function onRequestPost(context: {
       from: fromEmail,
       to: [toEmail],
       subject: `L⁰ briefing // ${sender.toLowerCase()}`,
-      text: `from: ${sender}\nreply via: ${contact}\n\nscope:\n${notes}\n\nsource: https://level0labs.com/#briefing`,
+      text: `from: ${sender}\nreply via: ${contact}${metaLines ? `\n${metaLines}` : ''}\n\nscope:\n${notes}\n\nsource: https://level0labs.com/#briefing`,
     }),
   });
 

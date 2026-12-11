@@ -24,13 +24,14 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
 
     <div class="spotlight-list mt-14 border-t border-border-dark/80">
       {
-        DISCIPLINES.map((d) =>
-          d.status === 'active' ? (
+        DISCIPLINES.map((d) => {
+          const defaultOpen = d.index === '00';
+          return d.status === 'active' ? (
             <div data-spotlight-item class="border-b border-border-dark/80">
               <button
                 type="button"
                 data-discipline-trigger
-                aria-expanded="false"
+                aria-expanded={defaultOpen ? 'true' : 'false'}
                 aria-controls={`discipline-panel-${d.index}`}
                 class="group flex w-full min-h-[84px] items-center justify-between gap-6 py-6 text-left"
               >
@@ -54,9 +55,9 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
 
               <div
                 id={`discipline-panel-${d.index}`}
-                data-open="false"
-                aria-hidden="true"
-                inert
+                data-open={defaultOpen ? 'true' : 'false'}
+                aria-hidden={defaultOpen ? 'false' : 'true'}
+                inert={!defaultOpen ? true : undefined}
                 class="accordion-body"
               >
                 <div class="accordion-inner">
@@ -118,8 +119,8 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
                 </span>
               </a>
             </div>
-          )
-        )
+          );
+        })
       }
     </div>
   </div>

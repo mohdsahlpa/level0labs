@@ -9,6 +9,14 @@ interface Props {
 }
 
 const { showBriefing = true, showFaq = true } = Astro.props;
+
+const scopeChips = [
+  'landing page',
+  'online store',
+  'custom software',
+  'automation',
+  'agency offload',
+] as const;
 ---
 
 {
@@ -44,8 +52,26 @@ const { showBriefing = true, showFaq = true } = Astro.props;
               autocomplete="off"
             />
           </div>
+          <input type="hidden" name="tier" value="" data-brief-tier-input />
+
+          <div
+            data-brief-tier-banner
+            hidden
+            class="inline-flex items-center gap-2.5 border-l-2 border-oxide pl-3 font-mono text-xs text-ink-dark"
+          >
+            <span>tier: <span data-brief-tier-label class="text-oxide"></span></span>
+            <button
+              type="button"
+              data-brief-tier-clear
+              aria-label="clear selected tier"
+              class="inline-flex min-h-8 min-w-8 items-center justify-center text-ink-dark-muted hover:text-oxide"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+
           <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
-            <div>
+            <div class="field-group">
               <label for="brief-sender" class="block font-mono text-xs text-ink-dark-muted">
                 name &amp; organization <span class="text-oxide">*</span>
               </label>
@@ -66,7 +92,7 @@ const { showBriefing = true, showFaq = true } = Astro.props;
               ></span>
             </div>
 
-            <div>
+            <div class="field-group">
               <label for="brief-contact" class="block font-mono text-xs text-ink-dark-muted">
                 email or whatsapp <span class="text-oxide">*</span>
               </label>
@@ -89,6 +115,29 @@ const { showBriefing = true, showFaq = true } = Astro.props;
           </div>
 
           <div>
+            <div class="font-mono text-xs text-ink-dark-muted">scope focus (optional)</div>
+            <div
+              class="mt-3 flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label="select project scope focus"
+            >
+              {
+                scopeChips.map((chip) => (
+                  <button
+                    type="button"
+                    data-scope-chip={chip}
+                    aria-pressed="false"
+                    class="nav-pill inline-flex items-center border border-border-dark/80 px-2.5 py-1 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted hover:text-ink-dark"
+                  >
+                    <span aria-hidden="true" class="nav-pill-fill"></span>
+                    <span>{chip}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="field-group">
             <label for="brief-notes" class="block font-mono text-xs text-ink-dark-muted">
               what are we building? <span class="text-oxide">*</span>
             </label>
@@ -97,8 +146,9 @@ const { showBriefing = true, showFaq = true } = Astro.props;
               name="notes"
               rows="3"
               required
+              placeholder="goal, timeline, or current bottleneck..."
               aria-describedby="brief-notes-help brief-notes-error"
-              class="field-line resize-y"
+              class="field-line resize-y placeholder:text-ink-dark-muted/55"
             ></textarea>
             <span id="brief-notes-help" class="mt-1.5 block font-mono text-[11px] text-ink-dark-muted">
               landing page, online store, custom software, automation, product collaboration, or agency offload.
@@ -129,12 +179,21 @@ const { showBriefing = true, showFaq = true } = Astro.props;
               <span aria-hidden="true">↗</span>
             </a>
 
-            <a
-              href={`mailto:${SITE.email}?subject=L⁰%20labs%20briefing`}
-              class="link-draw min-h-11 font-mono text-xs text-ink-dark-muted hover:text-oxide"
-            >
-              <span>{SITE.email}</span>
-            </a>
+            <span class="inline-flex items-center gap-2 font-mono text-xs text-ink-dark-muted">
+              <a
+                href={`mailto:${SITE.email}?subject=L⁰%20labs%20briefing`}
+                class="link-draw min-h-11 hover:text-oxide"
+              >
+                <span>{SITE.email}</span>
+              </a>
+              <button
+                type="button"
+                data-copy-email
+                class="inline-flex min-h-11 items-center text-[11px] text-ink-dark-muted hover:text-oxide"
+              >
+                [copy]
+              </button>
+            </span>
           </div>
 
           <div

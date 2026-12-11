@@ -262,19 +262,95 @@ export function initFieldLogFilter(handles: PageHandles, reducedMotion = false):
   });
 }
 
-export function initBriefingForm(): void {
+export function initBriefingForm(handles: PageHandles, reducedMotion = false): void {
   const form = document.querySelector<HTMLFormElement>('[data-briefing-form]');
   const status = document.querySelector<HTMLElement>('[data-briefing-status]');
   if (!form || !status) return;
 
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const tierInput = form.querySelector<HTMLInputElement>('[data-brief-tier-input]');
+  const tierBanner = form.querySelector<HTMLElement>('[data-brief-tier-banner]');
+  const tierLabel = form.querySelector<HTMLElement>('[data-brief-tier-label]');
+  const tierClear = form.querySelector<HTMLButtonElement>('[data-brief-tier-clear]');
+  const notesField = form.querySelector<HTMLTextAreaElement>('#brief-notes');
+  const scopeChips = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-scope-chip]'));
+  const selectedScopes = new Set<string>();
 
-  const renderFallback = (sender: string, contact: string, notes: string): void => {
-    const waText = encodeURIComponent(`hi sahl, L⁰ labs briefing\nfrom: ${sender}\ncontact: ${contact}\n\nscope:\n${notes}`);
+  const setTier = (tier: string): void => {
+    if (tierInput) tierInput.value = tier;
+    if (tierLabel) tierLabel.textContent = tier;
+    if (tierBanner) tierBanner.hidden = !tier;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-tier-select]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const code = btn.getAttribute('data-tier-select') || '';
+      if (!code) return;
+      setTier(code);
+      const section = document.getElementById('briefing');
+      if (section) {
+        if (handles.lenis) handles.lenis.scrollTo(section, { offset: HEADER_OFFSET });
+        else section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+      const tid = window.setTimeout(() => {
+        handles.timers.delete(tid);
+        notesField?.focus({ preventScroll: true });
+      }, 360);
+      handles.timers.add(tid);
+    });
+  });
+
+  tierClear?.addEventListener('click', () => setTier(''));
+
+  scopeChips.forEach((chip) => {
+    chip.addEventListener('click', (e) => {
+      const name = chip.getAttribute('data-scope-chip') || '';
+      if (!name) return;
+      const isNowActive = !selectedScopes.has(name);
+      if (isNowActive) selectedScopes.add(name);
+      else selectedScopes.delete(name);
+
+      chip.setAttribute('aria-pressed', String(isNowActive));
+      chip.classList.toggle('text-ink-dark', isNowActive);
+      chip.classList.toggle('text-ink-dark-muted', !isNowActive);
+      if (isNowActive && !reducedMotion) {
+        triggerPillFlow(chip, detectClickFlowSide(chip, e.clientX));
+      } else {
+        chip.removeAttribute('data-flow');
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(SITE.email).catch(() => {});
+      btn.textContent = '[copied]';
+      const tid = window.setTimeout(() => {
+        handles.timers.delete(tid);
+        btn.textContent = '[copy]';
+      }, 2000);
+      handles.timers.add(tid);
+    });
+  });
+
+  const renderFallback = (
+    sender: string,
+    contact: string,
+    notes: string,
+    tier: string,
+    scopes: string[]
+  ): void => {
+    const metaLines = [
+      tier ? `tier: ${tier}` : '',
+      scopes.length ? `focus: ${scopes.join(', ')}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    const fullBody = `from: ${sender}\nreply via: ${contact}${metaLines ? `\n${metaLines}` : ''}\n\nscope:\n${notes}`;
+    const waText = encodeURIComponent(`hi sahl, L⁰ labs briefing\n${fullBody}`);
     const waHref = `${SITE.whatsapp.url}?text=${waText}`;
     const subject = encodeURIComponent(`L⁰ briefing // ${sender.toLowerCase()}`);
-    const body = encodeURIComponent(`from: ${sender}\nreply via: ${contact}\n\nscope:\n${notes}`);
-    const mailtoHref = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    const mailtoHref = `mailto:${SITE.email}?subject=${subject}&body=${encodeURIComponent(fullBody)}`;
 
     const waLink = document.createElement('a');
     waLink.href = waHref;
@@ -304,7 +380,9 @@ export function initBriefingForm(): void {
     const sender = String(data.get('sender') || '').trim();
     const contact = String(data.get('contact') || '').trim();
     const notes = String(data.get('notes') || '').trim();
+    const tier = String(data.get('tier') || '').trim();
     const honeypot = String(data.get('company_website') || '').trim();
+    const scopes = Array.from(selectedScopes);
 
     const checks: Array<[string, string]> = [
       ['sender', sender ? '' : 'enter your name & organization.'],
@@ -337,7 +415,7 @@ export function initBriefingForm(): void {
       const res = await fetch('/api/brief', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sender, contact, notes, company_website: honeypot }),
+        body: JSON.stringify({ sender, contact, notes, tier, scopes, company_website: honeypot }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean };
 
@@ -349,11 +427,19 @@ export function initBriefingForm(): void {
         );
         status.hidden = false;
         form.reset();
+        setTier('');
+        selectedScopes.clear();
+        scopeChips.forEach((c) => {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('text-ink-dark');
+          c.classList.add('text-ink-dark-muted');
+          c.removeAttribute('data-flow');
+        });
       } else {
-        renderFallback(sender, contact, notes);
+        renderFallback(sender, contact, notes, tier, scopes);
       }
     } catch {
-      renderFallback(sender, contact, notes);
+      renderFallback(sender, contact, notes, tier, scopes);
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

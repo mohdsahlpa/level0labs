@@ -129,7 +129,7 @@ function initPage(): void {
   initDirectionalNavPills(reducedMotion);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);
-  initBriefingForm();
+  initBriefingForm(handles, reducedMotion);
   requestAnimationFrame(() => {
     syncScrollVernier();
     document

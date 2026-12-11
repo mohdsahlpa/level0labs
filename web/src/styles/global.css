@@ -89,6 +89,16 @@ html.polarity-transitioning::view-transition-new(root) {
     z-index: 1;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   ::selection {
     background-color: var(--color-oxide);
     color: var(--color-ink-light);
@@ -331,6 +341,14 @@ html[data-polarity="chalk"] .nav-pill-fill::after {
 
 .nav-pill[data-flow="right"] .nav-pill-fill::before {
   animation: l0-sweep-from-right 560ms var(--ease-machined) both;
+}
+
+.field-group > label {
+  transition: color 180ms var(--ease-machined);
+}
+
+.field-group:focus-within > label {
+  color: var(--color-oxide);
 }
 
 .field-line {

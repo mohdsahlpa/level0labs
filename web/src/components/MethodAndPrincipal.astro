@@ -50,6 +50,14 @@ import { OFFERS, SITE } from '../data/site';
                 </div>
                 <h3 class="mt-2 text-lg font-medium text-ink-dark">{offer.name}</h3>
                 <p class="mt-2 text-sm leading-[1.65] text-ink-dark-muted">{offer.summary}</p>
+                <button
+                  type="button"
+                  data-tier-select={offer.code}
+                  class="link-draw mt-3 min-h-10 font-mono text-[11px] tracking-[0.04em] text-ink-dark-muted hover:text-oxide"
+                >
+                  <span>start with {offer.code}</span>
+                  <span aria-hidden="true">↓</span>
+                </button>
               </div>
             ))
           }
