@@ -226,6 +226,31 @@ html.js-motion [data-reveal="visible"] {
   bottom: 16px;
 }
 
+/* Progressive enhancement: hide individual underlines once liquid ink bar is active */
+[data-liquid-rail="ready"] .nav-item::after,
+[data-liquid-rail="ready"] .link-draw::after {
+  opacity: 0;
+}
+
+.liquid-ink-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1.5px;
+  background-color: var(--color-oxide);
+  transform-origin: left center;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.liquid-ink-bar[data-animated="true"] {
+  transition:
+    transform 340ms var(--ease-liquid),
+    opacity 200ms var(--ease-machined);
+}
+
 .link-draw:hover::after,
 .link-draw:focus-visible::after,
 .nav-item:hover::after,

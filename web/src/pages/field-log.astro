@@ -43,12 +43,19 @@ const filters = [
           class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/80 pt-4"
           data-field-filter-bar
         >
-          <div class="flex flex-wrap items-center gap-6" role="group" aria-label="filter field log by track">
+          <div
+            class="relative flex flex-wrap items-center gap-6"
+            role="group"
+            data-liquid-rail
+            data-ink-offset="8"
+            aria-label="filter field log by track"
+          >
             {
               filters.map((f, idx) => (
                 <button
                   type="button"
                   data-field-filter={f.key}
+                  data-liquid-item
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class:list={[
                     'link-draw min-h-11 font-mono text-xs tracking-[0.04em] transition-colors',
@@ -59,6 +66,7 @@ const filters = [
                 </button>
               ))
             }
+            <span aria-hidden="true" data-liquid-ink class="liquid-ink-bar"></span>
           </div>
           <span data-field-filter-count aria-live="polite" class="font-mono text-xs text-ink-dark-muted tnum">
             showing {FIELD_LOG.length} of {FIELD_LOG.length} records

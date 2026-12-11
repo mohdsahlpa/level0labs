@@ -19,7 +19,12 @@ import {
   setCmdOpen,
   setMobileMenu,
 } from './overlays';
-import { bindSurfaceGlobals, initMobileScrollSpotlight, syncScrollVernier } from './surface-fx';
+import {
+  bindSurfaceGlobals,
+  initLiquidInkRails,
+  initMobileScrollSpotlight,
+  syncScrollVernier,
+} from './surface-fx';
 
 const DESKTOP_BREAKPOINT = 768;
 const HEADER_SCROLL_THRESHOLD = 18;
@@ -119,6 +124,7 @@ function initPage(): void {
   initDisciplinesAndDecode(handles, reducedMotion);
   initFieldLogFilter(handles);
   initLiquidFilaments(reducedMotion);
+  initLiquidInkRails(reducedMotion);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
   initOverlays(toggleScrollLock);
   initBriefingForm();
