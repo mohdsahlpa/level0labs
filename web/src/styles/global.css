@@ -223,7 +223,7 @@ html.js-motion [data-reveal="visible"] {
 }
 
 .nav-item::after {
-  bottom: 0;
+  bottom: 16px;
 }
 
 .link-draw:hover::after,
