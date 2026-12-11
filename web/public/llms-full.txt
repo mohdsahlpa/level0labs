@@ -22,11 +22,11 @@
 ## 00 / four zero-indexed divisions
 
 ### 00 / L⁰ engineering (`active`)
-direct client engineering structured into four commercial tracks:
-- **00.a web & commerce:** conversion-ready landing pages, company websites (astro, next.js, cloudflare pages), and shopify or custom online stores on cloudflare edge.
-- **00.b software & automation:** custom web, desktop, and backend applications, ai-assisted operational workflows, and native c#/.net autocad plugins.
-- **00.c systems & infrastructure:** architecture design, server/cloud infra management, networking setup, dns/tunnels (`l0sys.tech`), and hardened deployment pipelines.
-- **00.d iot & field hardware:** electronics/iot telemetry pipelines, offline-first industrial android apps (flutter/sqlite + crockford-32 qr + thermal printing).
+direct client engineering across four practical tracks:
+- **00.a web & commerce:** fast landing pages, company websites, and online stores (shopify or custom) built to convert.
+- **00.b software & automation:** custom web, mobile, and desktop apps, cad plugins, and ai workflow automations that cut manual work.
+- **00.c systems & infrastructure:** clean system architecture, cloud and server setup, networking, and dependable deployment management (`l0sys.tech`).
+- **00.d iot & field systems:** connected electronics, sensor data pipelines, and offline-ready tools for real-world hardware setups.
 
 ### 01 / L⁰ research (`active`)
 applied ai, browser-native webassembly/opfs data engines, local onnx voice agents, experimental systems, and original research-led product development.

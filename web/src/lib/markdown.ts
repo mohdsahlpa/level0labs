@@ -25,7 +25,7 @@ export function renderHomeMarkdown(): string {
     const meta = d.href ? `[${d.status}] · route: ${SITE.url}${d.href}` : `[${d.status}]`;
     const bodyList =
       d.tracks && d.tracks.length > 0
-        ? `\n${d.tracks.map((t) => `- **${t.code} ${t.name}** — ${t.outcome} (${t.deliverable})`).join('\n')}`
+        ? `\n${d.tracks.map((t) => `- **${t.code} ${t.name}** — ${t.summary}`).join('\n')}`
         : d.deliverables.length > 0
           ? `\n${d.deliverables.map((item) => `- ${item}`).join('\n')}`
           : '';

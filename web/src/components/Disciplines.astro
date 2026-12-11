@@ -74,10 +74,7 @@ import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
                                 <h3 class="text-sm font-medium text-ink-dark">{track.name}</h3>
                                 <span class="font-mono text-[10px] text-oxide tnum">{track.code}</span>
                               </div>
-                              <p class="mt-1.5 text-xs leading-[1.6] text-ink-dark-muted">{track.outcome}</p>
-                              <p class="mt-1.5 font-mono text-[11px] leading-[1.5] text-ink-dark/85">
-                                {track.deliverable}
-                              </p>
+                              <p class="mt-2 text-xs leading-[1.65] text-ink-dark-muted">{track.summary}</p>
                               <button
                                 type="button"
                                 data-track-scope={track.scopeTag}

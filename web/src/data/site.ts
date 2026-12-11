@@ -56,8 +56,7 @@ export function fieldLogAnchorId(id: string): string {
 export interface CommercialTrack {
   code: string;
   name: string;
-  outcome: string;
-  deliverable: string;
+  summary: string;
   scopeTag: string;
 }
 
@@ -77,45 +76,43 @@ export const DISCIPLINES: Division[] = [
   {
     index: '00',
     name: 'L⁰ engineering',
-    shortTag: 'web & commerce · software · infra & networking · iot',
+    shortTag: 'web & commerce · software & mobile · systems · iot',
     status: 'active',
     summary:
-      'direct client engineering packaged into four clear commercial tracks — from fast conversion websites and storefronts to custom operational software, cloud/network infrastructure, and iot hardware tools.',
+      'direct client engineering across four practical tracks — built end-to-end with clean code, fast turnaround, and full ownership.',
     deliverables: [
-      'fast landing pages, company websites, and online stores (shopify or custom) on cloudflare edge',
-      'custom web, desktop, mobile, and backend software with ai-assisted workflow automations & cad plugins',
-      'system architecture design, server/cloud infra management, networking setup & hardened deployment pipelines',
-      'electronics & iot project assistance, embedded/sensor pipelines, offline shop-floor apps & qr/thermal hardware',
+      'fast landing pages, company websites, and online stores (shopify or custom)',
+      'custom web, mobile, and desktop apps, cad plugins, and ai workflow automations',
+      'system architecture, cloud and server setup, networking, and ongoing management',
+      'connected electronics prototypes, sensor pipelines, and reliable offline field tools',
     ],
     tracks: [
       {
         code: '00.a',
         name: 'web & commerce',
-        outcome:
-          'conversion-ready sites & storefronts that load sub-second with zero tracker bloat.',
-        deliverable: 'landing pages, company websites, shopify or custom stores on cloudflare edge',
+        summary:
+          'fast landing pages, company websites, and online stores (shopify or custom) built to convert.',
         scopeTag: 'landing page',
       },
       {
         code: '00.b',
         name: 'software & automation',
-        outcome: 'eliminate repetitive manual ops, spreadsheets, and multi-hour drafting work.',
-        deliverable: 'custom web/desktop apps, ai-assisted workflows, apis & autocad .net plugins',
+        summary:
+          'custom web, mobile, and desktop apps, cad plugins, and ai workflow automations that cut manual work.',
         scopeTag: 'custom software',
       },
       {
         code: '00.c',
         name: 'systems & infrastructure',
-        outcome: 'resilient deployments, clean dns/tunnels, and hardened linux/cloud architecture.',
-        deliverable: 'server/cloud infra management, networking setup, ci/cd & observability',
+        summary:
+          'clean system architecture, cloud and server setup, networking, and dependable deployment management.',
         scopeTag: 'infra & iot',
       },
       {
         code: '00.d',
-        name: 'iot & field hardware',
-        outcome:
-          'reliable shop-floor & sensor systems built to work offline under real factory conditions.',
-        deliverable: 'embedded/iot telemetry, offline android apps & qr/thermal label pipelines',
+        name: 'iot & field systems',
+        summary:
+          'connected electronics, sensor data pipelines, and offline-ready tools for real-world hardware setups.',
         scopeTag: 'infra & iot',
       },
     ],
