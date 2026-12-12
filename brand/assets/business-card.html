@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L⁰ labs · business card print spec (89 × 51 mm)</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css" />
+  <style>
+    @font-face {
+      font-family: 'Instrument Sans';
+      src: url('../../web/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Instrument Sans';
+      src: url('../../web/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Instrument Sans';
+      src: url('../../web/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../../web/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../../web/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    :root {
+      --l0-surface-void: #0E1012;
+      --l0-ink-dark: #EFECE4;
+      --card-w: 3.5in;
+      --card-h: 2in;
+      --bleed-accent: #52B088;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--l0-surface-void, #0E1012);
+      color: var(--l0-ink-dark, #EFECE4);
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .l0-exp {
+      position: relative;
+      top: -0.44em;
+      display: inline-flex;
+      align-items: baseline;
+      font-size: 1em;
+      line-height: 0;
+      vertical-align: baseline;
+      margin-left: -0.03em;
+    }
+    .l0-exp-zero {
+      display: block;
+      width: 0.287em;
+      height: 0.42em;
+      flex-shrink: 0;
+    }
+    .toolbar {
+      border-bottom: 1px solid #2A2E35;
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 12px;
+      color: #969A94;
+      background: #0E1012;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      background: #17191C;
+      color: #EFECE4;
+      border: 1px solid #3E434C;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #D06B4D; color: #D06B4D; }
+    .btn-primary {
+      background: #D06B4D;
+      border-color: #D06B4D;
+      color: #111315;
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: #DE7E60; color: #111315; }
+    .stage {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 28px 64px;
+    }
+    .stage-title {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .stage-sub {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 12px;
+      color: #969A94;
+      margin-bottom: 36px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 36px;
+      align-items: start;
+    }
+    .card-label {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 11px;
+      color: #969A94;
+      margin-bottom: 12px;
+    }
+    .card-frame {
+      width: 100%;
+      max-width: 504px;
+      aspect-ratio: 3.5 / 2;
+      position: relative;
+      border: 1px solid #3E434C;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .card-safe {
+      display: none;
+      position: absolute;
+      inset: 5.5% 3.4%;
+      border: 1px dashed rgba(82, 176, 136, 0.65);
+      pointer-events: none;
+      z-index: 10;
+    }
+    body.show-guides .card-safe { display: block; }
+
+    /* Front: Machined Graphite */
+    .card-front {
+      background: #17191C;
+      color: #EFECE4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-front-facet {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .card-front-mark {
+      position: relative;
+      z-index: 2;
+      width: 14.5%;
+      height: auto;
+      transform: translateY(-4%);
+    }
+    .card-front-footer {
+      position: absolute;
+      left: 5.5%;
+      right: 5.5%;
+      bottom: 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 2.35cqi;
+      color: #969A94;
+      z-index: 2;
+    }
+
+    /* Back: Archival Chalk */
+    .card-back {
+      background: #EFECE4;
+      color: #111315;
+      padding: 9% 6%;
+      display: flex;
+      justify-content: space-between;
+      gap: 4%;
+    }
+    .back-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      flex: 1;
+    }
+    .back-name {
+      font-size: 5.5cqi;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .back-role {
+      margin-top: 2.2cqi;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 2.45cqi;
+      font-weight: 500;
+      color: #A8482B;
+    }
+    .back-rule {
+      height: 1px;
+      background: #B9B4A7;
+      margin: 3.2cqi 0;
+      width: 92%;
+    }
+    .back-meta {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 2.2cqi;
+      line-height: 1.55;
+      color: #525651;
+    }
+    .back-contact {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 2.55cqi;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #111315;
+      font-variant-numeric: tabular-nums;
+    }
+    .back-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 28%;
+      flex-shrink: 0;
+    }
+    .qr-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #F7F5EF;
+      border: 1px solid #B9B4A7;
+      padding: 6%;
+    }
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .qr-caption {
+      margin-top: 2cqi;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 1.85cqi;
+      color: #525651;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .spec-table {
+      margin-top: 44px;
+      border-top: 1px solid #2A2E35;
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 12px;
+      color: #969A94;
+      line-height: 1.6;
+    }
+    .spec-k { color: #EFECE4; font-weight: 500; margin-bottom: 4px; }
+
+    @media print {
+      @page {
+        size: 3.5in 2in;
+        margin: 0;
+      }
+      body {
+        background: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar, .stage-title, .stage-sub, .card-label, .spec-table, .card-safe {
+        display: none !important;
+      }
+      .stage {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+      .cards-grid {
+        display: block;
+      }
+      .card-wrap {
+        page-break-after: always;
+        break-after: page;
+      }
+      .card-wrap:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .card-frame {
+        width: 3.5in;
+        height: 2in;
+        max-width: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div>L<sup class="l0-exp" style="color:#D06B4D"><span class="sr-only">0</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="73 15 26 38" fill="currentColor" overflow="visible" class="l0-exp-zero" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"/></svg></sup> labs // business card print document · 89 × 51 mm (3.5 × 2 in)</div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" onclick="document.body.classList.toggle('show-guides')">safe margin guides</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">print / save pdf</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <h1 class="stage-title">signed architecture card.</h1>
+    <p class="stage-sub">dual-surface physical artifact · machined graphite front + archival chalk back · print at 100% scale (zero margins)</p>
+
+    <div class="cards-grid">
+      <div class="card-wrap">
+        <div class="card-label">01 / front · machined graphite (#17191c)</div>
+        <div class="card-frame card-front">
+          <div class="card-safe"></div>
+          <svg class="card-front-facet" viewBox="0 0 1050 600" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 441 0 C 588 204, 798 300, 1050 372 L 1050 0 Z" fill="#1F2227" />
+            <path d="M 441 0 C 588 204, 798 300, 1050 372" fill="none" stroke="#3E434C" stroke-width="1.5" />
+          </svg>
+          <svg class="card-front-mark" viewBox="0 0 120 120" aria-label="L⁰ mark">
+            <path d="M21 28 H37 V92 H77 V108 H21 Z" fill="#EFECE4" />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"
+              fill="#D06B4D"
+            />
+          </svg>
+          <div class="card-front-footer">
+            <span>L<sup class="l0-exp" style="color:#D06B4D"><span class="sr-only">0</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="73 15 26 38" fill="currentColor" overflow="visible" class="l0-exp-zero" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"/></svg></sup> labs</span>
+            <span>0.0000°n 0.0000°e</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label">02 / back · archival chalk (#efece4)</div>
+        <div class="card-frame card-back">
+          <div class="card-safe"></div>
+          <div class="back-left">
+            <div>
+              <div class="back-name">sahl</div>
+              <div class="back-role">principal &amp; founder · L<sup class="l0-exp"><span class="sr-only">0</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="73 15 26 38" fill="currentColor" overflow="visible" class="l0-exp-zero" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"/></svg></sup> labs</div>
+              <div class="back-rule"></div>
+              <div class="back-meta">
+                00 L<sup class="l0-exp" style="color:#A8482B"><span class="sr-only">0</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="73 15 26 38" fill="currentColor" overflow="visible" class="l0-exp-zero" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"/></svg></sup> engineering · 01 L<sup class="l0-exp" style="color:#A8482B"><span class="sr-only">0</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="73 15 26 38" fill="currentColor" overflow="visible" class="l0-exp-zero" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"/></svg></sup> research<br />
+                quiet systems. undeniable proof.
+              </div>
+            </div>
+            <div class="back-contact">
+              +91 9562684814<br />
+              sahl@level0labs.dev<br />
+              level0labs.dev
+            </div>
+          </div>
+          <div class="back-right">
+            <div class="qr-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="qr code to https://level0labs.dev/go"><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM12,2h1v1h-1zM14,2h1v1h-1zM17,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM17,3h1v1h-1zM20,3h1v1h-1zM26,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM13,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM26,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM13,9h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM11,10h1v1h-1zM13,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM22,10h1v1h-1zM25,10h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM26,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM2,13h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM22,13h1v1h-1zM25,13h1v1h-1zM2,14h1v1h-1zM4,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM23,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM3,15h1v1h-1zM9,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM18,15h1v1h-1zM20,15h1v1h-1zM23,15h1v1h-1zM26,15h1v1h-1zM2,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM24,16h1v1h-1zM25,16h1v1h-1zM26,16h1v1h-1zM3,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM10,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM22,17h1v1h-1zM25,17h1v1h-1zM2,18h1v1h-1zM4,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM18,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM2,21h1v1h-1zM8,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM2,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM8,23h1v1h-1zM11,23h1v1h-1zM14,23h1v1h-1zM17,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM2,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM22,24h1v1h-1zM26,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1z" fill="#111315"/></svg></div>
+            <div class="qr-caption">scan · whatsapp or web</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-table">
+      <div>
+        <div class="spec-k">dimensions &amp; print</div>
+        3.5 × 2.0 in (89 × 51 mm)<br />
+        300 dpi png masters in brand/assets/<br />
+        add 3 mm bleed for full-bleed trim
+      </div>
+      <div>
+        <div class="spec-k">stock &amp; finish</div>
+        350–400 gsm uncoated cotton / matte laminate<br />
+        optional clear spot-uv over front L<sup class="l0-exp" style="color:#D06B4D"><span class="sr-only">0</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="73 15 26 38" fill="currentColor" overflow="visible" class="l0-exp-zero" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"/></svg></sup> mark<br />
+        sharp square 0–1 mm corners
+      </div>
+      <div>
+        <div class="spec-k">palette tokens</div>
+        front: #17191c · #1f2227 · #efece4 · #d06b4d<br />
+        back: #efece4 · #f7f5ef · #111315 · #a8482b
+      </div>
+    </div>
+  </main>
+</body>
+</html>

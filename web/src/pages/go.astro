@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandMark from '../components/BrandMark.astro';
+import L0Text from '../components/L0Text.astro';
+import { CAPACITY, SITE } from '../data/site';
+
+const whatsappHref = `${SITE.whatsapp.url}?text=${encodeURIComponent('hi sahl, scanned your L⁰ labs card.')}`;
+---
+
+<BaseLayout
+  title="connect · L⁰ labs"
+  description="direct connection router for L⁰ labs: message sahl on whatsapp, inspect the web monolith, email, or save contact."
+  canonicalPath="/go"
+  pageKind="go"
+  noindex={true}
+>
+  <main id="main" class="relative z-10 flex min-h-[100dvh] items-center justify-center px-5 py-8">
+    <div class="w-full max-w-[440px] border border-border-dark-strong bg-graphite/90 p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-4 border-b border-border-dark pb-5">
+        <a
+          href="/"
+          aria-label="L⁰ labs home"
+          class="inline-flex items-center gap-3 text-ink-dark transition-colors hover:text-oxide"
+        >
+          <BrandMark size={28} />
+          <span class="font-sans text-sm font-semibold tracking-[-0.02em]">
+            <L0Text text={SITE.name} oxide />
+          </span>
+        </a>
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-[11px] text-ink-dark-muted tnum">
+            {CAPACITY.response_sla_hours}h reply
+          </span>
+          <button
+            type="button"
+            data-polarity-wash
+            aria-pressed="false"
+            aria-label="switch surface polarity"
+            title="wash polarity (shift+p)"
+            class="inline-flex h-8 w-8 items-center justify-center text-ink-dark-muted transition-colors hover:text-oxide"
+          >
+            <span class="polarity-orb" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <h1 class="text-3xl font-semibold tracking-[-0.035em] leading-[1.06] text-ink-dark sm:text-[34px]">
+          choose route.
+        </h1>
+        <p class="mt-2 font-mono text-xs text-ink-dark-muted">
+          {SITE.principal.name} · {SITE.principal.title} · {SITE.principal.city}
+        </p>
+      </div>
+
+      <div class="mt-7 space-y-3">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-hardware group flex min-h-16 w-full items-center justify-between gap-4 bg-oxide px-5 py-3.5 text-ink-light hover:bg-oxide-hover"
+        >
+          <div>
+            <div class="font-mono text-[11px] text-ink-light tnum">00 // direct chat</div>
+            <div class="mt-0.5 text-lg font-semibold tracking-[-0.02em]">whatsapp sahl</div>
+            <div class="font-mono text-xs text-ink-light tnum">{SITE.whatsapp.display}</div>
+          </div>
+          <span
+            aria-hidden="true"
+            class="font-mono text-base transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          >
+            ↗
+          </span>
+        </a>
+
+        <a
+          href="/"
+          class="group flex min-h-16 w-full items-center justify-between gap-4 border border-border-dark-strong bg-void/75 px-5 py-3.5 text-ink-dark transition-colors hover:border-oxide/65"
+        >
+          <div>
+            <div class="font-mono text-[11px] text-oxide tnum">01 // monolith index</div>
+            <div class="mt-0.5 text-lg font-semibold tracking-[-0.02em] transition-colors group-hover:text-oxide">
+              open level0labs.dev
+            </div>
+            <div class="font-mono text-xs text-ink-dark-muted">
+              disciplines, projects &amp; briefing
+            </div>
+          </div>
+          <span
+            aria-hidden="true"
+            class="font-mono text-base text-ink-dark-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-oxide"
+          >
+            →
+          </span>
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-border-dark pt-5 font-mono text-xs text-ink-dark-muted">
+        <a href="/sahl.vcf" download="sahl-level0labs.vcf" class="inline-flex min-h-9 items-center transition-colors hover:text-oxide">
+          save contact (.vcf) ↓
+        </a>
+        <a href={`mailto:${SITE.email}`} class="inline-flex min-h-9 items-center transition-colors hover:text-oxide">
+          {SITE.email}
+        </a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

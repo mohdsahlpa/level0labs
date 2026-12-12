@@ -20,6 +20,8 @@ export default defineConfig({
       filter: (page) =>
         !page.endsWith('/404') &&
         !page.endsWith('/404/') &&
+        !page.endsWith('/go') &&
+        !page.endsWith('/go/') &&
         !page.endsWith('/security') &&
         !page.endsWith('/security/') &&
         !page.endsWith('/intelligence') &&

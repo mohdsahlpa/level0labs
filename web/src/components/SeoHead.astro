@@ -13,7 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
-  pageKind?: 'home' | 'field-log' | 'security' | 'intelligence' | 'not-found';
+  pageKind?: 'home' | 'field-log' | 'security' | 'intelligence' | 'not-found' | 'go';
   noindex?: boolean;
 }
 
@@ -302,7 +302,7 @@ const jsonLdGraph = {
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 {
-  pageKind !== 'not-found' && (
+  pageKind !== 'not-found' && pageKind !== 'go' && (
     <link rel="alternate" type="text/markdown" title="markdown representation of this page" href={markdownPath} />
   )
 }
