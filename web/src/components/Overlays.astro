@@ -1,5 +1,17 @@
 ---
-import { CAPACITY, SITE } from '../data/site';
+import { CAPACITY, FIELD_LOG, SITE } from '../data/site';
+import BrandMark from './BrandMark.astro';
+
+const routeItems = [
+  { action: 'route:/', label: 'home', hint: 'L⁰ index' },
+  { action: 'route:/#disciplines', label: 'disciplines', hint: 'engineering, research & tracks' },
+  { action: 'route:/#selected-work', label: 'projects', hint: 'selected builds' },
+  {
+    action: 'route:/field-log',
+    label: 'field log',
+    hint: `${FIELD_LOG.length} documented builds`,
+  },
+] as const;
 ---
 
 <div
@@ -9,87 +21,137 @@ import { CAPACITY, SITE } from '../data/site';
   role="dialog"
   aria-modal="true"
   aria-labelledby="cmd-title"
-  class="fixed inset-0 z-50 flex items-start justify-center bg-void/80 px-4 pt-[14vh] backdrop-blur-xs"
+  class="fixed inset-0 z-50 flex items-start justify-center bg-void/80 px-4 py-6 backdrop-blur-xs sm:pt-[12vh]"
 >
-  <div class="w-full max-w-[520px] overflow-hidden rounded-[2px] border border-border-dark-strong bg-graphite">
-    <div class="flex items-center justify-between border-b border-border-dark px-4 py-2">
-      <label id="cmd-title" for="cmd-input" class="font-mono text-xs text-oxide">L⁰ // cmd</label>
+  <div class="flex max-h-[min(560px,calc(100dvh-3rem))] w-full max-w-[540px] flex-col overflow-hidden rounded-[6px] border border-border-dark-strong bg-graphite/98">
+    <div class="flex shrink-0 items-center gap-3 border-b border-border-dark px-5 py-3">
+      <BrandMark size={20} />
+      <label id="cmd-title" for="cmd-input" class="sr-only">quick index</label>
       <input
         id="cmd-input"
         data-cmd-input
         type="text"
         autocomplete="off"
-        placeholder="type: home, field log, cybersecurity, intelligence, polarity, capacity..."
-        class="ml-3 min-h-11 flex-1 bg-transparent font-mono text-xs text-ink-dark placeholder:text-ink-dark-muted focus:outline-none"
+        placeholder="jump to section, page, or action..."
+        class="min-h-10 min-w-0 flex-1 bg-transparent font-sans text-sm text-ink-dark placeholder:text-ink-dark-muted focus:outline-none"
       />
       <button
         type="button"
         data-cmd-close
-        class="inline-flex min-h-11 items-center px-2 font-mono text-[11px] text-ink-dark-muted hover:text-ink-dark"
+        aria-label="esc · close index"
+        class="inline-flex min-h-9 shrink-0 items-center rounded-[4px] border border-border-dark-strong/75 px-2.5 font-mono text-[11px] text-ink-dark-muted transition-colors hover:border-oxide/50 hover:text-ink-dark"
       >
         esc
       </button>
     </div>
 
-    <div class="divide-y divide-border-dark font-mono text-xs">
-      <button type="button" data-cmd-action="route:/" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>open / (home monolith)</span><span class="text-ink-dark-muted">route</span>
+    <div
+      data-cmd-list
+      class="min-h-0 flex-1 divide-y divide-border-dark/65 overflow-y-auto overscroll-contain"
+    >
+      {
+        routeItems.map((item) => (
+          <button
+            type="button"
+            data-cmd-action={item.action}
+            class="rail-row group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 pr-5 pl-5 text-left"
+          >
+            <span class="truncate text-sm font-medium text-ink-dark transition-colors group-hover:text-oxide">
+              {item.label}
+            </span>
+            <span class="shrink-0 font-mono text-xs text-ink-dark-muted">{item.hint}</span>
+          </button>
+        ))
+      }
+
+      <button
+        type="button"
+        data-cmd-action="route:/#briefing"
+        class="rail-row group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 pr-5 pl-5 text-left"
+      >
+        <span class="truncate text-sm font-medium text-ink-dark transition-colors group-hover:text-oxide">
+          {SITE.primaryCta}
+        </span>
+        <span class="shrink-0 font-mono text-xs text-status-deployed tnum">
+          {CAPACITY.slots.build_open} of {CAPACITY.slots.build_max} open
+        </span>
       </button>
-      <button type="button" data-cmd-action="route:/field-log" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>open /field-log (full dossier archive)</span><span class="text-ink-dark-muted">route</span>
+
+      <button
+        type="button"
+        data-cmd-action="polarity"
+        class="rail-row group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 pr-5 pl-5 text-left"
+      >
+        <span class="truncate text-sm font-medium text-ink-dark transition-colors group-hover:text-oxide">
+          switch surface polarity
+        </span>
+        <span class="shrink-0 font-mono text-xs text-oxide">shift+p</span>
       </button>
-      <button type="button" data-cmd-action="route:/security" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>open /security (L⁰ cybersecurity · upcoming)</span><span class="text-ink-dark-muted">route</span>
+
+      <button
+        type="button"
+        data-cmd-action="copy-email"
+        class="rail-row group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 pr-5 pl-5 text-left"
+      >
+        <span class="truncate text-sm font-medium text-ink-dark transition-colors group-hover:text-oxide">
+          copy email
+        </span>
+        <span data-cmd-copy-hint class="shrink-0 font-mono text-xs text-ink-dark-muted">
+          {SITE.email}
+        </span>
       </button>
-      <button type="button" data-cmd-action="route:/intelligence" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>open /intelligence (L⁰ intelligence · upcoming)</span><span class="text-ink-dark-muted">route</span>
-      </button>
-      <button type="button" data-cmd-action="polarity" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>wash polarity (void graphite ⇄ archival chalk)</span><span class="text-oxide">shift+p</span>
-      </button>
-      <button type="button" data-cmd-action="capacity" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>inspect live capacity</span><span class="text-status-deployed">{CAPACITY.slots.build_open}/{CAPACITY.slots.build_max} open</span>
-      </button>
-      <button type="button" data-cmd-action="whoami" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>whoami // signed architecture</span><span class="text-ink-dark-muted">principal</span>
-      </button>
-      <button type="button" data-cmd-action="copy-email" class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated">
-        <span>copy {SITE.email}</span><span class="text-ink-dark-muted">clipboard</span>
-      </button>
+
       <a
         href={SITE.whatsapp.url}
         target="_blank"
         rel="noopener noreferrer"
         data-cmd-action="ext:whatsapp"
-        class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated"
+        class="rail-row group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 pr-5 pl-5 text-left"
       >
-        <span>open whatsapp ({SITE.whatsapp.display})</span><span class="text-oxide">direct ↗</span>
+        <span class="truncate text-sm font-medium text-ink-dark transition-colors group-hover:text-oxide">
+          whatsapp
+        </span>
+        <span class="shrink-0 font-mono text-xs text-oxide tnum">{SITE.whatsapp.display} ↗</span>
       </a>
+
       <a
         href={SITE.social.github}
         target="_blank"
         rel="noopener noreferrer"
         data-cmd-action="ext:github"
-        class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated"
+        class="rail-row group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 pr-5 pl-5 text-left"
       >
-        <span>open github (@mohdsahlpa)</span><span class="text-ink-dark-muted">external ↗</span>
+        <span class="truncate text-sm font-medium text-ink-dark transition-colors group-hover:text-oxide">
+          github
+        </span>
+        <span class="shrink-0 font-mono text-xs text-ink-dark-muted">@mohdsahlpa ↗</span>
       </a>
+
       <a
         href={SITE.social.linkedin}
         target="_blank"
         rel="noopener noreferrer"
         data-cmd-action="ext:linkedin"
-        class="flex min-h-11 w-full items-center justify-between px-4 py-2.5 text-left text-ink-dark hover:bg-elevated"
+        class="rail-row group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 pr-5 pl-5 text-left"
       >
-        <span>open linkedin (/in/mohdsahl)</span><span class="text-ink-dark-muted">external ↗</span>
+        <span class="truncate text-sm font-medium text-ink-dark transition-colors group-hover:text-oxide">
+          linkedin
+        </span>
+        <span class="shrink-0 font-mono text-xs text-ink-dark-muted">/in/mohdsahl ↗</span>
       </a>
+
+      <div
+        data-cmd-empty
+        hidden
+        class="px-5 py-8 text-center font-mono text-xs text-ink-dark-muted"
+      >
+        no matching pages or actions.
+      </div>
     </div>
 
-    <pre
-      data-cmd-output
-      hidden
-      aria-live="polite"
-      class="border-t border-border-dark bg-void p-4 font-mono text-[11px] leading-[1.6] text-ink-dark whitespace-pre-wrap tnum"
-    ></pre>
+    <div class="flex shrink-0 items-center justify-between border-t border-border-dark/75 bg-void/55 px-5 py-2.5 font-mono text-[11px] text-ink-dark-muted tnum">
+      <span>L⁰ labs · {CAPACITY.response_sla_hours}h reply</span>
+      <span class="hidden sm:inline">↑↓ navigate · ↵ open</span>
+    </div>
   </div>
 </div>

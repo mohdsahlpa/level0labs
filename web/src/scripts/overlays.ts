@@ -2,7 +2,14 @@ import { navigate } from 'astro:transitions/client';
 import { SITE } from '../data/site';
 import { washPolarity } from './liquid-polarity';
 
+export interface OverlayHooks {
+  onLockChange?: (locked: boolean) => void;
+  onScrollToHash?: (hash: string) => boolean;
+}
+
 let lastFocused: HTMLElement | null = null;
+let activeHooks: OverlayHooks = {};
+let copyResetTimer = 0;
 
 function setBackgroundInert(isInert: boolean): void {
   const main = document.getElementById('main');
@@ -11,23 +18,39 @@ function setBackgroundInert(isInert: boolean): void {
   else main.removeAttribute('inert');
 }
 
+function resetCopyHint(): void {
+  if (copyResetTimer) {
+    window.clearTimeout(copyResetTimer);
+    copyResetTimer = 0;
+  }
+  const hint = document.querySelector<HTMLElement>('[data-cmd-copy-hint]');
+  if (hint) {
+    hint.textContent = SITE.email;
+    hint.classList.remove('text-status-deployed');
+    hint.classList.add('text-ink-dark-muted');
+  }
+}
+
 export function setCmdOpen(open: boolean): void {
   const modal = document.querySelector<HTMLElement>('[data-cmd-modal]');
   const input = document.querySelector<HTMLInputElement>('[data-cmd-input]');
-  const output = document.querySelector<HTMLElement>('[data-cmd-output]');
-  const actions = document.querySelectorAll<HTMLButtonElement>('[data-cmd-action]');
+  const emptyEl = document.querySelector<HTMLElement>('[data-cmd-empty]');
+  const actions = document.querySelectorAll<HTMLElement>('[data-cmd-action]');
   if (!modal) return;
 
   if (open) {
     lastFocused = document.activeElement as HTMLElement | null;
+    resetCopyHint();
     modal.hidden = false;
     modal.removeAttribute('inert');
     setBackgroundInert(true);
+    document.body.style.overflow = 'hidden';
+    activeHooks.onLockChange?.(true);
     if (input) {
       input.value = '';
       input.focus();
     }
-    if (output) output.hidden = true;
+    if (emptyEl) emptyEl.hidden = true;
     actions.forEach((btn) => {
       btn.hidden = false;
     });
@@ -35,27 +58,25 @@ export function setCmdOpen(open: boolean): void {
     modal.hidden = true;
     modal.setAttribute('inert', '');
     setBackgroundInert(false);
+    document.body.style.overflow = '';
+    activeHooks.onLockChange?.(false);
     lastFocused?.focus();
     lastFocused = null;
   }
 }
 
-function readCapacityJson(): string {
-  try {
-    return JSON.stringify(JSON.parse(document.body.getAttribute('data-capacity') || '{}'), null, 2);
-  } catch {
-    return '{}';
-  }
-}
-
-function executeCommand(action: string, output: HTMLElement | null): void {
+function executeCommand(action: string): void {
   if (action.startsWith('ext:')) {
     setCmdOpen(false);
     return;
   }
   if (action.startsWith('route:')) {
+    const dest = action.slice(6);
     setCmdOpen(false);
-    navigate(action.slice(6));
+    if (dest.startsWith('/#') && activeHooks.onScrollToHash?.(dest.slice(1))) {
+      return;
+    }
+    navigate(dest);
     return;
   }
   if (action === 'polarity') {
@@ -63,28 +84,25 @@ function executeCommand(action: string, output: HTMLElement | null): void {
     washPolarity();
     return;
   }
-  if (!output) return;
-  if (action === 'capacity') {
-    output.textContent = readCapacityJson();
-    output.hidden = false;
-  } else if (action === 'whoami') {
-    output.textContent =
-      `${SITE.principal.name} · ${SITE.principal.title}, ${SITE.name}\n` +
-      `archetype: signed architecture (solo-principal lab)\n` +
-      `location: ${SITE.principal.city}, ${SITE.principal.region}, in (${SITE.principal.coordinates}) · global remote\n` +
-      `motto: ${SITE.motto}`;
-    output.hidden = false;
-  } else if (action === 'copy-email') {
+  if (action === 'copy-email') {
     navigator.clipboard?.writeText(SITE.email).catch(() => {});
-    output.textContent = `[copied] ${SITE.email}`;
-    output.hidden = false;
+    const hint = document.querySelector<HTMLElement>('[data-cmd-copy-hint]');
+    if (hint) {
+      hint.textContent = 'copied';
+      hint.classList.remove('text-ink-dark-muted');
+      hint.classList.add('text-status-deployed');
+      if (copyResetTimer) window.clearTimeout(copyResetTimer);
+      copyResetTimer = window.setTimeout(() => {
+        resetCopyHint();
+      }, 1800);
+    }
   }
 }
 
 function bindCommandPalette(): void {
   const modal = document.querySelector<HTMLElement>('[data-cmd-modal]');
   const input = document.querySelector<HTMLInputElement>('[data-cmd-input]');
-  const output = document.querySelector<HTMLElement>('[data-cmd-output]');
+  const emptyEl = document.querySelector<HTMLElement>('[data-cmd-empty]');
   const actions = Array.from(document.querySelectorAll<HTMLElement>('[data-cmd-action]'));
 
   document.querySelectorAll<HTMLButtonElement>('[data-cmd-open]').forEach((btn) => {
@@ -99,10 +117,13 @@ function bindCommandPalette(): void {
 
   input?.addEventListener('input', () => {
     const query = input.value.trim().toLowerCase();
-    if (output) output.hidden = true;
+    let visibleCount = 0;
     actions.forEach((btn) => {
-      btn.hidden = !btn.textContent?.toLowerCase().includes(query);
+      const match = Boolean(btn.textContent?.toLowerCase().includes(query));
+      btn.hidden = !match;
+      if (match) visibleCount++;
     });
+    if (emptyEl) emptyEl.hidden = visibleCount > 0;
   });
 
   modal?.addEventListener('keydown', (e) => {
@@ -123,13 +144,13 @@ function bindCommandPalette(): void {
   });
 
   actions.forEach((btn) => {
-    btn.addEventListener('click', () =>
-      executeCommand(btn.getAttribute('data-cmd-action') || '', output)
-    );
+    btn.addEventListener('click', () => executeCommand(btn.getAttribute('data-cmd-action') || ''));
   });
 }
 
-export function initOverlays(): void {
+export function initOverlays(hooks: OverlayHooks = {}): void {
+  activeHooks = hooks;
+
   document.querySelectorAll<HTMLButtonElement>('[data-polarity-wash]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const rect = btn.getBoundingClientRect();
@@ -143,6 +164,12 @@ export function initOverlays(): void {
 }
 
 export function resetOverlays(): void {
+  if (copyResetTimer) {
+    window.clearTimeout(copyResetTimer);
+    copyResetTimer = 0;
+  }
+  document.body.style.overflow = '';
+  activeHooks.onLockChange?.(false);
   setBackgroundInert(false);
   lastFocused = null;
 }

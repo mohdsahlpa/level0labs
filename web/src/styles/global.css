@@ -540,6 +540,18 @@ html[data-polarity="chalk"] .field-line:focus {
   }
 }
 
+[data-cmd-list] .rail-row:focus-visible {
+  outline: 2px solid var(--color-oxide);
+  outline-offset: -2px;
+  border-radius: 0;
+  background-color: color-mix(in srgb, var(--color-elevated) 38%, transparent);
+}
+
+[data-cmd-list] .rail-row:focus-visible::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
 /* ── Specular Light-Reactive Proof Plates ───────────────────────────────── */
 .proof-plate {
   position: relative;

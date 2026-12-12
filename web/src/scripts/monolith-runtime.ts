@@ -102,7 +102,21 @@ function initPage(): void {
   initFieldLogFilter(handles, reducedMotion);
   initSpecularPlates(reducedMotion, isCoarse);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
-  initOverlays();
+  initOverlays({
+    onLockChange: (locked) => {
+      if (locked) handles.lenis?.stop();
+      else handles.lenis?.start();
+    },
+    onScrollToHash: (hash) => {
+      const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+      const target = isHome ? document.querySelector<HTMLElement>(hash) : null;
+      if (!target) return false;
+      if (handles.lenis) handles.lenis.scrollTo(target, { offset: -16 });
+      else target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      history.replaceState(null, '', `/${hash}`);
+      return true;
+    },
+  });
   initBriefingForm(handles, reducedMotion);
   requestAnimationFrame(() => {
     syncScrollVernier();
