@@ -36,7 +36,7 @@
 
 ### Stage 04 — Field Log Compounding
 - Extract an anonymized (or permissioned) technical summary using `templates/field-log-entry.md`.
-- Add it to the public **Field Log** (`web/src/data/site.ts`, plus `web/public/llms.txt` and `llms-full.txt`) with its accurate lowercase status (`[deployed]`, `[field prototype]`, `[prototype]`, `[internal r&d]`) and verifiable `liveUrl` / `repoUrl`.
+- Add it to the public **Field Log** (`web/src/data/site.ts`, plus `web/public/llms.txt` and `llms-full.txt`) with its accurate lowercase lifecycle status (`deployed`, `field prototype`, `prototype`, `internal r&d`) and verifiable `liveUrl` / `repoUrl`.
 - Every completed project automatically lowers acquisition friction for the next client.
 
 ---

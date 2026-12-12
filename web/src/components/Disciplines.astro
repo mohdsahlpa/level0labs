@@ -1,22 +1,39 @@
 ---
 import { DISCIPLINES } from '../data/site';
 
-const shapes: Record<string, string> = {
-  '00': '■',
-  '01': '●',
-  '02': '▲',
-  '03': '◆',
+const shortTrackSummary: Record<string, string> = {
+  '00.a': 'landing pages & online stores',
+  '00.b': 'custom apps, cad & ai workflows',
+  '00.c': 'cloud, servers & networking',
+  '00.d': 'electronics, sensors & offline tools',
 };
 
-const shortTrackSummary: Record<string, string> = {
-  '00.a': 'landing pages, company sites & online stores.',
-  '00.b': 'custom web, mobile, cad plugins & automations.',
-  '00.c': 'servers, cloud architecture & networking.',
-  '00.d': 'connected electronics, sensors & offline tools.',
-};
+const researchRows = [
+  {
+    title: 'local-first engines',
+    summary: 'browser-native wasm & opfs tools',
+  },
+  {
+    title: 'offline voice & ai',
+    summary: 'self-hosted ollama, whisper & onnx pipelines',
+  },
+  {
+    title: 'original lab software',
+    summary: 'standalone systems built from first principles',
+  },
+];
 
 const eng = DISCIPLINES.find((d) => d.index === '00');
-const secondaryDivisions = DISCIPLINES.filter((d) => d.index !== '00');
+const research = DISCIPLINES.find((d) => d.index === '01');
+const security = DISCIPLINES.find((d) => d.index === '02');
+const intelligence = DISCIPLINES.find((d) => d.index === '03');
+
+const tabLabels: Record<string, string> = {
+  '00': 'engineering',
+  '01': 'research',
+  '02': 'cybersecurity',
+  '03': 'intelligence',
+};
 ---
 
 <section
@@ -26,139 +43,169 @@ const secondaryDivisions = DISCIPLINES.filter((d) => d.index !== '00');
   class="py-12 md:py-16"
 >
   <div class="w-full px-5 md:px-10 lg:px-12">
-    <div class="flex flex-wrap items-baseline justify-between gap-4 pb-8" data-reveal>
+    <div
+      class="flex flex-col justify-between gap-4 pb-6 md:flex-row md:items-end md:pb-8"
+      data-reveal
+    >
       <h2
         id="disciplines-heading"
         class="text-3xl font-semibold tracking-[-0.035em] leading-[1.06] text-ink-dark md:text-[42px]"
       >
-        what we build.
+        disciplines.
       </h2>
 
-      <div class="font-mono text-xs text-ink-dark-muted tnum">
-        <span class="text-oxide">{shapes['00']}</span> {eng?.index} ·{' '}
-        <span class="text-status-deployed">{eng?.status}</span> · {eng?.name}
+      <div
+        role="tablist"
+        aria-label="L⁰ labs divisions"
+        class="flex flex-wrap items-center gap-1.5"
+      >
+        {
+          DISCIPLINES.map((d) => {
+            const isActive = d.index === '00';
+            return (
+              <button
+                type="button"
+                role="tab"
+                data-division-tab={d.index}
+                aria-selected={isActive ? 'true' : 'false'}
+                aria-controls={`division-panel-${d.index}`}
+                class:list={[
+                  'nav-pill inline-flex min-h-9 items-center border border-border-dark/65 px-3 py-1 font-mono text-xs tracking-[0.03em]',
+                  isActive ? 'text-ink-dark' : 'text-ink-dark-muted hover:text-ink-dark',
+                ]}
+              >
+                <span aria-hidden="true" class="nav-pill-fill"></span>
+                <span>{tabLabels[d.index] ?? d.name}</span>
+              </button>
+            );
+          })
+        }
       </div>
     </div>
 
-    <div
-      class="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2"
-      data-reveal
-    >
-      {
-        eng?.tracks?.map((track, idx) => (
-          <button
-            type="button"
-            data-track-scope={track.scopeTag}
-            data-decode-scope
-            data-stagger
-            style={`--stagger-i:${idx};`}
-            class="rail-row group relative flex flex-col justify-between gap-3 pt-5 pb-3 pl-4 pr-2 text-left"
-          >
-            <span
-              aria-hidden="true"
-              data-rule-draw
-              style={`--stagger-i:${idx};`}
-              class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-border-dark/75"
-            ></span>
-            <div class="flex w-full items-baseline justify-between gap-3 font-mono text-xs tnum">
-              <span class="text-oxide" data-decode={track.code}>{track.code}</span>
-              <span
-                aria-hidden="true"
-                class="text-sm text-ink-dark-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-oxide"
-              >
-                →
-              </span>
-            </div>
-            <div>
-              <h3 class="text-2xl font-semibold tracking-[-0.025em] leading-[1.1] text-ink-dark transition-colors group-hover:text-oxide sm:text-3xl md:text-[34px]">
-                {track.name}
-              </h3>
-              <p class="mt-2 text-sm leading-[1.55] text-ink-dark-muted md:text-base">
-                {shortTrackSummary[track.code] ?? track.summary}
-              </p>
-            </div>
-          </button>
-        ))
-      }
-    </div>
-
-    <div
-      class="relative mt-10 grid grid-cols-1 gap-6 pt-6 md:grid-cols-3"
-      data-reveal
-    >
-      <span
-        aria-hidden="true"
-        data-rule-draw
-        class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-border-dark/65"
-      ></span>
-      {
-        secondaryDivisions.map((d, idx) => {
-          const shape = shapes[d.index] ?? '●';
-          return d.status === 'active' ? (
-            <div data-stagger style={`--stagger-i:${idx};`}>
-              <button
-                type="button"
-                data-discipline-trigger
-                aria-expanded="false"
-                aria-controls={`discipline-panel-${d.index}`}
-                class="group flex w-full items-center justify-between gap-4 py-1 text-left"
-              >
-                <div class="min-w-0">
-                  <div class="font-mono text-xs text-ink-dark-muted tnum">
-                    <span class="text-oxide">{shape}</span> {d.index} ·{' '}
-                    <span class="text-status-deployed">active</span>
-                  </div>
-                  <div class="mt-1 text-xl font-medium tracking-[-0.02em] text-ink-dark transition-colors group-hover:text-oxide md:text-[22px]">
-                    {d.name}
-                  </div>
-                </div>
-                <span
-                  aria-hidden="true"
-                  data-discipline-icon
-                  class="accordion-icon font-mono text-base text-ink-dark-muted"
-                >
-                  +
-                </span>
-              </button>
-              <div
-                id={`discipline-panel-${d.index}`}
-                data-open="false"
-                aria-hidden="true"
-                inert
-                class="accordion-body"
-              >
-                <div class="accordion-inner">
-                  <p class="pt-2 font-mono text-xs leading-[1.55] text-ink-dark-muted">
-                    {d.shortTag}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <a
-              href={d.href}
+    <div data-reveal>
+      {/* 00 // L⁰ engineering */}
+      <div id="division-panel-00" role="tabpanel" data-division-panel="00" class="relative">
+        {
+          eng?.tracks?.map((track, idx) => (
+            <button
+              type="button"
+              data-track-scope={track.scopeTag}
               data-stagger
               style={`--stagger-i:${idx};`}
-              class="group flex items-center justify-between gap-4 py-1 transition-colors"
+              class="rail-row group relative flex w-full flex-col justify-between gap-1.5 py-6 pl-4 pr-2 text-left md:flex-row md:items-baseline md:gap-8 md:py-7"
             >
-              <div>
-                <div class="font-mono text-xs text-status-rd tnum">
-                  {shape} {d.index} · [upcoming]
-                </div>
-                <div class="mt-1 text-xl font-medium tracking-[-0.02em] text-ink-dark-muted transition-colors group-hover:text-ink-dark md:text-[22px]">
-                  {d.name}
-                </div>
-              </div>
               <span
                 aria-hidden="true"
-                class="font-mono text-sm text-ink-dark-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-oxide"
-              >
-                →
+                data-rule-draw
+                style={`--stagger-i:${idx};`}
+                class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-border-dark/75"
+              ></span>
+
+              <h3 class="text-2xl font-semibold tracking-[-0.03em] leading-[1.08] text-ink-dark transition-colors group-hover:text-oxide sm:text-3xl md:text-[38px]">
+                {track.name}
+              </h3>
+
+              <span class="flex shrink-0 items-baseline gap-4">
+                <span class="text-sm text-ink-dark-muted md:text-base">
+                  {shortTrackSummary[track.code] ?? track.summary}
+                </span>
+                <span
+                  aria-hidden="true"
+                  class="font-mono text-sm text-ink-dark-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-oxide"
+                >
+                  →
+                </span>
+              </span>
+            </button>
+          ))
+        }
+        <span
+          aria-hidden="true"
+          data-rule-draw
+          style={`--stagger-i:${eng?.tracks?.length ?? 4};`}
+          class="pointer-events-none block h-px w-full bg-border-dark/75"
+        ></span>
+      </div>
+
+      {/* 01 // L⁰ research */}
+      <div id="division-panel-01" role="tabpanel" data-division-panel="01" hidden>
+        {
+          researchRows.map((row) => (
+            <a
+              href="/field-log"
+              class="rail-row group relative flex w-full flex-col justify-between gap-1.5 border-t border-border-dark/75 py-6 pl-4 pr-2 text-left md:flex-row md:items-baseline md:gap-8 md:py-7"
+            >
+              <h3 class="text-2xl font-semibold tracking-[-0.03em] leading-[1.08] text-ink-dark transition-colors group-hover:text-oxide sm:text-3xl md:text-[38px]">
+                {row.title}
+              </h3>
+
+              <span class="flex shrink-0 items-baseline gap-4">
+                <span class="text-sm text-ink-dark-muted md:text-base">{row.summary}</span>
+                <span
+                  aria-hidden="true"
+                  class="font-mono text-sm text-ink-dark-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-oxide"
+                >
+                  →
+                </span>
               </span>
             </a>
-          );
-        })
-      }
+          ))
+        }
+        <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/75 pt-5">
+          <span class="font-mono text-xs text-ink-dark-muted">
+            {research?.name} · active r&amp;d
+          </span>
+          <a href="/field-log" class="link-draw min-h-9 font-mono text-xs text-ink-dark hover:text-oxide">
+            <span>inspect lab products</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      {/* 02 // L⁰ cybersecurity */}
+      <div id="division-panel-02" role="tabpanel" data-division-panel="02" hidden>
+        <div class="flex flex-col justify-between gap-6 border-y border-border-dark/75 py-8 md:flex-row md:items-center md:py-10">
+          <div>
+            <div class="font-mono text-xs text-status-rd tnum">02 · upcoming division</div>
+            <h3 class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink-dark sm:text-3xl md:text-[36px]">
+              {security?.name}
+            </h3>
+            <p class="mt-1.5 text-sm text-ink-dark-muted md:text-base">
+              hardening, audits &amp; mobile filtering activating in a later phase.
+            </p>
+          </div>
+          <a
+            href={security?.href || '/security'}
+            class="link-draw shrink-0 min-h-10 font-mono text-xs text-ink-dark hover:text-oxide"
+          >
+            <span>division notice</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      {/* 03 // L⁰ intelligence */}
+      <div id="division-panel-03" role="tabpanel" data-division-panel="03" hidden>
+        <div class="flex flex-col justify-between gap-6 border-y border-border-dark/75 py-8 md:flex-row md:items-center md:py-10">
+          <div>
+            <div class="font-mono text-xs text-status-rd tnum">03 · upcoming division</div>
+            <h3 class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink-dark sm:text-3xl md:text-[36px]">
+              {intelligence?.name}
+            </h3>
+            <p class="mt-1.5 text-sm text-ink-dark-muted md:text-base">
+              applied intelligence systems activating in a later phase.
+            </p>
+          </div>
+          <a
+            href={intelligence?.href || '/intelligence'}
+            class="link-draw shrink-0 min-h-10 font-mono text-xs text-ink-dark hover:text-oxide"
+          >
+            <span>division notice</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

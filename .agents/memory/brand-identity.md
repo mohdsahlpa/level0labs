@@ -1,7 +1,7 @@
 ---
 type: project
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 
 # Brand Identity & Founder DNA

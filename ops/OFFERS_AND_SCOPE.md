@@ -17,8 +17,10 @@
 ## 01 / division tracks
 
 ### Division `00` — `L⁰ engineering` (`active`)
-- Focused landing pages, company websites (Astro/Next.js/Cloudflare Pages), online commerce stores (Shopify & custom commerce), interactive calculators, technical SEO/AEO/GEO, policy-compliant GBP setup, and fixed-scope white-label / agency offload builds.
-- Custom web, desktop, mobile, and backend software, AI-assisted internal workflow automations, API integrations, offline-first Android/Flutter + SQLite shop-floor apps, Crockford-32 QR traceability, thermal printing (TSC/Zebra), and native C#/.NET AutoCAD plugins.
+- **00.a web & commerce:** Focused landing pages, company websites (Astro/Next.js/Cloudflare Pages), online commerce stores (Shopify & custom commerce), interactive calculators, technical SEO/AEO/GEO, policy-compliant GBP setup, and fixed-scope white-label / agency offload builds.
+- **00.b software & automation:** Custom web, desktop, and mobile apps, CAD plugins (native C#/.NET AutoCAD), API integrations, and AI workflow automations.
+- **00.c systems & infrastructure:** Clean system architecture, cloud and server setup, networking (`l0sys.tech`), and dependable deployment management.
+- **00.d iot & field systems:** Connected electronics, sensor data pipelines, offline-first Android/Flutter + SQLite shop-floor apps, Crockford-32 QR traceability, and thermal printing (TSC/Zebra).
 - **Explicit Out-of-Scope:** Never promise guaranteed search rankings, guaranteed lead volumes, or ad-buying agency management.
 
 ### Division `01` — `L⁰ research` (`active`)

@@ -4,45 +4,26 @@ import {
   cleanupInteractions,
   createPageHandles,
   initBriefingForm,
-  initCrosshair,
   initDisciplinesAndDecode,
   initFieldLogFilter,
-  initRevealAndRail,
+  initReveal,
   initSmoothScroll,
 } from './interactions';
-import { cleanupFilaments, initLiquidFilaments } from './liquid-filaments';
 import { initPolarity, preservePolarityAcrossSwap, washPolarity } from './liquid-polarity';
+import { initOverlays, resetOverlays, setCmdOpen } from './overlays';
 import {
-  flipBriefPolarity,
-  initOverlays,
-  resetOverlays,
-  setBriefOpen,
-  setCmdOpen,
-  setMobileMenu,
-} from './overlays';
-import {
-  applyPendingNavFlowToSwap,
   bindSurfaceGlobals,
-  initDirectionalNavPills,
   initMobileScrollSpotlight,
   initSpecularPlates,
   registerWebMcpTools,
   syncScrollVernier,
 } from './surface-fx';
 
-const DESKTOP_BREAKPOINT = 1024;
-const HEADER_SCROLL_THRESHOLD = 18;
-
 const handles = createPageHandles();
 let globalBound = false;
 let consolePrinted = false;
 let pageInitialized = false;
 let initialDocumentBoot = true;
-
-function toggleScrollLock(locked: boolean): void {
-  if (locked) handles.lenis?.stop();
-  else handles.lenis?.start();
-}
 
 function printConsoleDossier(): void {
   if (consolePrinted) return;
@@ -63,8 +44,6 @@ function bindGlobalListeners(): void {
     const tag = (document.activeElement?.tagName || '').toLowerCase();
     const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
     const cmdModal = document.querySelector<HTMLElement>('[data-cmd-modal]');
-    const briefModal = document.querySelector<HTMLElement>('[data-brief-modal]');
-    const mobileDrawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
 
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -74,46 +53,21 @@ function bindGlobalListeners(): void {
       setCmdOpen(true);
     } else if (!isTyping && e.shiftKey && e.key.toLowerCase() === 'p') {
       e.preventDefault();
-      if (briefModal && !briefModal.hidden) flipBriefPolarity();
-      else washPolarity();
-    } else if (e.key === 'Escape') {
-      if (mobileDrawer?.getAttribute('data-state') === 'open')
-        setMobileMenu(false, true, toggleScrollLock);
-      else if (cmdModal && !cmdModal.hidden) setCmdOpen(false);
-      else if (briefModal && !briefModal.hidden) setBriefOpen(false);
+      washPolarity();
+    } else if (e.key === 'Escape' && cmdModal && !cmdModal.hidden) {
+      setCmdOpen(false);
     }
   });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= DESKTOP_BREAKPOINT) {
-      const mobileDrawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
-      if (mobileDrawer?.getAttribute('data-state') === 'open') {
-        setMobileMenu(false, false, toggleScrollLock);
-      }
-    }
-  });
-
-  window.addEventListener(
-    'scroll',
-    () => {
-      document
-        .querySelector<HTMLElement>('[data-site-header]')
-        ?.classList.toggle('is-scrolled', window.scrollY > HEADER_SCROLL_THRESHOLD);
-    },
-    { passive: true }
-  );
 }
 
 function cleanupPage(e?: Event): void {
   const swapEvent = e as (Event & { newDocument?: Document }) | undefined;
   if (swapEvent?.newDocument) {
     preservePolarityAcrossSwap(swapEvent.newDocument);
-    applyPendingNavFlowToSwap(swapEvent.newDocument);
   }
-  resetOverlays(toggleScrollLock);
+  resetOverlays();
   cleanupHeroOrbital();
   cleanupInteractions(handles);
-  cleanupFilaments();
 }
 
 function resetHomeScrollOnLoad(): void {
@@ -143,21 +97,15 @@ function initPage(): void {
 
   initSmoothScroll(handles, reducedMotion, isCoarse);
   initHeroOrbital(reducedMotion, isCoarse);
-  initRevealAndRail(handles, reducedMotion);
-  initCrosshair(handles, reducedMotion, isCoarse);
+  initReveal(handles, reducedMotion);
   initDisciplinesAndDecode(handles, reducedMotion);
   initFieldLogFilter(handles, reducedMotion);
-  initLiquidFilaments(reducedMotion);
-  initDirectionalNavPills(handles, reducedMotion);
   initSpecularPlates(reducedMotion, isCoarse);
   initMobileScrollSpotlight(handles, reducedMotion, isCoarse);
-  initOverlays(toggleScrollLock);
+  initOverlays();
   initBriefingForm(handles, reducedMotion);
   requestAnimationFrame(() => {
     syncScrollVernier();
-    document
-      .querySelector<HTMLElement>('[data-site-header]')
-      ?.classList.toggle('is-scrolled', window.scrollY > HEADER_SCROLL_THRESHOLD);
   });
 }
 

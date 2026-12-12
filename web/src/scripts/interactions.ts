@@ -3,24 +3,16 @@ import { CAPACITY, SITE } from '../data/site';
 import { detectClickFlowSide, syncScrollVernier, triggerPillFlow } from './surface-fx';
 
 const LENIS_LERP = 0.085;
-
-function getHeaderOffset(): number {
-  return document.querySelector('[data-site-header]') ? -72 : -16;
-}
-const PARALLAX_FACTOR = 0.055;
-const PARALLAX_MAX_PX = 48;
+const SCROLL_ANCHOR_OFFSET = -16;
 const DECODE_FRAMES = 8;
 const DECODE_INTERVAL_MS = 20;
 const MIN_NOTES_LENGTH = 10;
-const CROSSHAIR_LERP = 0.14;
-const CROSSHAIR_EPSILON = 0.25;
 
 let scrollSessionId = 0;
 
 export interface PageHandles {
   lenis: Lenis | null;
   rafId: number;
-  crosshairRafId: number;
   resizeObserver: ResizeObserver | null;
   observers: IntersectionObserver[];
   timers: Set<number>;
@@ -30,7 +22,6 @@ export function createPageHandles(): PageHandles {
   return {
     lenis: null,
     rafId: 0,
-    crosshairRafId: 0,
     resizeObserver: null,
     observers: [],
     timers: new Set(),
@@ -40,7 +31,6 @@ export function createPageHandles(): PageHandles {
 export function cleanupInteractions(handles: PageHandles): void {
   scrollSessionId++;
   if (handles.rafId) cancelAnimationFrame(handles.rafId);
-  if (handles.crosshairRafId) cancelAnimationFrame(handles.crosshairRafId);
   handles.resizeObserver?.disconnect();
   handles.observers.forEach((io) => {
     io.disconnect();
@@ -50,7 +40,6 @@ export function cleanupInteractions(handles: PageHandles): void {
   });
   handles.lenis?.destroy();
   handles.rafId = 0;
-  handles.crosshairRafId = 0;
   handles.resizeObserver = null;
   handles.observers = [];
   handles.timers.clear();
@@ -65,7 +54,6 @@ export function initSmoothScroll(
   if (reducedMotion || isCoarse) return;
 
   const session = ++scrollSessionId;
-  const parallaxEl = document.querySelector<HTMLElement>('[data-parallax-img]');
 
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
@@ -77,7 +65,7 @@ export function initSmoothScroll(
       const target = document.querySelector<HTMLElement>(hash);
       if (target && handles.lenis) {
         e.preventDefault();
-        handles.lenis.scrollTo(target, { offset: getHeaderOffset() });
+        handles.lenis.scrollTo(target, { offset: SCROLL_ANCHOR_OFFSET });
       }
     });
   });
@@ -94,10 +82,6 @@ export function initSmoothScroll(
       const tick = (time: number) => {
         if (session !== scrollSessionId) return;
         handles.lenis?.raf(time);
-        if (parallaxEl) {
-          const offsetY = Math.min(PARALLAX_MAX_PX, window.scrollY * PARALLAX_FACTOR);
-          parallaxEl.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.04)`;
-        }
         handles.rafId = requestAnimationFrame(tick);
       };
       handles.rafId = requestAnimationFrame(tick);
@@ -110,7 +94,7 @@ export function initSmoothScroll(
     });
 }
 
-export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean): void {
+export function initReveal(handles: PageHandles, reducedMotion: boolean): void {
   const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
@@ -140,99 +124,6 @@ export function initRevealAndRail(handles: PageHandles, reducedMotion: boolean):
       el.setAttribute('data-reveal', 'visible');
     });
   }
-
-  const sections = document.querySelectorAll<HTMLElement>('[data-depth-index]');
-  const railItems = document.querySelectorAll<HTMLElement>('[data-rail-item]');
-  if (!sections.length || !railItems.length || !('IntersectionObserver' in window)) return;
-
-  const railIo = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const activeIdx = entry.target.getAttribute('data-depth-index');
-        railItems.forEach((item) => {
-          const isActive = item.getAttribute('data-rail-item') === activeIdx;
-          item.classList.toggle('text-oxide', isActive);
-          item.classList.toggle('text-ink-dark-muted', !isActive);
-        });
-      });
-    },
-    { rootMargin: '-35% 0px -55% 0px' }
-  );
-  sections.forEach((sec) => {
-    railIo.observe(sec);
-  });
-  handles.observers.push(railIo);
-}
-
-export function initCrosshair(
-  handles: PageHandles,
-  reducedMotion: boolean,
-  isCoarse: boolean
-): void {
-  const field = document.querySelector<HTMLElement>('[data-crosshair-field]');
-  if (!field || reducedMotion || isCoarse) return;
-
-  const xBar = field.querySelector<HTMLElement>('[data-crosshair-x]');
-  const yBar = field.querySelector<HTMLElement>('[data-crosshair-y]');
-  const reticle = field.querySelector<HTMLElement>('[data-crosshair-reticle]');
-  const readout = field.querySelector<HTMLElement>('[data-crosshair-readout]');
-  let cx = 0;
-  let cy = 0;
-  let tx = 0;
-  let ty = 0;
-  let seeded = false;
-
-  const render = () => {
-    if (xBar) xBar.style.transform = `translate3d(${cx.toFixed(1)}px, 0, 0)`;
-    if (yBar) yBar.style.transform = `translate3d(0, ${cy.toFixed(1)}px, 0)`;
-    if (reticle) {
-      reticle.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate3d(-50%, -50%, 0)`;
-    }
-    if (readout) {
-      readout.textContent = `x:${String(Math.round(cx)).padStart(4, '0')} · y:${String(Math.round(cy)).padStart(4, '0')}`;
-    }
-  };
-
-  const step = () => {
-    cx += (tx - cx) * CROSSHAIR_LERP;
-    cy += (ty - cy) * CROSSHAIR_LERP;
-    if (Math.abs(tx - cx) < CROSSHAIR_EPSILON && Math.abs(ty - cy) < CROSSHAIR_EPSILON) {
-      cx = tx;
-      cy = ty;
-      render();
-      handles.crosshairRafId = 0;
-      return;
-    }
-    render();
-    handles.crosshairRafId = requestAnimationFrame(step);
-  };
-
-  field.addEventListener('pointerenter', (e) => {
-    const rect = field.getBoundingClientRect();
-    tx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-    ty = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-    cx = tx;
-    cy = ty;
-    seeded = true;
-    render();
-  });
-
-  field.addEventListener('pointermove', (e) => {
-    const rect = field.getBoundingClientRect();
-    tx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-    ty = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-    if (!seeded) {
-      cx = tx;
-      cy = ty;
-      seeded = true;
-      render();
-      return;
-    }
-    if (!handles.crosshairRafId) {
-      handles.crosshairRafId = requestAnimationFrame(step);
-    }
-  });
 }
 
 function setAccordionState(trigger: HTMLButtonElement, open: boolean): void {
@@ -246,6 +137,25 @@ function setAccordionState(trigger: HTMLButtonElement, open: boolean): void {
   else panel.setAttribute('inert', '');
 }
 
+function activatePillTab(
+  buttons: Iterable<HTMLButtonElement>,
+  activeBtn: HTMLButtonElement,
+  clientX: number,
+  reducedMotion: boolean,
+  withSelected = false
+): void {
+  const side = detectClickFlowSide(activeBtn, clientX);
+  const stateAttr = withSelected ? 'aria-selected' : 'aria-pressed';
+  for (const other of buttons) {
+    const isActive = other === activeBtn;
+    other.setAttribute(stateAttr, String(isActive));
+    other.classList.toggle('text-ink-dark', isActive);
+    other.classList.toggle('text-ink-dark-muted', !isActive);
+    if (!isActive) other.removeAttribute('data-flow');
+  }
+  if (!reducedMotion) triggerPillFlow(activeBtn, side);
+}
+
 export function initDisciplinesAndDecode(handles: PageHandles, reducedMotion: boolean): void {
   const scheduleLayoutSync = () => {
     const tid = window.setTimeout(() => {
@@ -256,18 +166,25 @@ export function initDisciplinesAndDecode(handles: PageHandles, reducedMotion: bo
     handles.timers.add(tid);
   };
 
-  const disciplineTriggers = document.querySelectorAll<HTMLButtonElement>(
-    '[data-discipline-trigger]'
+  const divisionTabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-division-tab]')
   );
-  disciplineTriggers.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      disciplineTriggers.forEach((other) => {
-        setAccordionState(other, other === btn ? !expanded : false);
+  const divisionPanels = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-division-panel]')
+  );
+  if (divisionTabs.length && divisionPanels.length) {
+    divisionTabs.forEach((tab) => {
+      tab.addEventListener('click', (e) => {
+        const selected = tab.getAttribute('data-division-tab') || '00';
+        activatePillTab(divisionTabs, tab, e.clientX, reducedMotion, true);
+        divisionPanels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-division-panel') !== selected;
+        });
+        handles.lenis?.resize();
+        syncScrollVernier();
       });
-      scheduleLayoutSync();
     });
-  });
+  }
 
   const faqTriggers = document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]');
   faqTriggers.forEach((btn) => {
@@ -324,18 +241,9 @@ export function initFieldLogFilter(handles: PageHandles, reducedMotion = false):
   buttons.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const selected = btn.getAttribute('data-field-filter') || 'all';
-      const side = detectClickFlowSide(btn, e.clientX);
       let visibleCount = 0;
 
-      buttons.forEach((other) => {
-        const isActive = other === btn;
-        other.setAttribute('aria-pressed', String(isActive));
-        other.classList.toggle('text-ink-dark', isActive);
-        other.classList.toggle('text-ink-dark-muted', !isActive);
-        if (!isActive) other.removeAttribute('data-flow');
-      });
-
-      if (!reducedMotion) triggerPillFlow(btn, side);
+      activatePillTab(buttons, btn, e.clientX, reducedMotion, false);
 
       entries.forEach((entry) => {
         const match = selected === 'all' || entry.getAttribute('data-field-entry') === selected;
@@ -359,6 +267,7 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
   if (!form || !status) return;
 
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const submitLabelEl = submitBtn?.querySelector<HTMLElement>('[data-submit-label]') || submitBtn;
   const tierInput = form.querySelector<HTMLInputElement>('[data-brief-tier-input]');
   const tierBanner = form.querySelector<HTMLElement>('[data-brief-tier-banner]');
   const tierLabel = form.querySelector<HTMLElement>('[data-brief-tier-label]');
@@ -375,6 +284,7 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
     if (tierBanner) tierBanner.hidden = !tier;
     tierRows.forEach((row) => {
       const match = Boolean(tier) && row.getAttribute('data-tier-row') === tier;
+      row.setAttribute('aria-pressed', String(match));
       if (match) row.setAttribute('data-selected', 'true');
       else row.removeAttribute('data-selected');
     });
@@ -383,7 +293,7 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
   const scrollToBriefing = (): void => {
     const section = document.getElementById('briefing');
     if (section) {
-      if (handles.lenis) handles.lenis.scrollTo(section, { offset: getHeaderOffset() });
+      if (handles.lenis) handles.lenis.scrollTo(section, { offset: SCROLL_ANCHOR_OFFSET });
       else section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     }
     const tid = window.setTimeout(() => {
@@ -532,11 +442,9 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
       return;
     }
 
-    const originalLabel = submitBtn?.textContent || SITE.primaryCta;
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'sending brief...';
-    }
+    const originalLabel = submitLabelEl?.textContent || SITE.primaryCta;
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabelEl) submitLabelEl.textContent = 'sending brief...';
 
     try {
       const res = await fetch('/api/brief', {
@@ -568,10 +476,8 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
     } catch {
       renderFallback(sender, contact, notes, tier, scopes);
     } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
-      }
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabelEl) submitLabelEl.textContent = originalLabel;
     }
   });
 }

@@ -1,0 +1,41 @@
+---
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  crumb: string;
+  meta?: string;
+}
+
+const { crumb, meta } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center justify-between gap-4">
+  <nav aria-label="breadcrumb" class="flex items-center gap-3">
+    <a
+      href="/"
+      class="group inline-flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap text-ink-dark transition-colors hover:text-oxide"
+      aria-label="level0 labs · home"
+    >
+      <BrandMark size={28} />
+      <span class="font-sans text-sm font-medium tracking-[0.06em]">
+        level0 labs
+      </span>
+    </a>
+    <span aria-hidden="true" class="font-mono text-xs text-ink-dark-muted/45">/</span>
+    <span aria-current="page" class="font-mono text-xs text-ink-dark-muted">{crumb}</span>
+  </nav>
+
+  <div class="flex items-center gap-4 font-mono text-xs text-ink-dark-muted tnum">
+    {meta && <span>{meta}</span>}
+    <button
+      type="button"
+      data-polarity-wash
+      aria-pressed="false"
+      aria-label="switch surface polarity"
+      title="wash polarity (shift+p)"
+      class="inline-flex h-8 w-8 items-center justify-center text-ink-dark-muted transition-colors hover:text-oxide"
+    >
+      <span class="polarity-orb" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>

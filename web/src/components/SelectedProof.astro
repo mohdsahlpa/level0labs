@@ -1,5 +1,5 @@
 ---
-import { FIELD_LOG, STATUS_COLOR_CLASS, TRACK_BADGE_CLASS, fieldLogAnchorId } from '../data/site';
+import { FIELD_LOG, STATUS_COLOR_CLASS, fieldLogAnchorId } from '../data/site';
 
 const byId = (id: string) => FIELD_LOG.find((e) => e.id === id)!;
 const flagship = byId('L⁰-002');
@@ -56,15 +56,13 @@ const labEntries = [
         ></span>
 
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tnum">
-            <div class="flex items-center gap-3">
-              <span class={TRACK_BADGE_CLASS[flagship.track]}>{flagship.track}</span>
-              <span class="text-oxide" data-decode={flagship.id}>{flagship.id}</span>
-            </div>
-            <span class={STATUS_COLOR_CLASS[flagship.status]}>[{flagship.status}]</span>
+          <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs tnum">
+            <span class="text-oxide" data-decode={flagship.id}>{flagship.id}</span>
+            <span aria-hidden="true" class="text-ink-dark-muted/50">·</span>
+            <span class={STATUS_COLOR_CLASS[flagship.status]}>{flagship.status}</span>
           </div>
 
-          <h3 class="mt-6 text-3xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[40px]">
+          <h3 class="mt-5 text-3xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[40px]">
             serah gold storefront
           </h3>
 
@@ -116,14 +114,13 @@ const labEntries = [
               ]}
             >
               <div>
-                <div class="flex items-center justify-between gap-2 font-mono text-[11px] tnum">
-                  <span class="text-ink-dark-muted">
-                    {entry.track} · <span class="text-ink-dark" data-decode={entry.id}>{entry.id}</span>
-                  </span>
-                  <span class={STATUS_COLOR_CLASS[entry.status]}>[{entry.status}]</span>
+                <div class="flex items-center gap-2.5 font-mono text-xs tnum">
+                  <span class="text-ink-dark" data-decode={entry.id}>{entry.id}</span>
+                  <span aria-hidden="true" class="text-ink-dark-muted/50">·</span>
+                  <span class={STATUS_COLOR_CLASS[entry.status]}>{entry.status}</span>
                 </div>
 
-                <h3 class="mt-3 text-2xl font-semibold tracking-[-0.025em] leading-[1.15] text-ink-dark md:text-[26px]">
+                <h3 class="mt-2.5 text-2xl font-semibold tracking-[-0.025em] leading-[1.15] text-ink-dark md:text-[28px]">
                   {headline}
                 </h3>
 

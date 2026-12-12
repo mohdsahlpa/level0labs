@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
+import ScrollChrome from '../components/ScrollChrome.astro';
+import SubpageTopBar from '../components/SubpageTopBar.astro';
 import BriefingAndFooter from '../components/BriefingAndFooter.astro';
 import Overlays from '../components/Overlays.astro';
 import { SITE } from '../data/site';
@@ -13,43 +14,39 @@ import { SITE } from '../data/site';
   pageKind="intelligence"
   noindex={true}
 >
-  <Header activePath="/intelligence" />
-  <main id="main">
-    <section class="py-20 md:py-28">
-      <div class="mx-auto max-w-[1160px] px-5 md:px-6">
-        <nav aria-label="breadcrumb" class="font-mono text-xs text-ink-dark-muted">
-          <a href="/" class="hover:text-oxide">L⁰ labs</a>
-          <span aria-hidden="true" class="mx-2 opacity-40">/</span>
-          <span aria-current="page" class="text-ink-dark">intelligence</span>
-        </nav>
+  <ScrollChrome backHref="/" backLabel="L⁰ index" />
 
-        <div class="mt-10 max-w-[58ch]">
-          <div class="font-mono text-xs text-status-rd tnum">
-            03 // [upcoming division]
-          </div>
-          <h1 class="mt-4 text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[54px]">
-            L⁰ intelligence.
+  <main id="main">
+    <section id="top" class="pt-7 pb-14 md:pt-10 md:pb-20">
+      <div class="w-full px-5 md:px-10 lg:px-12">
+        <SubpageTopBar crumb="intelligence" meta="03 // upcoming division" />
+
+        <div class="mt-10 max-w-[60ch] md:mt-14">
+          <h1
+            class="text-[clamp(3rem,10vw,6.25rem)] font-semibold tracking-[-0.045em] leading-[0.94] text-ink-dark"
+          >
+            L<span class="text-oxide">⁰</span> intelligence.
           </h1>
-          <p class="mt-6 text-base leading-[1.7] text-ink-dark-muted">
-            upcoming division of L⁰ labs. dedicated analytics, modeling, and intelligence systems
-            for this division will be made functional in a later phase.
+          <p
+            class="mt-4 text-base leading-[1.45] text-ink-dark-muted sm:text-xl md:mt-5 md:text-[26px] md:leading-[1.2]"
+          >
+            upcoming division of L⁰ labs — scheduled for activation in a later phase.
           </p>
-          <p class="mt-4 text-sm leading-[1.7] text-ink-dark-muted">
-            active today: L⁰ engineering (websites, online stores, custom software, automations) and
-            L⁰ research (applied ai and original lab products).
+          <p class="mt-6 text-sm leading-[1.65] text-ink-dark-muted">
+            active today: <a href="/#disciplines" class="text-ink-dark underline-offset-4 hover:text-oxide hover:underline">L⁰ engineering</a> (websites, online stores, custom software, automations) and <a href="/field-log" class="text-ink-dark underline-offset-4 hover:text-oxide hover:underline">L⁰ research</a> (applied ai and original lab products).
           </p>
         </div>
 
-        <div class="mt-14 flex flex-wrap items-center gap-7 border-t border-border-dark/80 pt-10">
+        <div class="mt-12 flex flex-wrap items-center gap-4 border-t border-border-dark/75 pt-8">
           <a
             href="/#briefing"
-            class="btn-hardware inline-flex min-h-11 items-center gap-2.5 rounded-[2px] bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
+            class="btn-hardware inline-flex min-h-11 items-center gap-2.5 bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
           >
             <span>{SITE.primaryCta}</span>
             <span aria-hidden="true" data-arrow="right">→</span>
           </a>
           <a href="/field-log" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
-            <span>inspect active builds &amp; products</span>
+            <span>inspect field log</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -58,5 +55,5 @@ import { SITE } from '../data/site';
 
     <BriefingAndFooter showBriefing={false} showFaq={false} />
   </main>
-  <Overlays showRail={false} />
+  <Overlays />
 </BaseLayout>

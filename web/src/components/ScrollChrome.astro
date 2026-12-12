@@ -1,0 +1,61 @@
+---
+interface Props {
+  backHref?: string;
+  backLabel?: string;
+}
+
+const { backHref, backLabel = 'L⁰ index' } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  data-scroll-vernier
+  class="scroll-vernier pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] origin-left bg-oxide/90"
+></div>
+
+<div
+  data-scroll-utility
+  data-visible="false"
+  inert
+  class="fixed top-4 right-5 z-40 flex items-center gap-1 rounded-[6px] border border-border-dark-strong bg-void/96 px-2 py-1 backdrop-blur-md md:right-10 lg:right-12"
+>
+  {
+    backHref && (
+      <a
+        href={backHref}
+        aria-label={`return to ${backLabel}`}
+        title={`return to ${backLabel}`}
+        class="inline-flex h-8 items-center px-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:text-oxide"
+      >
+        ← L⁰
+      </a>
+    )
+  }
+  <button
+    type="button"
+    data-polarity-wash
+    aria-pressed="false"
+    aria-label="switch surface polarity"
+    title="wash polarity (shift+p)"
+    class="inline-flex h-8 w-8 items-center justify-center text-ink-dark-muted transition-colors hover:text-oxide"
+  >
+    <span class="polarity-orb" aria-hidden="true"></span>
+  </button>
+  <button
+    type="button"
+    data-cmd-open
+    aria-label="⌘k open command palette"
+    title="command palette (ctrl+k or /)"
+    class="inline-flex h-8 items-center px-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:text-oxide tnum"
+  >
+    ⌘k
+  </button>
+  <a
+    href="#top"
+    aria-label="back to top"
+    title="back to top"
+    class="inline-flex h-8 items-center px-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:text-oxide"
+  >
+    ↑
+  </a>
+</div>

@@ -1,4 +1,4 @@
-# L⁰ labs — brand identity bible (v3.2 · unboxed monolith)
+# L⁰ labs — brand identity bible (v3.3 · sculpted monolith)
 
 **Status:** Canonical Brand Specification  
 **Archetype:** signed architecture (one-principal independent engineering lab)  
@@ -56,7 +56,7 @@ L⁰ Labs is **one parent brand** combining client services and original product
 | `02` | **`L⁰ cybersecurity`** | `upcoming division` | Scheduled for activation in a later phase (`/security` carries a minimal upcoming notice only). |
 | `03` | **`L⁰ intelligence`** | `upcoming division` | Scheduled for activation in a later phase (`/intelligence` carries a minimal upcoming notice only). |
 
-**Homepage Allocation Rule:** Present `/` as 5 calm, unboxed beats positioning both client services and original lab products, linking into `/field-log`, `/security`, and `/intelligence`.
+**Homepage Allocation Rule:** Present `/` as 5 calm architectural beats without a top sticky header bar: Sculpted Obsidian Hero (`L⁰ labs` + 3 bottom tiles), `disciplines.` (4-tab division switcher), `projects.` (`6/6` asymmetric showcase), `direct to sahl.` + `#briefing` (`5/7`), and `questions.` + `5/7` colophon footer, linking seamlessly into `/field-log`, `/security`, and `/intelligence`.
 
 ---
 
@@ -76,7 +76,7 @@ The `L⁰` mark is a precision geometric typographic lockup:
 - `l0-mark-light.svg` — Monochrome Archival Chalk (`#EFECE4`) mark for Void/Machined Graphite digital surfaces.
 - `l0-wordmark-dark.svg` — Horizontal `L⁰ | level0 labs` lockup for light dossiers and print.
 - `l0-wordmark-light.svg` — Horizontal `L⁰ | level0 labs` lockup for dark web headers and presentations.
-- `favicon.svg` — High-contrast `32×32` dark monolith icon (`#0E1012` tile, Chalk `L`, Forged Oxide `#D06B4D` superscript `0`).
+- `favicon.svg` — High-contrast `32×32` dark monolith icon (`#0E1012` tile, Sculpted Obsidian top-right `#17191C` facet, Chalk `L`, Forged Oxide `#D06B4D` superscript `0`).
 
 ---
 
@@ -95,7 +95,7 @@ Full machine-readable tokens live in [DESIGN.md](file:///c:/Users/sahl/Desktop/l
 
 ## 05 / Brand Applications & Physical Presence
 
-1. **Website (`web/`):** Unboxed 3-route Astro 5 monolith (`/`, `/field-log`, `/lab`), zero cookies/trackers, live capacity from `ops/CAPACITY.json`, `[ inspect L⁰ ]` X-ray HUD (`Shift+X`), `⌘k` palette, and `/lab` browser-local utilities.
+1. **Website (`web/`):** Edge-to-edge 4-route Astro 5 monolith (`/`, `/field-log`, `/security`, `/intelligence`, plus `/404`), zero cookies/trackers, dark-default polarity with `Shift+P` radial chalk wash, `2px` scroll vernier + floating scroll dock, `⌘k` command palette, `/api/brief` intake, and `Accept: text/markdown` agent endpoints.
 2. **Client Proposals (`brief // L⁰-xxx`):** Archival Chalk print-ready HTML/PDF dossiers containing Observed Reality, Architecture & Deliverables, In-Scope/Out-of-Scope Boundaries, Verification Criteria, and Fixed Investment.
 3. **Verification Ledgers:** Delivered at project close so the client owns reproducible before-and-after proof forever.
 4. **Physical Business Card (Local High-Trust Meetings):**
@@ -109,7 +109,7 @@ Full machine-readable tokens live in [DESIGN.md](file:///c:/Users/sahl/Desktop/l
 
 1. **One parent brand:** Every project, utility, and brief strengthens `L⁰ Labs`.
 2. **Signed accountability, zero fake scale:** Never imply a team, office, or certification that does not exist.
-3. **Honest lifecycle labels:** Always tag work accurately (`[DEPLOYED]`, `[FIELD PROTOTYPE]`, `[PROTOTYPE]`, `[INTERNAL R&D]`).
+3. **Honest lifecycle labels:** Always tag work accurately (`deployed`, `field prototype`, `prototype`, `internal r&d`).
 4. **Evidence over decoration:** Real architectures, working `/lab` tools, and concrete numbers beat glossy mockups.
 5. **WCAG 2.2 AA by default:** Every surface pair must pass automated verification in `scripts/verify_monolith.py`.
 6. **Performance as proof:** An engineering lab's own web presence must load instantaneously with zero third-party tracker bloat.

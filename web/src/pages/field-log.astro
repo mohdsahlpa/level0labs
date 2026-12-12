@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
+import SubpageTopBar from '../components/SubpageTopBar.astro';
+import ScrollChrome from '../components/ScrollChrome.astro';
 import BriefingAndFooter from '../components/BriefingAndFooter.astro';
 import FieldLogVisual from '../components/FieldLogVisual.astro';
 import Overlays from '../components/Overlays.astro';
@@ -8,45 +9,53 @@ import {
   FIELD_LOG,
   SITE,
   STATUS_COLOR_CLASS,
-  TRACK_BADGE_CLASS,
   fieldLogAnchorId,
 } from '../data/site';
 
 const filters = [
   { key: 'all', label: 'all' },
   { key: 'client build', label: 'client builds' },
-  { key: 'lab product', label: 'lab products & prototypes' },
+  { key: 'lab product', label: 'lab products' },
 ] as const;
+
+function splitEntryTitle(rawTitle: string): { headline: string; descriptor: string } {
+  const parts = rawTitle.split(' · ');
+  if (parts.length < 2) return { headline: rawTitle, descriptor: '' };
+  return {
+    headline: parts[0],
+    descriptor: parts.slice(1).join(' · '),
+  };
+}
 ---
 
 <BaseLayout
-  title="field log · client builds & lab products · L⁰ labs"
-  description="verified client builds and lab products by L⁰ labs across commercial websites, online stores, offline industrial systems, cad plugins, and local research."
+  title="field log · deployed client systems & lab prototypes · L⁰ labs"
+  description="verified client systems and open lab prototypes by L⁰ labs across commerce, custom software, offline industrial tools, cad plugins, and local ai."
   canonicalPath="/field-log"
   pageKind="field-log"
 >
-  <Header activePath="/field-log" />
-  <main id="main">
-    <section class="py-16 md:py-24">
-      <div class="mx-auto max-w-[1160px] px-5 md:px-6">
-        <nav aria-label="breadcrumb" class="font-mono text-xs text-ink-dark-muted">
-          <a href="/" class="hover:text-oxide">L⁰ labs</a>
-          <span aria-hidden="true" class="mx-2 opacity-40">/</span>
-          <span aria-current="page" class="text-ink-dark">field log</span>
-        </nav>
+  <ScrollChrome backHref="/" backLabel="L⁰ index" />
 
-        <div class="mt-8 max-w-[60ch]">
-          <h1 class="text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[54px]">
+  <main id="main">
+    <section id="top" class="pt-7 pb-12 md:pt-10 md:pb-16">
+      <div class="w-full px-5 md:px-10 lg:px-12">
+        <SubpageTopBar crumb="field log" meta={`${FIELD_LOG.length} documented builds`} />
+
+        <div class="mt-10 md:mt-14">
+          <h1
+            class="text-[clamp(3rem,10vw,6.25rem)] font-semibold tracking-[-0.045em] leading-[0.94] text-ink-dark"
+          >
             field log.
           </h1>
-          <p class="mt-5 text-base leading-[1.65] text-ink-dark-muted">
-            client deployments from L⁰ engineering alongside original product prototypes from
-            L⁰ research, each documented with its honest lifecycle status and verification proof.
+          <p
+            class="mt-4 max-w-[40ch] text-base leading-[1.45] text-ink-dark-muted sm:text-xl md:mt-5 md:text-[26px] md:leading-[1.2]"
+          >
+            deployed client systems &amp; open lab prototypes.
           </p>
         </div>
 
         <div
-          class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/80 pt-4"
+          class="mt-10 flex flex-col justify-between gap-4 border-t border-border-dark/75 pt-6 sm:flex-row sm:items-center md:mt-12"
           data-field-filter-bar
         >
           <div
@@ -63,7 +72,7 @@ const filters = [
                   data-nav-pill
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class:list={[
-                    'nav-pill inline-flex items-center px-2.5 py-1.5 font-mono text-xs tracking-[0.04em]',
+                    'nav-pill inline-flex min-h-9 items-center border border-border-dark/65 px-3 py-1 font-mono text-xs tracking-[0.03em]',
                     idx === 0 ? 'text-ink-dark' : 'text-ink-dark-muted hover:text-ink-dark',
                   ]}
                 >
@@ -73,71 +82,86 @@ const filters = [
               ))
             }
           </div>
-          <span data-field-filter-count aria-live="polite" class="font-mono text-xs text-ink-dark-muted tnum">
+
+          <span
+            data-field-filter-count
+            aria-live="polite"
+            class="font-mono text-xs text-ink-dark-muted tnum"
+          >
             showing {FIELD_LOG.length} of {FIELD_LOG.length} records
           </span>
         </div>
 
-        <div class="mt-4 divide-y divide-border-dark/80 border-t border-border-dark/80">
+        <div class="mt-4">
           {
-            FIELD_LOG.map((entry) => (
-              <article
-                id={fieldLogAnchorId(entry.id)}
-                data-field-entry={entry.track}
-                data-reveal
-                class="grid grid-cols-1 gap-10 py-14 lg:grid-cols-12 lg:gap-14"
-              >
-                <div class="lg:col-span-5">
-                  <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs tnum">
-                    <span class={TRACK_BADGE_CLASS[entry.track]}>{entry.track}</span>
-                    <span class="font-medium text-oxide" data-decode={entry.id}>{entry.id}</span>
-                    <span aria-hidden="true" class="opacity-40">/</span>
-                    <span class={STATUS_COLOR_CLASS[entry.status]}>[{entry.status}]</span>
-                  </div>
+            FIELD_LOG.map((entry, idx) => {
+              const { headline, descriptor } = splitEntryTitle(entry.title);
+              return (
+                <article
+                  id={fieldLogAnchorId(entry.id)}
+                  data-field-entry={entry.track}
+                  data-decode-scope
+                  data-reveal
+                  class="relative grid grid-cols-1 gap-8 py-12 lg:grid-cols-12 lg:gap-0 lg:py-16"
+                >
+                  <span
+                    aria-hidden="true"
+                    data-rule-draw
+                    style={`--stagger-i:${Math.min(idx, 2)};`}
+                    class:list={[
+                      'pointer-events-none absolute top-0 right-0 left-0 h-px',
+                      idx === 0 ? 'bg-oxide/75' : 'bg-border-dark/75',
+                    ]}
+                  ></span>
 
-                  <h2 class="mt-3 text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-ink-dark md:text-[28px]">
-                    {entry.title}
-                  </h2>
+                  <div class="flex flex-col justify-between lg:col-span-6 lg:pr-12">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs tnum">
+                        <span class="font-medium text-oxide" data-decode={entry.id}>{entry.id}</span>
+                        <span aria-hidden="true" class="text-ink-dark-muted/45">·</span>
+                        <span class={STATUS_COLOR_CLASS[entry.status]}>{entry.status}</span>
+                        <span aria-hidden="true" class="text-ink-dark-muted/45">·</span>
+                        <span class="text-ink-dark-muted">{entry.track}</span>
+                      </div>
 
-                  <div class="mt-2 font-mono text-xs text-ink-dark-muted">
-                    {entry.division} · {entry.attribution}
-                  </div>
+                      <h2 class="mt-4 text-3xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[38px]">
+                        {headline}
+                      </h2>
 
-                  <p class="mt-5 text-sm leading-[1.7] text-ink-dark">{entry.outcome}</p>
+                      {descriptor && (
+                        <p class="mt-1.5 font-mono text-xs text-ink-dark-muted">{descriptor}</p>
+                      )}
 
-                  <dl class="mt-6 space-y-3 border-t border-border-dark/70 pt-5 text-xs leading-[1.65]">
-                    <div>
-                      <dt class="inline font-mono text-ink-dark">problem: </dt>
-                      <dd class="inline text-ink-dark-muted">{entry.problem}</dd>
-                    </div>
-                    <div>
-                      <dt class="inline font-mono text-ink-dark">approach: </dt>
-                      <dd class="inline text-ink-dark-muted">{entry.approach}</dd>
-                    </div>
-                    <div>
-                      <dt class="inline font-mono text-ink-dark">constraints: </dt>
-                      <dd class="inline text-ink-dark-muted">{entry.constraints}</dd>
-                    </div>
-                    <div>
-                      <dt class="inline font-mono text-oxide">verified: </dt>
-                      <dd class="inline text-ink-dark-muted">{entry.verification}</dd>
-                    </div>
-                    <div>
-                      <dt class="inline font-mono text-ink-dark">stack: </dt>
-                      <dd class="inline font-mono text-ink-dark-muted">{entry.stack.join(' · ')}</dd>
-                    </div>
-                  </dl>
+                      <p class="mt-5 max-w-[48ch] text-base leading-[1.6] text-ink-dark">
+                        {entry.outcome}
+                      </p>
 
-                  {(entry.liveUrl || entry.repoUrl) && (
-                    <div class="mt-5 flex flex-wrap items-center gap-6">
+                      <div class="mt-6 grid grid-cols-1 gap-5 border-t border-border-dark/65 pt-5 sm:grid-cols-2">
+                        <div>
+                          <div class="font-mono text-[11px] text-ink-dark-muted">problem</div>
+                          <p class="mt-1.5 text-sm leading-[1.6] text-ink-dark-muted">{entry.problem}</p>
+                        </div>
+                        <div>
+                          <div class="font-mono text-[11px] text-ink-dark-muted">approach</div>
+                          <p class="mt-1.5 text-sm leading-[1.6] text-ink-dark-muted">{entry.approach}</p>
+                        </div>
+                      </div>
+
+                      <div class="mt-5 border-t border-border-dark/65 pt-4">
+                        <div class="font-mono text-[11px] text-oxide">verified</div>
+                        <p class="mt-1 text-sm leading-[1.6] text-ink-dark-muted">{entry.verification}</p>
+                      </div>
+                    </div>
+
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
                       {entry.liveUrl && (
                         <a
                           href={entry.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
+                          class="link-draw min-h-10 font-mono text-xs text-ink-dark hover:text-oxide"
                         >
-                          <span>open live build</span>
+                          <span>live</span>
                           <span aria-hidden="true" data-arrow="up-right">↗</span>
                         </a>
                       )}
@@ -146,36 +170,59 @@ const filters = [
                           href={entry.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
+                          class="link-draw min-h-10 font-mono text-xs text-ink-dark hover:text-oxide"
                         >
-                          <span>inspect github source</span>
+                          <span>github</span>
                           <span aria-hidden="true" data-arrow="up-right">↗</span>
                         </a>
                       )}
-                    </div>
-                  )}
-                </div>
-
-                <div class="lg:col-span-7">
-                  <div data-proof-plate class="proof-plate">
-                    <div class="proof-plate-media">
-                      <FieldLogVisual id={entry.id} showCaption={true} />
+                      <a
+                        href="/#briefing"
+                        class="link-draw min-h-10 font-mono text-xs text-ink-dark-muted hover:text-oxide"
+                      >
+                        <span>scope similar</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))
+
+                  <div class="flex flex-col justify-between gap-6 lg:col-span-6 lg:border-l lg:border-border-dark/65 lg:pl-12">
+                    <div data-proof-plate class="proof-plate bg-graphite/55">
+                      <div class="proof-plate-media">
+                        <FieldLogVisual id={entry.id} showCaption={true} interactive={true} />
+                      </div>
+                    </div>
+
+                    <div class="space-y-2.5 border-t border-border-dark/65 pt-4 font-mono text-xs leading-[1.6]">
+                      <div class="flex flex-wrap items-center justify-between gap-2 text-ink-dark-muted">
+                        <span>{entry.division}</span>
+                        <span>{entry.attribution}</span>
+                      </div>
+                      <p class="text-ink-dark-muted">
+                        <span class="text-ink-dark">constraints:</span> {entry.constraints}
+                      </p>
+                      <p class="text-ink-dark-muted tnum">{entry.stack.join(' · ')}</p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
           }
         </div>
 
-        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/80 pt-10">
+        <div class="relative flex flex-wrap items-center justify-between gap-4 pt-10" data-reveal>
+          <span
+            aria-hidden="true"
+            data-rule-draw
+            class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-border-dark/75"
+          ></span>
           <a href="/" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
             <span aria-hidden="true" data-arrow="left">←</span>
             <span>return to L⁰ index</span>
           </a>
           <a
             href="/#briefing"
-            class="btn-hardware inline-flex min-h-11 items-center gap-2.5 rounded-[2px] bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
+            class="btn-hardware inline-flex min-h-11 items-center gap-2.5 bg-oxide px-5 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
           >
             <span>{SITE.primaryCta}</span>
             <span aria-hidden="true" data-arrow="right">→</span>
@@ -186,5 +233,5 @@ const filters = [
 
     <BriefingAndFooter showBriefing={false} showFaq={false} />
   </main>
-  <Overlays showRail={false} />
+  <Overlays />
 </BaseLayout>

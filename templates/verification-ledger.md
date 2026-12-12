@@ -2,7 +2,7 @@
 
 - **engagement id:** `brief // L⁰-xxx`
 - **client:** [client name]
-- **discipline:** `00 / software & automation` | `01 / websites & commerce` | `02 / industrial & field systems` | `03 / security & applied lab`
+- **discipline:** `00 / L⁰ engineering` | `01 / L⁰ research` | `02 / L⁰ cybersecurity` | `03 / L⁰ intelligence`
 - **completion date:** `yyyy-mm-dd`
 - **verified by:** sahl · principal & founder, L⁰ labs
 

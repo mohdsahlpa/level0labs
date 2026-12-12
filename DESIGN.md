@@ -202,30 +202,31 @@ Typography pairs crisp architectural sans-serif clarity with monospace instrumen
 
 ## Layout
 
-- **Desktop Grid:** 12-column precision grid inside a `1,160px` max-width container with `24px`–`48px` fluid gutters.
-- **Mobile Grid:** 4-column grid with `20px` horizontal margins and generous vertical rhythm.
-- **Zero-Indexed Sections:** Major divisions and page sections begin at `00` (`00`, `01`, `02`, `03`) to reinforce the Level 0 identity structurally.
+- **Desktop Grid:** Edge-to-edge full-width monolithic canvas (`w-full`, `40px`–`48px` horizontal padding) built on 12-column (`6/6` and `5/7`) asymmetrical splits inside five clean vertical beats (`hero`, `disciplines`, `projects`, `direct to sahl + briefing`, `questions + colophon`).
+- **Mobile Grid:** Full-width single-column stack with `20px` horizontal margins and generous vertical rhythm.
+- **Zero-Indexed Sections:** Major divisions and coordinates begin at `00` (`00`–`03`) to reinforce the Level 0 identity structurally.
 - **Spacing Rhythm:** Strict 4px/8px geometric progression (`4, 8, 12, 16, 24, 32, 48, 64, 96px`). Whitespace is treated as an intentional acoustic buffer that amplifies signal.
 
 ## Elevation & Depth
 
 **Zero drop-shadow bloat.** Depth is established solely through:
 1. **Tonal stepping** (`#0E1012` → `#17191C` → `#1F2227` on dark; `#EFECE4` → `#F7F5EF` on light).
-2. **1px structural hairlines** (`border-dark` `#2A2E35` / `border-light` `#D8D4C9`).
-3. **Subtle blueprint registration marks** (`+` corner ticks or `[ inspect L⁰ ]` grid lines) that clarify hierarchy without visual noise.
+2. **1px structural hairlines** (`border-dark` `#2A2E35` / `border-light` `#D8D4C9`) animated left-to-right on reveal (`[data-rule-draw]`).
+3. **Sculpted Obsidian Surface:** Subtle diagonal curved facet with damped cursor sheen and `1.25px` beveled oxide rim in the hero and brand icons.
 
 ## Shapes
 
-- **Precision Chamfer / Near-Sharp Geometry:** `0px` (tables, telemetry strips, full-bleed archival sheets), `2px` (buttons, status badges, inputs), `4px` (dossier cards), and `6px` maximum (large modals or interactive drawers).
-- **Never use pill-shaped generic SaaS buttons (`9999px`)** except on tiny `6px` live operational status dots.
+- **Precision Chamfer / Near-Sharp Geometry:** `0px` (hairline rules, full-bleed archival sheets), `2px` (utility badges, archival inputs), `4px` (`.btn-hardware`, `.link-draw`, `.nav-pill` controls, `favicon.svg`), and `6px` maximum (`.proof-plate`, `#briefing` container, `⌘k` palette, floating `ScrollChrome` utility dock).
+- **Never use pill-shaped generic SaaS buttons (`9999px`)** except on the `13px` polarity orb toggle.
 
 ## Components
 
-- **Primary Action (Dark):** Forged Oxide (`#D06B4D`) fill with deep Graphite (`#111315`) monospace lowercase label, `2px` radius, minimum `44px` height, visible `2px` focus ring. One dominant primary action per viewport.
-- **Secondary Action (Dark):** Machined Graphite (`#17191C`) fill with `1px` `border-dark-strong` outline and Chalk text.
-- **Field Log Card:** Structured 3-zone dossier row/card: top monospace metadata (`L⁰-001 · 00 / L⁰ engineering · [field prototype] · lab product`), middle plain-English summary, bottom scope & verification line.
-- **Telemetry Strip:** Compact `36px`–`40px` monospaced bar showing honest live facts (`L⁰ // status: operational · capacity: 3/5 slots · 0 trackers`).
-- **X-Ray Toggle (`[ inspect L⁰ ]`):** Optional signature interaction revealing grid overlays, payload size, and security posture on the live site.
+- **Primary Action (Dark):** `.btn-hardware` with Forged Oxide (`#D06B4D`) fill, deep Graphite (`#111315`) monospace lowercase label, `4px` radius, micro-grain overlay, one-shot hover sheen, minimum `44px` height, visible `2px` focus ring. One dominant primary action per viewport.
+- **Secondary Action (`.link-draw`):** Contained hairline action buttons (`4px` radius, subtle `elevated` tint, directional arrow glide `→`, `↗`, `←`) with zero underlines.
+- **Segmented Tabs & Filters (`.nav-pill`):** Bordered monospace tab/filter controls with feathered directional oxide bloom (`data-flow="left|right"`).
+- **Rail Rows (`.rail-row`):** Flush `2px` left Forged Oxide rail + matte surface wash on hover, expanded FAQ questions (`aria-expanded="true"`), and selected engagement tiers (`aria-pressed="true"`).
+- **Specular Proof Plate (`.proof-plate`):** `6px` dark graphite frame with pointer-tracked radial light sheen (`--px/--py`) and subtle `1.016×` media scale.
+- **Scroll Chrome (`ScrollChrome` & `SubpageTopBar`):** `2px` fixed top scroll vernier + floating utility dock (`← L⁰`, polarity orb, `⌘k`, `↑`) paired on subpages with the canonical `BrandMark` + `level0 labs` lockup (no sticky header bar).
 
 ## Do's and Don'ts
 
@@ -234,5 +235,5 @@ Typography pairs crisp architectural sans-serif clarity with monospace instrumen
 - **Do** enforce strict lowercase across all brand typography, reserving uppercase solely for the `L` in `L⁰`.
 - **Don't** apply `text-transform: uppercase` or write all-caps headers, badges, or buttons anywhere in the brand system.
 - **Don't** place `#D06B4D` (Forged Oxide) as small body text on Archival Chalk (`#EFECE4`); always use `#A8482B` (Deep Oxide) on light surfaces.
-- **Don't** use glowing neon borders, frosted glassmorphism blobs, purple/cyan AI gradients, or stock photography of fake teams or hooded hackers.
+- **Don't** use glowing neon borders, frosted glassmorphism blobs, purple/cyan AI gradients, sticky boxy nav bars, or stock photography of fake teams or hooded hackers.
 - **Don't** bake taglines into the `L⁰` logo mark or let the superscript zero resemble a degree symbol (`L°`).

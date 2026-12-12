@@ -15,7 +15,14 @@ ROUTES = [
     (
         "index.html",
         "https://level0labs.dev/",
-        {"ProfessionalService", "Person", "WebSite", "WebPage", "FAQPage"},
+        {
+            "ProfessionalService",
+            "Person",
+            "WebSite",
+            "WebPage",
+            "ItemList",
+            "FAQPage",
+        },
     ),
     (
         "field-log/index.html",
@@ -153,6 +160,10 @@ def audit_route(
                 route_errors.append(
                     f"[{rel_path}] FAQ JSON-LD vs visible HTML mismatch: {missing_visible}"
                 )
+        if rel_path == "index.html" and '"SpeakableSpecification"' not in raw_html:
+            route_errors.append(
+                f"[{rel_path}] missing SpeakableSpecification AEO markup"
+            )
 
     leaked = [dom for dom in FORBIDDEN_EXTERNAL if dom in raw_html]
     if leaked:

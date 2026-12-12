@@ -1,13 +1,13 @@
 ---
 type: project
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Solo Operations & Commercial System
 
 ## Four Zero-Indexed Divisions (Services + Products Lab)
-- `00 / L⁰ engineering` (`active`): client services & systems delivery — websites, landing pages, online stores (Shopify/custom), custom software, AI-assisted workflow automations, offline industrial apps (Android/SQLite/QR/thermal), CAD plugins, fixed-scope agency offload.
+- `00 / L⁰ engineering` (`active`): client services & systems delivery — web & commerce (websites, landing pages, Shopify & custom online stores), software & automation (web/mobile/desktop apps, CAD plugins, AI workflows), systems & infrastructure, iot & field systems (Android/SQLite/QR/thermal), plus fixed-scope agency offload.
 - `01 / L⁰ research` (`active`): applied AI, browser-local WASM/OPFS engines, local voice microservices (`local-vox`), on-device mobile security (`phishy`), original lab product & IP development.
 - `02 / L⁰ cybersecurity` (`upcoming division`): minimal placeholder at `/security` until formally activated.
 - `03 / L⁰ intelligence` (`upcoming division`): minimal placeholder at `/intelligence` until formally activated.

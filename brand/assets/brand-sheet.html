@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L⁰ labs — brand specimen v3.1 (lowercase monolith)</title>
+  <title>L⁰ labs — brand specimen v3.3 (sculpted monolith)</title>
   <link rel="stylesheet" href="../../tokens/tokens.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,18 +37,18 @@
       background: var(--l0-oxide);
       margin-right: 8px;
     }
-    .xray-btn {
+    .utility-btn {
       background: var(--l0-surface-graphite);
       color: var(--l0-ink-dark);
       border: 1px solid var(--l0-border-dark-strong);
-      border-radius: 2px;
+      border-radius: 4px;
       padding: 6px 12px;
       font-family: var(--l0-font-mono);
       font-size: 11px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       cursor: pointer;
     }
-    .xray-btn:hover { border-color: var(--l0-oxide); color: var(--l0-oxide); }
+    .utility-btn:hover { border-color: var(--l0-oxide); color: var(--l0-oxide); }
     .container {
       max-width: 1160px;
       margin: 0 auto;
@@ -184,8 +184,8 @@
 </head>
 <body>
   <header class="telemetry l0-tnum">
-    <div><span class="dot"></span>L⁰ labs // brand specimen v3.1 · lowercase monolith</div>
-    <button class="xray-btn" onclick="document.body.classList.toggle('l0-xray')">[ inspect L⁰ ]</button>
+    <div><span class="dot"></span>L⁰ labs // brand specimen v3.3 · sculpted monolith</div>
+    <button class="utility-btn" onclick="document.body.classList.toggle('l0-xray')">grid overlay</button>
   </header>
 
   <main class="container">
@@ -228,11 +228,11 @@
     </section>
 
     <section class="section">
-      <span class="index-label">03 // lifecycle honesty badges</span>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <span class="badge b-dep">[deployed]</span>
-        <span class="badge b-pro">[field prototype]</span>
-        <span class="badge b-rd">[internal r&amp;d]</span>
+      <span class="index-label">03 // lifecycle honesty labels</span>
+      <div style="display:flex; gap:18px; flex-wrap:wrap; font-family: var(--l0-font-mono); font-size: 12px;">
+        <span class="b-dep">L⁰-002 · deployed</span>
+        <span class="b-pro">L⁰-001 · field prototype</span>
+        <span class="b-rd">L⁰-004 · internal r&amp;d</span>
       </div>
     </section>
 

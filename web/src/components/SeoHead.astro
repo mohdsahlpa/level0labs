@@ -1,5 +1,13 @@
 ---
-import { CAPACITY, DISCIPLINES, FAQS, FIELD_LOG, OFFERS, SITE } from '../data/site';
+import {
+  CAPACITY,
+  DISCIPLINES,
+  FAQS,
+  FIELD_LOG,
+  OFFERS,
+  SITE,
+  fieldLogAnchorId,
+} from '../data/site';
 
 interface Props {
   title?: string;
@@ -64,13 +72,15 @@ const baseGraph: Record<string, unknown>[] = [
       { '@type': 'Place', name: 'global remote' },
     ],
     knowsAbout: DISCIPLINES.map((d) => `${d.name}: ${d.summary}`),
-    hasOfferCatalog: {
+      hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'L⁰ labs engineering engagements',
       itemListElement: OFFERS.map((offer) => ({
         '@type': 'Offer',
         name: `${offer.code} · ${offer.name}`,
         description: offer.summary,
+        category: offer.duration,
+        url: `${SITE.url}/#briefing`,
         availability:
           CAPACITY.slots[offer.slotKey] > 0
             ? 'https://schema.org/LimitedAvailability'
@@ -122,24 +132,59 @@ const baseGraph: Record<string, unknown>[] = [
     isPartOf: { '@id': `${SITE.url}/#website` },
     about: { '@id': `${SITE.url}/#org` },
     author: { '@id': `${SITE.url}/#principal` },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
+    mainEntity:
+      pageKind === 'field-log'
+        ? { '@id': `${SITE.url}/field-log#itemlist` }
+        : { '@id': `${SITE.url}/#org` },
+    ...(pageKind === 'home'
+      ? {
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: [
+              '#hero-heading',
+              '#disciplines-heading',
+              '#selected-work-heading',
+              '#briefing-heading',
+              '#faq-heading',
+            ],
+          },
+        }
+      : {}),
     dateModified: CAPACITY.updated_at,
     inLanguage: 'en',
   },
 ];
 
 if (pageKind === 'home') {
-  baseGraph.push({
-    '@type': 'FAQPage',
-    '@id': `${SITE.url}/#faq`,
-    mainEntity: FAQS.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  });
+  const featuredIds = new Set(['L⁰-002', 'L⁰-003', 'L⁰-004']);
+  const featuredProjects = FIELD_LOG.filter((entry) => featuredIds.has(entry.id));
+
+  baseGraph.push(
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE.url}/#featured-projects`,
+      name: 'L⁰ labs selected projects',
+      itemListElement: featuredProjects.map((entry, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${SITE.url}/field-log#${fieldLogAnchorId(entry.id)}`,
+        name: entry.title,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE.url}/#faq`,
+      mainEntity: FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    }
+  );
 }
 
 if (pageKind === 'field-log') {
@@ -148,32 +193,41 @@ if (pageKind === 'field-log') {
       '@type': 'ItemList',
       '@id': `${SITE.url}/field-log#itemlist`,
       name: 'L⁰ labs field log · verified deployments & prototypes',
-      itemListElement: FIELD_LOG.map((entry, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        item: entry.repoUrl
-          ? {
-              '@type': 'SoftwareSourceCode',
-              identifier: entry.id,
-              name: entry.title,
-              description: `${entry.summary} (${entry.status})`,
-              creator: { '@id': `${SITE.url}/#org` },
-              keywords: entry.stack.join(', '),
-              codeRepository: entry.repoUrl,
-              sameAs: entry.repoUrl,
-              ...(entry.programmingLanguage ? { programmingLanguage: entry.programmingLanguage } : {}),
-              ...(entry.runtimePlatform ? { runtimePlatform: entry.runtimePlatform } : {}),
-            }
-          : {
-              '@type': entry.liveUrl ? 'WebSite' : 'CreativeWork',
-              identifier: entry.id,
-              name: entry.title,
-              description: `${entry.summary} (${entry.status})`,
-              creator: { '@id': `${SITE.url}/#org` },
-              keywords: entry.stack.join(', '),
-              ...(entry.liveUrl ? { url: entry.liveUrl } : {}),
-            },
-      })),
+      itemListElement: FIELD_LOG.map((entry, idx) => {
+        const canonicalAnchor = `${SITE.url}/field-log#${fieldLogAnchorId(entry.id)}`;
+        return {
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: entry.repoUrl
+            ? {
+                '@type': 'SoftwareSourceCode',
+                '@id': canonicalAnchor,
+                identifier: entry.id,
+                name: entry.title,
+                description: `${entry.summary} (${entry.status})`,
+                url: canonicalAnchor,
+                creator: { '@id': `${SITE.url}/#org` },
+                keywords: entry.stack.join(', '),
+                codeRepository: entry.repoUrl,
+                sameAs: entry.repoUrl,
+                ...(entry.programmingLanguage
+                  ? { programmingLanguage: entry.programmingLanguage }
+                  : {}),
+                ...(entry.runtimePlatform ? { runtimePlatform: entry.runtimePlatform } : {}),
+              }
+            : {
+                '@type': entry.liveUrl ? 'WebSite' : 'CreativeWork',
+                '@id': canonicalAnchor,
+                identifier: entry.id,
+                name: entry.title,
+                description: `${entry.summary} (${entry.status})`,
+                url: entry.liveUrl || canonicalAnchor,
+                mainEntityOfPage: canonicalAnchor,
+                creator: { '@id': `${SITE.url}/#org` },
+                keywords: entry.stack.join(', '),
+              },
+        };
+      }),
     },
     {
       '@type': 'BreadcrumbList',
@@ -216,6 +270,12 @@ const jsonLdGraph = {
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={`${SITE.principal.name} · ${SITE.name}`} />
+<meta name="geo.region" content="IN-KL" />
+<meta name="geo.placename" content={SITE.principal.city} />
+<meta name="geo.position" content="10.5276;76.2144" />
+<meta name="ICBM" content="10.5276, 76.2144" />
+<meta name="application-name" content={SITE.name} />
+<meta name="apple-mobile-web-app-title" content={SITE.name} />
 <meta name="theme-color" content="#0E1012" />
 <meta name="msapplication-TileColor" content="#0E1012" />
 <meta
@@ -251,12 +311,13 @@ const jsonLdGraph = {
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="L⁰ labs · zero layers. pure signal." />
+<meta property="og:image:alt" content="L⁰ labs · engineering security, software, systems & infrastructure" />
 <meta property="og:locale" content="en_US" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content="L⁰ labs · engineering security, software, systems & infrastructure" />
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />

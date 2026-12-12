@@ -1,8 +1,7 @@
 import { CAPACITY, DISCIPLINES, FIELD_LOG, OFFERS, SITE } from '../data/site';
 import type { PageHandles } from './interactions';
 
-const TAP_INTERACTIVE_SELECTOR =
-  'a, button, summary, [data-field-filter], [data-discipline-trigger]';
+const TAP_INTERACTIVE_SELECTOR = 'a, button, summary, [data-field-filter], [data-division-tab]';
 const MOBILE_FOCUS_SELECTOR = '[data-spotlight-item], [data-proof-plate], [data-field-entry]';
 const RIPPLE_FAILSAFE_MS = 420;
 const HAPTIC_MS = 8;
@@ -124,14 +123,6 @@ export function initMobileScrollSpotlight(
 
 export type FlowSide = 'left' | 'right';
 
-interface PendingNavFlow {
-  side: FlowSide;
-  match: string;
-}
-
-let pendingNavFlow: PendingNavFlow | null = null;
-let navSpyLockUntil = 0;
-
 export function detectClickFlowSide(el: HTMLElement, clientX: number): FlowSide {
   const rect = el.getBoundingClientRect();
   if (!rect.width || clientX <= 0) return 'left';
@@ -143,183 +134,6 @@ export function triggerPillFlow(el: HTMLElement, side: FlowSide): void {
   // Restart animation cleanly in the same frame so there is zero flash on click
   void el.offsetWidth;
   el.setAttribute('data-flow', side);
-}
-
-export function setActiveNavMatch(
-  match: string,
-  root: Document = document,
-  flowSide?: FlowSide | null
-): void {
-  const desktopLinks = root.querySelectorAll<HTMLAnchorElement>(
-    '[data-pill-group="nav"] [data-nav-pill]'
-  );
-  desktopLinks.forEach((link) => {
-    const isActive = link.getAttribute('data-nav-match') === match;
-    if (isActive) {
-      link.setAttribute('aria-current', 'page');
-    } else {
-      link.removeAttribute('aria-current');
-      link.removeAttribute('data-flow');
-    }
-    link.classList.toggle('text-ink-dark', isActive);
-    link.classList.toggle('text-ink-dark-muted', !isActive);
-    link.classList.toggle('hover:text-ink-dark', !isActive);
-
-    const idxEl = link.querySelector<HTMLElement>('[data-nav-index]');
-    if (idxEl) {
-      idxEl.classList.toggle('text-oxide', isActive);
-      idxEl.classList.toggle('text-ink-dark-muted', !isActive);
-    }
-
-    if (isActive && flowSide) {
-      if (root === document) triggerPillFlow(link, flowSide);
-      else link.setAttribute('data-flow', flowSide);
-    }
-  });
-
-  const mobileLinks = root.querySelectorAll<HTMLAnchorElement>(
-    '[data-mobile-nav-link][data-nav-match]'
-  );
-  mobileLinks.forEach((link) => {
-    const isActive = link.getAttribute('data-nav-match') === match;
-    if (isActive) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-
-    const labelEl = link.querySelector<HTMLElement>('[data-mobile-nav-label]');
-    if (labelEl) {
-      labelEl.classList.toggle('text-ink-dark', isActive);
-      labelEl.classList.toggle('text-ink-dark-muted', !isActive);
-    }
-  });
-}
-
-export function applyPendingNavFlowToSwap(newDocument: Document): void {
-  if (!pendingNavFlow) return;
-  const { side, match } = pendingNavFlow;
-  pendingNavFlow = null;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setActiveNavMatch(match, newDocument, reduced ? null : side);
-  if (match === '/#about' || match === '/#disciplines') {
-    navSpyLockUntil = performance.now() + 1000;
-  }
-}
-
-const HOME_ANCHOR_SECTIONS: Record<string, string> = {
-  '/#disciplines': 'disciplines',
-  '/#about': 'about',
-};
-
-export function initDirectionalNavPills(handles: PageHandles, reducedMotion: boolean): void {
-  const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
-  const navGroup = document.querySelector<HTMLElement>('[data-pill-group="nav"]');
-
-  if (isHome) {
-    const hashMatch = Object.entries(HOME_ANCHOR_SECTIONS).find(
-      ([, secId]) => window.location.hash === `#${secId}`
-    )?.[0];
-    if (hashMatch) {
-      setActiveNavMatch(hashMatch, document, null);
-      navSpyLockUntil = performance.now() + 900;
-    }
-  }
-
-  const bindNavLink = (link: HTMLAnchorElement, animateDesktop: boolean) => {
-    link.addEventListener('click', (e) => {
-      const match = link.getAttribute('data-nav-match') || '/';
-      const side = detectClickFlowSide(link, e.clientX);
-      const isAlreadyHome =
-        window.location.pathname === '/' || window.location.pathname === '/index.html';
-
-      const targetSecId = HOME_ANCHOR_SECTIONS[match];
-      if (isAlreadyHome && targetSecId) {
-        e.preventDefault();
-        navSpyLockUntil = performance.now() + 950;
-        setActiveNavMatch(match, document, animateDesktop && !reducedMotion ? side : null);
-        if (window.location.hash !== `#${targetSecId}`) {
-          history.replaceState(null, '', `/#${targetSecId}`);
-        }
-        const secEl = document.getElementById(targetSecId);
-        if (secEl) {
-          if (handles.lenis) handles.lenis.scrollTo(secEl, { offset: -72 });
-          else secEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-        }
-        return;
-      }
-
-      if (isAlreadyHome && match === '/') {
-        e.preventDefault();
-        navSpyLockUntil = performance.now() + 950;
-        setActiveNavMatch('/', document, animateDesktop && !reducedMotion ? side : null);
-        if (window.location.hash) {
-          history.replaceState(null, '', '/');
-        }
-        if (handles.lenis) handles.lenis.scrollTo(0);
-        else window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
-        return;
-      }
-
-      if (link.getAttribute('aria-current') === 'page') {
-        if (animateDesktop && !reducedMotion) triggerPillFlow(link, side);
-      } else {
-        pendingNavFlow = { side, match };
-      }
-    });
-  };
-
-  if (navGroup) {
-    navGroup.querySelectorAll<HTMLAnchorElement>('[data-nav-pill]').forEach((link) => {
-      bindNavLink(link, true);
-    });
-  }
-
-  document
-    .querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link][data-nav-match]')
-    .forEach((link) => {
-      bindNavLink(link, false);
-    });
-
-  if (!isHome || !('IntersectionObserver' in window)) return;
-  const visibleSections = new Map<string, boolean>();
-  const spyTargets = Object.entries(HOME_ANCHOR_SECTIONS)
-    .map(([match, secId]) => ({ match, el: document.getElementById(secId) }))
-    .filter((item): item is { match: string; el: HTMLElement } => Boolean(item.el));
-
-  if (!spyTargets.length) return;
-
-  const sectionOrder = ['/', '/#disciplines', '/#about'];
-  const spyIo = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const matched = spyTargets.find((t) => t.el === entry.target);
-        if (matched) visibleSections.set(matched.match, entry.isIntersecting);
-      }
-      if (performance.now() < navSpyLockUntil) return;
-
-      const targetMatch = visibleSections.get('/#about')
-        ? '/#about'
-        : visibleSections.get('/#disciplines')
-          ? '/#disciplines'
-          : '/';
-      const current =
-        document
-          .querySelector<HTMLElement>('[data-pill-group="nav"] [aria-current="page"]')
-          ?.getAttribute('data-nav-match') || '/';
-      if (current === targetMatch) return;
-
-      const flowSide: FlowSide | null = reducedMotion
-        ? null
-        : sectionOrder.indexOf(targetMatch) > sectionOrder.indexOf(current)
-          ? 'left'
-          : 'right';
-      setActiveNavMatch(targetMatch, document, flowSide);
-    },
-    { rootMargin: '-28% 0px -45% 0px', threshold: 0.01 }
-  );
-
-  for (const target of spyTargets) {
-    spyIo.observe(target.el);
-  }
-  handles.observers.push(spyIo);
 }
 
 let webMcpRegistered = false;

@@ -1,11 +1,13 @@
 {
-  "name": "L⁰ labs",
+  "id": "/",
+  "name": "L⁰ labs · level0 labs",
   "short_name": "L⁰ labs",
-  "description": "engineering-led technology lab for custom software, security engineering, websites & online stores, and original lab products.",
+  "description": "independent engineering lab by sahl in thrissur, india: fixed-scope websites, stores, mobile & web software, automation, systems & local-first tools.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0E1012",
   "theme_color": "#0E1012",
+  "categories": ["technology", "software", "engineering"],
   "icons": [
     {
       "src": "/favicon-48x48.png",

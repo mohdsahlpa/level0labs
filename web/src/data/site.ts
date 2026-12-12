@@ -18,9 +18,9 @@ export const SITE = {
   },
   motto: 'zero layers. pure signal.',
   secondaryStatement: 'quiet systems. undeniable proof.',
-  title: 'L⁰ labs (level0 labs) · software, systems, web & ai lab',
+  title: 'L⁰ labs · engineering, software, systems & infrastructure',
   description:
-    'engineering-led technology lab for custom software, systems & infra, security engineering, websites, online stores, and original lab products.',
+    'independent engineering lab by sahl in thrissur, india: fixed-scope websites, stores, mobile & web software, automation, systems & local-first tools.',
   principal: {
     name: 'sahl',
     title: 'principal & founder',
@@ -40,13 +40,6 @@ export const STATUS_COLOR_CLASS: Record<LifecycleStatus, string> = {
   'field prototype': 'text-status-prototype',
   prototype: 'text-status-prototype',
   'internal r&d': 'text-status-rd',
-};
-
-export const TRACK_BADGE_CLASS: Record<FieldLogTrack, string> = {
-  'client build':
-    'rounded-full border border-oxide/55 bg-oxide/10 px-2.5 py-0.5 font-medium text-oxide',
-  'lab product':
-    'rounded-full border border-border-dark-strong bg-graphite/70 px-2.5 py-0.5 text-ink-dark',
 };
 
 export function fieldLogAnchorId(id: string): string {

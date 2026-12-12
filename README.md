@@ -1,84 +1,90 @@
-# L⁰ labs — company monolith
+# L⁰ labs
 
 > **zero layers. pure signal.**  
-> *diagnose the core. engineer the system. verify the proof.*
+> *diagnose the core. engineer the system. verify the proof.*  
+> **quiet systems. undeniable proof.**
 
-Independent, solo-principal software and systems engineering lab operated under the **signed architecture** model by **sahl · principal & founder, L⁰ labs**.
+**L⁰ labs** (`level0 labs`) is an independent, solo-principal software, systems, and applied research lab founded by **sahl** in **thrissur, kerala** — working directly with businesses across india, remote teams worldwide, and agencies needing reliable engineering execution.
 
-This repository is the unified **company monolith** — structured with clean top-level boundaries so any subsystem (`web/`, `lab/`, `tokens/`) can be extracted into a standalone repository via `git subtree split`.
+Most organizations get trapped between two broken defaults: noisy marketing agencies that wrap generic templates and outsource implementation, and bloated consultancies that spend weeks producing static slide decks nobody builds. **L⁰ labs works from level 0** — the principal who diagnoses the bottleneck on day one is the exact engineer who architects, builds, hardens, and verifies the system in production.
 
 ---
 
-## 00 / repository map
+## why L⁰ labs is built differently
+
+- **signed architecture:** no account managers, no junior handoffs, no theatrical scale. every engagement, technical brief (`brief // L⁰-xxx`), and closing verification ledger is signed personally by `sahl`.
+- **honest dual engine (services + original r&d):** commercial client builds (`00 / L⁰ engineering`) stay sharp because they sit alongside original product research (`01 / L⁰ research`) in local-first AI, on-device security, CAD automation, and offline industrial systems.
+- **100% client ownership:** every client receives full control of repositories, domains, cloud accounts, and deployment pipelines alongside repeatable before-and-after verification checks — zero vendor lock-in.
+- **zero-bloat engineering by default:** static edge architectures (`level0labs.dev` ships with 0 cookies, 0 third-party trackers, and 100/100/100/100/100 Lighthouse scores), strict WCAG 2.2 AA dual-polarity contrast, and machine-readable agent endpoints (`llms.txt`, `Accept: text/markdown`, WebMCP).
+- **capped capacity:** concurrent builds are strictly capped at `5` active project slots (`48h` direct reply SLA) so engineering quality never degrades into volume work.
+
+---
+
+## 00 / zero-indexed divisions
+
+| index | division | status | scope |
+| :--- | :--- | :--- | :--- |
+| `00` | **L⁰ engineering** | `active` | **web & commerce** (landing pages, sites, shopify & custom stores), **software & automation** (web, mobile, desktop apps, cad plugins, ai workflows), **systems & infrastructure** (`l0sys.tech`, cloud, servers, networking), **iot & field systems**, and quiet fixed-scope **agency offload**. |
+| `01` | **L⁰ research** | `active` | applied ai, browser-native webassembly/opfs tools, offline voice & llm microservices, on-device security prototypes, and original software ip. |
+| `02` | **L⁰ cybersecurity** | `upcoming division` | scheduled for activation in a later phase (`/security`). |
+| `03` | **L⁰ intelligence** | `upcoming division` | scheduled for activation in a later phase (`/intelligence`). |
+
+---
+
+## 01 / field log — documented proof
+
+Every project in our [field log](https://level0labs.dev/field-log) carries an honest lifecycle status rather than marketing labels:
+
+- **`L⁰-002` · serah gold** (`client build` · `deployed`) — live bullion & pledged-gold commerce platform solving mobile price ambiguity via instant english/malayalam rate estimators and structured whatsapp quote locks → [serahgold.in](https://serahgold.in/)
+- **`L⁰-003` · sketch2cad (s2c)** (`lab product` · `prototype`) — dual-targeted c# `.net 8 / net48` autocad plugin + python rule engine converting closed site boundary polylines into native editable cad floor plans → [github.com/mohdsahlpa/s2c](https://github.com/mohdsahlpa/s2c)
+- **`L⁰-005` · phishy** (`lab product` · `prototype`) — native kotlin android `vpnservice` phishing & adware filter inspecting traffic 100% on-device with zero remote proxy servers → [github.com/mohdsahlpa/phishy](https://github.com/mohdsahlpa/phishy)
+- **`L⁰-004` · local-vox** (`lab product` · `internal r&d`) — self-hosted 4-service docker/redis/fastapi voice-ai pipeline running local ollama, whisper, and piper tts with zero per-minute cloud fees → [github.com/mohdsahlpa/voice-agent](https://github.com/mohdsahlpa/voice-agent)
+- **`L⁰-001` · steel forging qr traceability** (`lab product` · `field prototype`) — offline-first sqlite shop-floor app with `56dp` gloved targets and crockford base32 labels printed direct to 2×2 thermal hardware.
+
+---
+
+## 02 / engagement discipline & direct contact
+
+All work is scoped into three fixed containers (details in [offers & scope](ops/OFFERS_AND_SCOPE.md)):
+
+1. **`L⁰ / diagnostic` (`3–5 days · fixed fee`):** measured teardown, system blueprint, and archival chalk dossier before committing to implementation.
+2. **`L⁰ / build` (`5 days – 4 weeks · fixed scope`):** end-to-end delivery shipped directly by the principal and closed with a signed verification ledger.
+3. **`L⁰ / retainer` (`monthly · max 2–3 clients`):** ongoing principal engineering, store/site updates, workflow automation, and infrastructure upkeep.
+
+- **web:** [level0labs.dev](https://level0labs.dev) (agent-ready via `Accept: text/markdown` and `/llms.txt`)
+- **infrastructure & lab domain:** `l0sys.tech`
+- **direct email:** `sahl@level0labs.dev`
+- **whatsapp:** `+91 9562684814`
+- **github / linkedin:** [github.com/mohdsahlpa](https://github.com/mohdsahlpa) · [linkedin.com/in/mohdsahl](https://www.linkedin.com/in/mohdsahl/)
+
+---
+
+## 03 / monolith architecture & commands
+
+This repository is structured as a unified **company monolith** where every subsystem can be extracted independently via `git subtree split`:
 
 ```text
 level0labs/
-├── AGENTS.md                 # Binding AI workspace contract for future sessions
-├── DESIGN.md                 # Canonical machine-readable design specification (v3.2)
-├── l0.ps1                    # Zero-dependency Windows PowerShell task runner
-├── justfile                  # Cross-platform `just` command runner (mirrors l0.ps1)
-├── lefthook.yml              # Local pre-commit (Biome, Ruff, monolith QA) & pre-push hooks
-├── .github/workflows/        # GitHub Actions CI gate (verify.yml)
-├── .agents/memory/           # Persistent cross-session memory index & topic files
-├── brand/
-│   ├── BRAND_BIBLE.md        # Brand identity spec (ADR-0002 lowercase, ADR-0003 taxonomy)
-│   ├── VOICE_AND_MESSAGING.md# Motto system, copywriting rules, outreach templates
-│   └── assets/               # Optical L⁰ SVG marks, favicon, & brand-sheet.html
-├── tokens/
-│   ├── tokens.json           # W3C/Figma-ready token export
-│   └── tokens.css            # Canonical CSS custom properties (imported by web/)
-├── ops/
-│   ├── OPERATING_SYSTEM.md   # 5-stage solo principal loop & weekly cadence
-│   ├── OFFERS_AND_SCOPE.md   # Productized 3-tier offer ladder & scope boundaries
-│   ├── CAPACITY.json         # Single source of truth for live slots (5 max) & 48h SLA
-│   ├── GIT_WORKFLOW.md       # Monolith branching, Lefthook/CI gates & subtree split guide
-│   ├── decisions/            # ADRs (ADR-0001 through ADR-0005)
-│   └── briefs/               # Private numbered client dossiers (gitignored)
-├── templates/
-│   ├── brief-dossier.html    # Print-ready Archival Chalk client proposal (zero external fonts)
-│   ├── brief-dossier.md      # Markdown source template
-│   ├── verification-ledger.md# Client-owned post-build proof ledger
-│   └── field-log-entry.md    # Honest Field Log / case study schema
-├── web/                      # Astro 5 + Tailwind v4 + pnpm 12 edge site (4 routes + /404 + /api/brief)
-│   ├── README.md             # Local dev, Wrangler edge preview, Cloudflare Pages & Resend guide
-│   ├── SITE_ARCHITECTURE.md  # Route, JSON-LD, tactile surface & modular client runtime spec
-│   ├── biome.json            # Sub-second Biome linter & formatter config (TS/JSON)
-│   ├── wrangler.jsonc        # Cloudflare Pages & local workerd runtime config
-│   ├── pnpm-lock.yaml        # Deterministic pnpm 12 lockfile (explicit sharp + allowBuilds)
-│   ├── functions/api/        # Cloudflare Pages Function (/api/brief)
-│   ├── public/               # _headers, robots.txt, llms.txt, llms-full.txt, og-image.png, icons
-│   └── src/                  # Astro pages, components, data/site.ts, modular scripts/
-├── lab/
-│   └── README.md             # Internal R&D archive of browser-local WASM / engineering instruments
-└── scripts/
-    ├── verify_monolith.py    # Monolith QA: inventory, DESIGN.md, WCAG 2.2 AA contrast, JSON, SVGs
-    ├── verify_web.py         # 4-route Web QA: SEO/AEO/GEO, JSON-LD, CSP, a11y, ADR-0002 casing
-    ├── set_capacity.py       # CLI to inspect or update live project slots, quarter & SLA
-    ├── generate_og.py        # PEP 723 uv script generating 1200x630 OG PNG + favicons
-    └── new_brief.py          # CLI generator for numbered client briefs (brief // L⁰-xxx)
+├── AGENTS.md                 # Binding principal/agent engineering & brand contract
+├── DESIGN.md                 # Dual-surface design specification (Void Graphite × Archival Chalk)
+├── brand/                    # Identity bible, voice calibration, optical L⁰ SVGs & specimen
+├── tokens/                   # Canonical CSS & W3C JSON tokens
+├── ops/                      # Solo OS, fixed offers, live CAPACITY.json, ADRs & private briefs
+├── templates/                # Print-ready Archival Chalk client briefs & verification ledgers
+├── web/                      # Astro 5 + Tailwind v4 + pnpm 12 edge site & /api/brief
+├── lab/                      # Browser-local WASM / engineering instruments
+├── scripts/                  # QA gates (verify_monolith.py, verify_web.py), brief/slot/OG CLIs
+└── l0.ps1 / justfile         # Unified task runners (+ Lefthook hooks & GitHub Actions CI)
 ```
-
----
-
-## 01 / core commands
-
-Use the zero-dependency PowerShell runner (`.\l0.ps1`) on Windows — or `just` (`justfile`) on any OS:
 
 ```powershell
 .\l0.ps1 dev                 # Astro dev server on http://localhost:4321
 .\l0.ps1 check               # Biome + Ruff + astro check/build + verify_monolith + verify_web
 .\l0.ps1 edge                # Build + local Cloudflare Pages runtime (tests /api/brief & _headers)
 .\l0.ps1 format              # Auto-format TS/JSON (Biome) & Python (Ruff)
-.\l0.ps1 slots --open 2      # Update ops/CAPACITY.json slots/SLA/quarter cleanly
-.\l0.ps1 og                  # Regenerate og-image.png & icons via uv
-.\l0.ps1 hooks               # Sync Lefthook pre-commit & pre-push git hooks
+.\l0.ps1 slots --open 2      # Update ops/CAPACITY.json slots, quarter, or SLA cleanly
+.\l0.ps1 og                  # Regenerate sculpted 1200x630 OG PNG & icons via uv
+.\l0.ps1 brief --client "acme forgings" --discipline 00 --scope "order workflow" --tier "L⁰ / build"
 ```
 
-### Generate a Numbered Archival Client Brief (`brief // L⁰-xxx`)
-```powershell
-.\l0.ps1 brief --client "acme forgings" --discipline 00 --scope "custom order automation system" --tier "L⁰ / build" --timeline "2–3 weeks"
-```
-Open the generated `ops/briefs/L0-001-acme-forgings/brief.html` in a browser and press `Ctrl+P` → **Save as PDF**.
-
-### Preview the Brand Specimen
-Open `brand/assets/brand-sheet.html` in a browser and click **`[ inspect L⁰ ]`**.
+Open `brand/assets/brand-sheet.html` in a browser to inspect the visual specimen, or read [web/SITE_ARCHITECTURE.md](web/SITE_ARCHITECTURE.md) for the technical runtime specification.

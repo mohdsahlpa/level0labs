@@ -1,4 +1,12 @@
-import { CAPACITY, DISCIPLINES, FAQS, FIELD_LOG, OFFERS, SITE } from '../data/site';
+import {
+  CAPACITY,
+  DISCIPLINES,
+  FAQS,
+  FIELD_LOG,
+  fieldLogAnchorId,
+  OFFERS,
+  SITE,
+} from '../data/site';
 
 function frontmatter(fields: Record<string, string>): string {
   const lines = Object.entries(fields).map(([key, value]) => {
@@ -40,7 +48,8 @@ export function renderHomeMarkdown(): string {
         : entry.repoUrl
           ? `source: ${entry.repoUrl}`
           : '';
-      return `- **${entry.id} · ${entry.title}** (${entry.track} · [${entry.status}]): ${entry.outcome} problem: ${entry.problem}${link ? ` (${link})` : ''}`;
+      const anchorUrl = `${SITE.url}/field-log#${fieldLogAnchorId(entry.id)}`;
+      return `- **${entry.id} · ${entry.title}** (${entry.track} · ${entry.status}): ${entry.outcome} problem: ${entry.problem} dossier: ${anchorUrl}${link ? ` (${link})` : ''}`;
     })
     .join('\n');
 
@@ -52,38 +61,38 @@ export function renderHomeMarkdown(): string {
 
   return `${header}
 
-# engineering software, systems and infrastructure.
+# L⁰ labs — engineering security, software, systems & infrastructure.
 
 > ${SITE.motto}
 
-L⁰ labs (level0 labs) is a solo-principal engineering lab in ${SITE.principal.city}, ${SITE.principal.region} — shipping focused websites, online stores, custom software, workflow automations, and cloud/iot infrastructure alongside original browser-local and on-device products.
+L⁰ labs (level0 labs) is an independent solo-principal engineering lab run by ${SITE.principal.name} in ${SITE.principal.city}, ${SITE.principal.region}, india — shipping fixed-scope websites, online stores, custom web/mobile/desktop software, workflow automations, and cloud/iot infrastructure alongside original browser-local and on-device tools.
 
 - **website:** ${SITE.url}/
-- **principal:** ${SITE.principal.name} (${SITE.principal.title} · ${SITE.principal.city}, ${SITE.principal.region})
+- **principal:** ${SITE.principal.name} (${SITE.principal.title} · ${SITE.principal.city}, ${SITE.principal.region}, india)
 - **email:** ${SITE.email}
 - **whatsapp:** [${SITE.whatsapp.display}](${SITE.whatsapp.url})
 - **github:** ${SITE.social.github}
 - **linkedin:** ${SITE.social.linkedin}
-- **capacity:** ${CAPACITY.slots.build_open} of ${CAPACITY.slots.build_max} project slots open (${CAPACITY.quarter}) · ${CAPACITY.response_sla_hours}h principal response
+- **capacity:** ${CAPACITY.slots.build_open} of ${CAPACITY.slots.build_max} project slots open (${CAPACITY.quarter}) · ${CAPACITY.response_sla_hours}h principal reply
 - **archive:** [field log](${SITE.url}/field-log) · [llms.txt](${SITE.url}/llms.txt) · [llms-full.txt](${SITE.url}/llms-full.txt)
 
-## 00 / divisions & commercial tracks
+## 00 / disciplines
 
 ${divisionBlocks}
 
-## 01 / selected proof
+## 01 / projects
 
 ${selectedBlocks}
 
 full archive with problem, approach, outcome, verification ledgers, and source links: [field log](${SITE.url}/field-log) ([markdown](${SITE.url}/field-log.md)).
 
-## 02 / signed architecture & engagement tiers
+## 02 / direct to ${SITE.principal.name}
 
-L⁰ labs is run directly by ${SITE.principal.name} in ${SITE.principal.city}, ${SITE.principal.region}, combining direct client engineering with in-house product research. fixed-scope white-label and agency offload builds are supported. every build closes with 100% client ownership and a signed verification ledger.
+fixed scope · ${CAPACITY.response_sla_hours}h reply · 100% client-owned repositories, domains, and deployment pipelines with signed verification ledgers. fixed-scope white-label and agency offload builds supported.
 
 ${offerBlocks}
 
-## 03 / frequently asked questions
+## 03 / questions
 
 ${faqBlocks}
 
@@ -107,7 +116,9 @@ export function renderFieldLogMarkdown(): string {
   });
 
   const entries = FIELD_LOG.map((entry) => {
+    const anchorUrl = `${SITE.url}/field-log#${fieldLogAnchorId(entry.id)}`;
     const links = [
+      `- **dossier:** ${anchorUrl}`,
       entry.liveUrl ? `- **live:** ${entry.liveUrl}` : '',
       entry.repoUrl ? `- **source:** ${entry.repoUrl}` : '',
     ]
@@ -118,27 +129,28 @@ export function renderFieldLogMarkdown(): string {
 
 - **track:** ${entry.track}
 - **division:** ${entry.division}
-- **status:** [${entry.status}]
+- **status:** ${entry.status}
 - **attribution:** ${entry.attribution}
 - **outcome:** ${entry.outcome}
 - **problem:** ${entry.problem}
 - **approach:** ${entry.approach}
 - **constraints:** ${entry.constraints}
-- **verification:** ${entry.verification}
-- **stack:** ${entry.stack.join(', ')}${links ? `\n${links}` : ''}`;
+- **verified:** ${entry.verification}
+- **stack:** ${entry.stack.join(' · ')}
+${links}`;
   }).join('\n\n');
 
   return `${header}
 
 # field log.
 
-client deployments from L⁰ engineering alongside original product prototypes from L⁰ research, each documented with its honest lifecycle status and verification proof.
+deployed client systems & open lab prototypes — each documented with honest lifecycle status and verification proof.
 
 ${entries}
 
 ---
 
-direct principal contact: [${SITE.email}](mailto:${SITE.email}) · [home](${SITE.url}/)
+direct principal contact: [${SITE.email}](mailto:${SITE.email}) · [return to L⁰ index](${SITE.url}/) · [initiate a briefing](${SITE.url}/#briefing)
 `;
 }
 

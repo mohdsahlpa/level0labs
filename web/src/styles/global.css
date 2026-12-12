@@ -139,13 +139,6 @@ html.polarity-transitioning::view-transition-new(root) {
   top: 16px;
 }
 
-.hero-edge-dissolve {
-  background:
-    radial-gradient(ellipse at 52% 46%, transparent 32%, var(--color-void) 94%),
-    linear-gradient(to top, var(--color-void) 0%, transparent 28%),
-    linear-gradient(to bottom, var(--color-void) 0%, transparent 18%);
-}
-
 html.js-motion [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
@@ -371,7 +364,7 @@ html[data-polarity="chalk"] .link-draw::before {
   transition: color 200ms var(--ease-machined), background-color 200ms var(--ease-machined);
 }
 
-.nav-pill:not([aria-current="page"]):not([aria-pressed="true"]):hover {
+.nav-pill:not([aria-current="page"]):not([aria-pressed="true"]):not([aria-selected="true"]):hover {
   background-color: color-mix(in srgb, var(--color-elevated) 48%, transparent);
 }
 
@@ -423,7 +416,8 @@ html[data-polarity="chalk"] .nav-pill-fill::after {
 }
 
 .nav-pill[aria-current="page"] .nav-pill-fill,
-.nav-pill[aria-pressed="true"] .nav-pill-fill {
+.nav-pill[aria-pressed="true"] .nav-pill-fill,
+.nav-pill[aria-selected="true"] .nav-pill-fill {
   opacity: 1;
 }
 
@@ -594,75 +588,6 @@ html[data-polarity="chalk"] .field-line:focus {
   }
 }
 
-.proof-plate-chip {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 5px 10px;
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--color-oxide) 35%, var(--color-border-dark-strong));
-  background-color: color-mix(in srgb, var(--color-void) 86%, transparent);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  transform: translate3d(0, 6px, 0);
-  pointer-events: none;
-  transition:
-    opacity 260ms var(--ease-machined),
-    transform 300ms var(--ease-liquid);
-}
-
-.proof-plate:hover .proof-plate-chip,
-.proof-plate:focus-visible .proof-plate-chip {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* ── Vintage Industrial LED Bar Flicker (Capacity Slots) ────────────────── */
-@keyframes l0-pip-core {
-  0%, 34%, 38%, 79%, 83%, 100% {
-    opacity: 0.96;
-  }
-  36% {
-    opacity: 0.62;
-  }
-  81% {
-    opacity: 0.72;
-  }
-}
-
-@keyframes l0-pip-edge {
-  0%, 58%, 67%, 100% {
-    opacity: 1;
-  }
-  60% {
-    opacity: 0.34;
-  }
-  62% {
-    opacity: 0.92;
-  }
-  64.5% {
-    opacity: 0.46;
-  }
-  88% {
-    opacity: 0.84;
-  }
-  90% {
-    opacity: 1;
-  }
-}
-
-.slot-pip-core {
-  animation: l0-pip-core var(--pip-dur, 7.1s) steps(1, end) var(--pip-delay, 0s) infinite;
-}
-
-.slot-pip-edge {
-  animation: l0-pip-edge var(--pip-dur, 4.7s) steps(1, end) var(--pip-delay, -0.9s) infinite;
-}
-
 @keyframes l0-btn-sheen {
   0% {
     opacity: 0;
@@ -737,77 +662,6 @@ html[data-polarity="chalk"] .field-line:focus {
   transform: scale(0.985) translateY(1px);
 }
 
-.site-header {
-  transition: background-color 220ms var(--ease-machined), border-color 220ms var(--ease-machined);
-}
-
-.site-header.is-scrolled {
-  background-color: color-mix(in srgb, var(--color-void) 94%, transparent);
-  border-bottom-color: var(--color-border-dark-strong);
-}
-
-.menu-bar {
-  display: block;
-  width: 20px;
-  height: 1.5px;
-  background-color: currentColor;
-  transform-origin: center;
-  transition:
-    transform 260ms var(--ease-machined),
-    background-color 200ms var(--ease-machined);
-}
-
-[data-mobile-menu-toggle][aria-expanded="true"] .menu-bar-top {
-  transform: translateY(3.75px) rotate(45deg);
-  background-color: var(--color-oxide);
-}
-
-[data-mobile-menu-toggle][aria-expanded="true"] .menu-bar-bottom {
-  transform: translateY(-3.75px) rotate(-45deg);
-  background-color: var(--color-oxide);
-}
-
-.mobile-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  background-color: color-mix(in srgb, var(--color-void) 97%, transparent);
-  backdrop-filter: blur(14px);
-  opacity: 0;
-  pointer-events: none;
-  clip-path: inset(0 0 100% 0);
-  transition:
-    opacity 280ms var(--ease-machined),
-    clip-path 360ms var(--ease-machined);
-}
-
-.mobile-drawer[data-state="open"] {
-  opacity: 1;
-  pointer-events: auto;
-  clip-path: inset(0 0 0% 0);
-}
-
-.mobile-drawer-item {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  transition:
-    opacity 300ms var(--ease-machined),
-    transform 320ms var(--ease-machined);
-  transition-delay: 0ms;
-}
-
-.mobile-drawer[data-state="open"] .mobile-drawer-item {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(1) { transition-delay: 90ms; }
-.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(2) { transition-delay: 138ms; }
-.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(3) { transition-delay: 186ms; }
-.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(4) { transition-delay: 234ms; }
-.mobile-drawer[data-state="open"] .mobile-drawer-item:nth-child(5) { transition-delay: 282ms; }
-.mobile-drawer[data-state="open"] .mobile-drawer-footer { transition-delay: 330ms; }
-
 /* ── Subtle Surface Grain & 1px Scroll Hairline ─────────────────────────── */
 .surface-grain {
   position: fixed;
@@ -823,44 +677,9 @@ html[data-polarity="chalk"] .surface-grain {
   opacity: 0.038;
 }
 
-html[data-polarity="chalk"] [data-parallax-img] {
-  filter: grayscale(100%) contrast(1.16) brightness(1.04);
-}
-
 .scroll-vernier {
   transform: scaleX(var(--l0-progress, 0));
   will-change: transform;
-}
-
-/* ── Liquid Titanium Filaments ──────────────────────────────────────────── */
-.liquid-filament-wrap {
-  position: relative;
-  height: 56px;
-  margin-block: -28px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.liquid-filament-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.liquid-filament-base {
-  fill: none;
-  stroke: color-mix(in srgb, var(--color-border-dark) 82%, transparent);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.liquid-filament-energy {
-  fill: none;
-  stroke: var(--color-oxide);
-  stroke-width: 1.25;
-  opacity: 0;
-  vector-effect: non-scaling-stroke;
 }
 
 /* ── Polarity Droplet Button ────────────────────────────────────────────── */
@@ -877,36 +696,6 @@ html[data-polarity="chalk"] .polarity-orb {
   transform: rotate(180deg);
 }
 
-/* ── Subtle Dual-Surface Section Wash & Structural Indexes ──────────────── */
-.surface-carbon {
-  background: radial-gradient(
-    ellipse 85% 65% at 50% 0%,
-    color-mix(in srgb, var(--color-graphite) 72%, transparent) 0%,
-    transparent 100%
-  );
-}
-
-html[data-polarity="chalk"] .surface-carbon {
-  --color-void: #111315;
-  --color-graphite: #181B1E;
-  --color-elevated: #22262B;
-  --color-ink-dark: #EFECE4;
-  --color-ink-dark-muted: #A4A8A2;
-  --color-ink-light: #111315;
-  --color-oxide: #D06B4D;
-  --color-oxide-hover: #DE7E60;
-  --color-border-dark: #2C3138;
-  --color-border-dark-strong: #4A515C;
-  --color-status-deployed: #52B088;
-  --color-status-prototype: #D8A14F;
-  --color-status-rd: #8CA6C2;
-  --color-status-critical: #E26D6D;
-  background: #111315;
-  color: var(--color-ink-dark);
-}
-
-
-
 /* ── Mobile Scroll-Band Row Focus ───────────────────────────────────────── */
 @media (pointer: coarse) {
   [data-spotlight-item],
@@ -916,10 +705,6 @@ html[data-polarity="chalk"] .surface-carbon {
 
   [data-spotlight-item][data-scroll-active="true"] {
     border-bottom-color: color-mix(in srgb, var(--color-oxide) 55%, transparent);
-  }
-
-  [data-spotlight-item][data-scroll-active="true"] [data-discipline-icon] {
-    color: var(--color-oxide);
   }
 }
 

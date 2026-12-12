@@ -1,15 +1,17 @@
 # L⁰ labs (level0 labs)
 
-> L⁰ labs is an engineering-led technology lab operated by sahl in thrissur, kerala, india (serving direct clients and partner agencies across india and worldwide). zero layers. pure signal.
+> L⁰ labs is an independent engineering-led technology lab operated by sahl in thrissur, kerala, india (serving direct clients and partner agencies across india and worldwide). zero layers. pure signal.
 
-L⁰ labs is an engineering-led technology lab for custom software, systems & infra, security engineering, websites & online stores, and original lab products. active divisions today: `00 L⁰ engineering` (websites, online stores, custom software, workflow automations, system design, infra management, networking, electronics/iot assistance, offline industrial apps, agency offload) and `01 L⁰ research` (applied ai, local-first wasm/voice engines, on-device security, original lab products). upcoming divisions: `02 L⁰ cybersecurity` and `03 L⁰ intelligence`.
+L⁰ labs builds fixed-scope websites, online stores, custom web/mobile/desktop software, workflow automations, and cloud/iot systems alongside original browser-local and on-device tools. active divisions today: `00 / L⁰ engineering` (client delivery across web & commerce, software & automation, systems & infrastructure, iot & field systems, plus agency offload) and `01 / L⁰ research` (applied ai, local-first wasm/voice engines, on-device security, original lab products). upcoming divisions: `02 / L⁰ cybersecurity` and `03 / L⁰ intelligence`.
 
 ## primary pages
-- [home monolith](https://level0labs.dev/): overview of L⁰ labs, four zero-indexed divisions (`00` L⁰ engineering [active], `01` L⁰ research [active], `02` L⁰ cybersecurity [upcoming], `03` L⁰ intelligence [upcoming]), split services & lab products proof, engagement tiers, faqs, and briefing intake.
-- [field log (client builds & lab products)](https://level0labs.dev/field-log): filterable archive separating client builds (`L⁰-002` serahgold.in) and lab products/prototypes (`L⁰-003` sketch2cad, `L⁰-005` phishy, `L⁰-004` local-vox, `L⁰-001` qr traceability) with honest lifecycle labels, live deployment urls, and verifiable github source links.
+- [home monolith](https://level0labs.dev/): L⁰ labs index — disciplines switcher (`00` engineering, `01` research, `02` cybersecurity, `03` intelligence), flagship projects (`L⁰-002` serah gold, `L⁰-003` sketch2cad, `L⁰-004` local-vox), engagement tiers (`L⁰ / diagnostic`, `L⁰ / build`, `L⁰ / retainer`), direct briefing intake, and faqs.
+- [field log (client builds & lab products)](https://level0labs.dev/field-log): filterable build ledger separating deployed client systems (`L⁰-002` serahgold.in) and lab prototypes/r&d (`L⁰-003` sketch2cad, `L⁰-005` phishy, `L⁰-004` local-vox, `L⁰-001` qr traceability) with problem, approach, outcome, constraints, verification proof, and source links.
 - [L⁰ cybersecurity (upcoming division)](https://level0labs.dev/security): upcoming division notice for L⁰ cybersecurity.
 - [L⁰ intelligence (upcoming division)](https://level0labs.dev/intelligence): upcoming division notice for L⁰ intelligence.
 
-## optional
-- [complete machine-readable reference](https://level0labs.dev/llms-full.txt): full structured overview of divisions, offers, field log records, and faqs.
-- [xml sitemap](https://level0labs.dev/sitemap-index.xml): canonical url index across all static routes.
+## markdown & agent endpoints
+- [home markdown](https://level0labs.dev/index.md): clean markdown representation of `/` (also served automatically when requesting `/` with `Accept: text/markdown`).
+- [field log markdown](https://level0labs.dev/field-log.md): full field log in markdown (also served at `/field-log` with `Accept: text/markdown`).
+- [complete machine-readable reference](https://level0labs.dev/llms-full.txt): single-file structured brief covering divisions, all field log records, offers, faqs, and endpoints.
+- [xml sitemap](https://level0labs.dev/sitemap-index.xml): canonical url index across indexable static routes.

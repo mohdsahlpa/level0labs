@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pillow>=10.0"]
 # ///
-"""Generate 1200x630 Void Graphite OpenGraph PNG for L⁰ labs with strict bounding-box guards."""
+"""Generate 1200x630 Sculpted Obsidian OpenGraph PNG and L⁰ favicons matching the redesigned monolith."""
 
 from __future__ import annotations
 
@@ -13,30 +13,60 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "web" / "public" / "og-image.png"
-PHOTO_PATH = ROOT / "web" / "src" / "assets" / "industrial-surface.jpg"
+FONTS_DIR = ROOT / "web" / "node_modules" / "@fontsource"
 
 WIDTH, HEIGHT = 1200, 630
-LEFT_X = 72
-CONTENT_MAX_X = 636  # 44px safe gutter before x=680 industrial plate
-CONTENT_MAX_Y = 582  # 16px safe padding inside y=598 outer border
+SS = 2
 
 COLOR_VOID = (14, 16, 18)
+COLOR_GRAPHITE = (23, 25, 28)
+COLOR_ELEVATED = (31, 34, 39)
 COLOR_CHALK = (239, 236, 228)
-COLOR_OXIDE = (208, 107, 77)
 COLOR_ASH = (150, 154, 148)
+COLOR_OXIDE = (208, 107, 77)
 COLOR_BORDER = (42, 46, 53)
+COLOR_BORDER_STRONG = (62, 67, 76)
 
-SANS_BOLD_CANDIDATES = [
+SANS_SEMIBOLD_CANDIDATES = [
+    str(
+        FONTS_DIR
+        / "instrument-sans"
+        / "files"
+        / "instrument-sans-latin-600-normal.woff2"
+    ),
     r"C:\Windows\Fonts\segoeuib.ttf",
-    r"C:\Windows\Fonts\arialbd.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    "/System/Library/Fonts/Helvetica.ttc",
+]
+SANS_MEDIUM_CANDIDATES = [
+    str(
+        FONTS_DIR
+        / "instrument-sans"
+        / "files"
+        / "instrument-sans-latin-500-normal.woff2"
+    ),
+    r"C:\Windows\Fonts\segoeui.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+]
+SANS_REGULAR_CANDIDATES = [
+    str(
+        FONTS_DIR
+        / "instrument-sans"
+        / "files"
+        / "instrument-sans-latin-400-normal.woff2"
+    ),
+    r"C:\Windows\Fonts\segoeui.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 ]
 MONO_CANDIDATES = [
+    str(FONTS_DIR / "ibm-plex-mono" / "files" / "ibm-plex-mono-latin-400-normal.woff2"),
     r"C:\Windows\Fonts\consola.ttf",
-    r"C:\Windows\Fonts\lucon.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
-    "/System/Library/Fonts/Menlo.ttc",
+]
+
+HERO_TILES = [
+    ("disciplines", "engineering, research, security & intelligence."),
+    ("projects", "deployed client systems & open lab prototypes."),
+    ("direct to sahl", "fixed-scope builds with 48h direct reply."),
 ]
 
 
@@ -50,121 +80,230 @@ def load_font(
     return ImageFont.load_default()
 
 
-def crop_cover(src: Image.Image, target_w: int, target_h: int) -> Image.Image:
-    src_ratio = src.width / src.height
-    tgt_ratio = target_w / target_h
-    if src_ratio > tgt_ratio:
-        new_w = int(src.height * tgt_ratio)
-        left = (src.width - new_w) // 2
-        cropped = src.crop((left, 0, left + new_w, src.height))
-    else:
-        new_h = int(src.width / tgt_ratio)
-        top = (src.height - new_h) // 2
-        cropped = src.crop((0, top, src.width, top + new_h))
-    return cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
+def cubic_bezier(
+    p0: tuple[float, float],
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    p3: tuple[float, float],
+    steps: int = 80,
+) -> list[tuple[float, float]]:
+    pts: list[tuple[float, float]] = []
+    for i in range(steps + 1):
+        t = i / steps
+        mt = 1.0 - t
+        x = (
+            (mt**3) * p0[0]
+            + 3 * (mt**2) * t * p1[0]
+            + 3 * mt * (t**2) * p2[0]
+            + (t**3) * p3[0]
+        )
+        y = (
+            (mt**3) * p0[1]
+            + 3 * (mt**2) * t * p1[1]
+            + 3 * mt * (t**2) * p2[1]
+            + (t**3) * p3[1]
+        )
+        pts.append((x, y))
+    return pts
+
+
+def blend_rgb(
+    a: tuple[int, int, int], b: tuple[int, int, int], t: float
+) -> tuple[int, int, int]:
+    t = max(0.0, min(1.0, t))
+    return (
+        int(a[0] + (b[0] - a[0]) * t),
+        int(a[1] + (b[1] - a[1]) * t),
+        int(a[2] + (b[2] - a[2]) * t),
+    )
+
+
+def draw_obsidian_wave(canvas: Image.Image) -> None:
+    """Paint sculpted obsidian curve matching Hero.astro at SS resolution."""
+    w, h = canvas.size
+    curve = cubic_bezier(
+        (420 * SS, -20 * SS),
+        (575 * SS, 232 * SS),
+        (850 * SS, 345 * SS),
+        (1225 * SS, 424 * SS),
+        steps=120,
+    )
+    polygon = [*curve, (w + 10, -20 * SS)]
+
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).polygon(polygon, fill=255)
+
+    sheen_layer = Image.new("RGB", (w, h), COLOR_GRAPHITE)
+    px = sheen_layer.load()
+    cx, cy, rad = 910 * SS, 195 * SS, 380 * SS
+    for y in range(0, int(430 * SS), 2):
+        for x in range(int(415 * SS), w, 2):
+            dist = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            glow = max(0.0, 1.0 - dist / rad) ** 1.65
+            diag = min(1.0, (x / w) * 0.55 + (y / (440 * SS)) * 0.45)
+            base = blend_rgb(COLOR_GRAPHITE, COLOR_ELEVATED, diag * 0.85)
+            tinted = blend_rgb(base, COLOR_OXIDE, glow * 0.14)
+            px[x, y] = tinted
+            if x + 1 < w:
+                px[x + 1, y] = tinted
+            if y + 1 < h:
+                px[x, y + 1] = tinted
+                if x + 1 < w:
+                    px[x + 1, y + 1] = tinted
+
+    canvas.paste(sheen_layer, (0, 0), mask)
+
+    rim_draw = ImageDraw.Draw(canvas)
+    for i in range(len(curve) - 1):
+        t = i / max(1, len(curve) - 2)
+        highlight = max(0.0, 1.0 - abs(t - 0.52) / 0.52)
+        col = blend_rgb(COLOR_BORDER_STRONG, COLOR_OXIDE, highlight * 0.68)
+        rim_draw.line([curve[i], curve[i + 1]], fill=col, width=max(2, SS))
 
 
 def draw_checked_text(
     draw: ImageDraw.ImageDraw,
-    pos: tuple[int, int],
+    pos: tuple[float, float],
     text: str,
     fill: tuple[int, int, int],
     font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
-    max_x: int = CONTENT_MAX_X,
-    max_y: int = CONTENT_MAX_Y,
-) -> None:
+    max_x: float,
+    max_y: float,
+) -> tuple[int, int, int, int]:
     bbox = draw.textbbox(pos, text, font=font)
     if bbox[2] > max_x:
         raise ValueError(f"OG text overflow X ({bbox[2]} > {max_x}): {text!r}")
     if bbox[3] > max_y:
         raise ValueError(f"OG text overflow Y ({bbox[3]} > {max_y}): {text!r}")
     draw.text(pos, text, fill=fill, font=font)
+    return bbox
+
+
+def wrap_lines(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    max_width: float,
+) -> list[str]:
+    words = text.split()
+    lines: list[str] = []
+    current = ""
+    for word in words:
+        candidate = word if not current else f"{current} {word}"
+        box = draw.textbbox((0, 0), candidate, font=font)
+        if box[2] - box[0] <= max_width:
+            current = candidate
+        else:
+            if current:
+                lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines
 
 
 def main() -> int:
-    img = Image.new("RGB", (WIDTH, HEIGHT), COLOR_VOID)
+    img = Image.new("RGB", (WIDTH * SS, HEIGHT * SS), COLOR_VOID)
+    draw_obsidian_wave(img)
     draw = ImageDraw.Draw(img)
 
-    if PHOTO_PATH.exists():
-        plate = crop_cover(Image.open(PHOTO_PATH).convert("RGB"), 460, 490)
-        plate = Image.blend(plate, Image.new("RGB", (460, 490), COLOR_VOID), 0.25)
-        img.paste(plate, (680, 70))
-        draw.rectangle([680, 70, 1140, 560], outline=COLOR_BORDER, width=2)
+    pad_x = 60 * SS
+    f_wordmark = load_font(SANS_SEMIBOLD_CANDIDATES, 114 * SS)
+    f_exp = load_font(SANS_SEMIBOLD_CANDIDATES, 54 * SS)
+    f_headline = load_font(SANS_MEDIUM_CANDIDATES, 42 * SS)
+    f_tile_title = load_font(SANS_SEMIBOLD_CANDIDATES, 24 * SS)
+    f_tile_body = load_font(SANS_REGULAR_CANDIDATES, 16 * SS)
+    f_arrow = load_font(MONO_CANDIDATES, 16 * SS)
 
-    draw.rectangle([32, 32, WIDTH - 32, HEIGHT - 32], outline=COLOR_BORDER, width=1)
-
-    ox, oy = LEFT_X, 74
-    # Architectural L (capline at oy + 12, matching 34% superscript overshoot)
-    draw.polygon(
-        [
-            (ox, oy + 12),
-            (ox + 14, oy + 12),
-            (ox + 14, oy + 70),
-            (ox + 50, oy + 70),
-            (ox + 50, oy + 84),
-            (ox, oy + 84),
-        ],
-        fill=COLOR_CHALK,
+    # Hero monumental lockup: L (chalk) + raised 0 (oxide) + labs (chalk)
+    word_y = 56 * SS
+    l_box = draw_checked_text(
+        draw, (pad_x, word_y), "L", COLOR_CHALK, f_wordmark, 300 * SS, 220 * SS
     )
-    # Raised mathematical exponent 0 (4px optical kiss over L foot tip)
-    draw.rounded_rectangle(
-        [ox + 46, oy, ox + 70, oy + 34], radius=12, outline=COLOR_OXIDE, width=7
+    exp_x = l_box[2] + 3 * SS
+    exp_y = word_y + 10 * SS
+    exp_box = draw_checked_text(
+        draw, (exp_x, exp_y), "0", COLOR_OXIDE, f_exp, 400 * SS, 220 * SS
+    )
+    labs_x = exp_box[2] + 10 * SS
+    draw_checked_text(
+        draw, (labs_x, word_y), "labs", COLOR_CHALK, f_wordmark, 720 * SS, 220 * SS
     )
 
-    f_label = load_font(MONO_CANDIDATES, 19)
-    f_hero = load_font(SANS_BOLD_CANDIDATES, 66)
-    f_sub = load_font(MONO_CANDIDATES, 21)
-    f_meta = load_font(MONO_CANDIDATES, 16)
-
+    # Concise Hero H1 directly matching Hero.astro
     draw_checked_text(
         draw,
-        (164, 96),
-        "level0 labs // independent engineering lab",
+        (pad_x, 204 * SS),
+        "engineering security, software,",
         COLOR_ASH,
-        f_label,
-    )
-    draw.rectangle([LEFT_X, 186, LEFT_X + 72, 190], fill=COLOR_OXIDE)
-    draw_checked_text(draw, (LEFT_X, 214), "zero layers.", COLOR_CHALK, f_hero)
-    draw_checked_text(draw, (LEFT_X, 292), "pure signal.", COLOR_OXIDE, f_hero)
-    draw_checked_text(
-        draw,
-        (LEFT_X, 396),
-        "diagnose the core. engineer the system.",
-        COLOR_CHALK,
-        f_sub,
-    )
-    draw_checked_text(draw, (LEFT_X, 426), "verify the proof.", COLOR_ASH, f_sub)
-
-    draw.line([(LEFT_X, 496), (CONTENT_MAX_X, 496)], fill=COLOR_BORDER, width=1)
-    # 2x2 aligned division index strictly inside LEFT_X..CONTENT_MAX_X
-    col_right = LEFT_X + 290
-    draw_checked_text(
-        draw,
-        (LEFT_X, 514),
-        "00 L⁰ engineering · active",
-        COLOR_CHALK,
-        f_meta,
-        max_x=col_right - 12,
-    )
-    draw_checked_text(
-        draw, (col_right, 514), "01 L⁰ research · active", COLOR_CHALK, f_meta
+        f_headline,
+        920 * SS,
+        320 * SS,
     )
     draw_checked_text(
         draw,
-        (LEFT_X, 540),
-        "02 L⁰ cybersecurity · upcoming",
+        (pad_x, 252 * SS),
+        "systems & infrastructure.",
         COLOR_ASH,
-        f_meta,
-        max_x=col_right - 12,
-    )
-    draw_checked_text(
-        draw, (col_right, 540), "03 L⁰ intelligence · upcoming", COLOR_ASH, f_meta
+        f_headline,
+        920 * SS,
+        360 * SS,
     )
 
+    # Bottom 3 proof-plate tiles matching Hero.astro dock
+    tile_top = 378 * SS
+    tile_bottom = 574 * SS
+    gap = 20 * SS
+    total_w = (WIDTH * SS) - (2 * pad_x)
+    tile_w = (total_w - 2 * gap) / 3.0
+
+    for idx, (title, summary) in enumerate(HERO_TILES):
+        x0 = pad_x + idx * (tile_w + gap)
+        x1 = x0 + tile_w
+        draw.rounded_rectangle(
+            [x0, tile_top, x1, tile_bottom],
+            radius=6 * SS,
+            fill=COLOR_GRAPHITE,
+            outline=COLOR_BORDER_STRONG,
+            width=max(1, SS),
+        )
+        inner_x = x0 + 26 * SS
+        max_text_x = x1 - 24 * SS
+        draw_checked_text(
+            draw,
+            (inner_x, tile_top + 26 * SS),
+            title,
+            COLOR_CHALK,
+            f_tile_title,
+            max_text_x,
+            tile_bottom - 20 * SS,
+        )
+        body_lines = wrap_lines(draw, summary, f_tile_body, tile_w - 52 * SS)
+        for line_i, line in enumerate(body_lines[:2]):
+            draw_checked_text(
+                draw,
+                (inner_x, tile_top + (66 + line_i * 23) * SS),
+                line,
+                COLOR_ASH,
+                f_tile_body,
+                max_text_x,
+                tile_bottom - 36 * SS,
+            )
+        draw_checked_text(
+            draw,
+            (x1 - 32 * SS, tile_bottom - 36 * SS),
+            "↓",
+            COLOR_ASH,
+            f_arrow,
+            x1 - 12 * SS,
+            tile_bottom - 8 * SS,
+        )
+
+    final_og = img.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    img.save(OUT_PATH, format="PNG", optimize=True)
+    final_og.save(OUT_PATH, format="PNG", optimize=True)
     print(
-        f"[OK] generated {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} kb · all text bounds verified)"
+        f"[OK] generated {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} kb · sculpted obsidian card)"
     )
 
     generate_icons()
@@ -176,11 +315,28 @@ def render_l0_icon(size: int, *, maskable: bool = False) -> Image.Image:
     w = size * ss
     icon = Image.new("RGB", (w, w), COLOR_VOID)
     d = ImageDraw.Draw(icon)
-    s = w / 120.0
-    # Subtle 1px frame at >=32px for non-maskable icons so dark tabs frame the badge
+
+    # Subtle Sculpted Obsidian diagonal facet for >=32px clarity (keeps 16px sharp flat void)
+    if size >= 32:
+        facet = cubic_bezier(
+            (w * 0.44, 0),
+            (w * 0.60, w * 0.31),
+            (w * 0.78, w * 0.47),
+            (w, w * 0.56),
+            steps=40,
+        )
+        d.polygon([*facet, (w, 0)], fill=COLOR_GRAPHITE)
+        for i in range(len(facet) - 1):
+            d.line(
+                [facet[i], facet[i + 1]],
+                fill=blend_rgb(COLOR_BORDER, COLOR_OXIDE, 0.32),
+                width=max(1, ss // 2),
+            )
+
     if not maskable and size >= 32:
         d.rectangle([0, 0, w - 1, w - 1], outline=COLOR_BORDER, width=ss)
 
+    s = w / 120.0
     scale = 0.65 if maskable else 1.0
     cy_origin = 61.5 if maskable else 60.0
 
@@ -190,7 +346,6 @@ def render_l0_icon(size: int, *, maskable: bool = False) -> Image.Image:
     def ty(y: float) -> float:
         return (60.0 + (y - cy_origin) * scale) * s
 
-    # Exact raised-exponent L⁰ master coordinates (21..77 / 28..108, 0 at 73..99 / 15..53)
     d.polygon(
         [
             (tx(21), ty(28)),

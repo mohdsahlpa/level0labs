@@ -11,7 +11,7 @@
 | **Primary Motto** | `zero layers. pure signal.` | hero lockup, github/org bio, dossier headers, email sign-off. |
 | **Operational Cadence** | `diagnose the core. engineer the system. verify the proof.` | homepage sub-statement, proposal methodology headers, `/about`. |
 | **Secondary Brand Statement** | `quiet systems. undeniable proof.` | print collateral, business cards, social bios, closing statements. |
-| **Short Description (1 sentence)** | `independent software and systems engineering lab building custom applications, workflow automations, industrial tools, and hardened web platforms.` | meta descriptions, directories, introductions. |
+| **Short Description (1 sentence)** | `independent engineering lab by sahl in thrissur, india: fixed-scope websites, stores, mobile & web software, automation, systems & local-first tools.` | meta descriptions, directories, introductions. |
 | **Extended Description (2 sentences)** | `L⁰ labs is a solo-principal engineering practice operating directly from level 0, eliminating agency layers to ship custom software, automations, security baselines, and industrial systems. every engagement closes with explicit boundaries and client-owned proof.` | proposals, `/#about`, partner introductions. |
 
 > **Strict Lowercase Rule (ADR-0002):** Uppercase is reserved exclusively for the `L` in `L⁰` (`L⁰`, `L⁰ labs`, `L⁰-001`). Every other visible brand word, heading, badge, button, and label stays lowercase.
@@ -68,6 +68,6 @@ level0labs.dev
 ```
 
 ### Short WhatsApp Introduction (Local SMB / Manufacturing Decision-Makers)
-> Hello [Name], I'm Sahl, founder of L⁰ Labs. I reviewed [Company Name]'s current website and Google Business Profile and noted two concrete issues affecting buyer inquiries ([Fact 1] and [Fact 2]). I put together a 1-page technical brief with observable findings—would you like me to share it here?
+> Hello [Name], I'm sahl, founder of L⁰ labs. I reviewed [Company Name]'s current website and Google Business Profile and noted two concrete issues affecting buyer inquiries ([Fact 1] and [Fact 2]). I put together a 1-page technical brief with observable findings—would you like me to share it here?
 
 *(Notice: Zero fake promises, zero spammy hype, plain English, grounded in verifiable facts, personally signed.)*

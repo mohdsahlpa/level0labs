@@ -12,14 +12,14 @@
 - **service area:** thrissur, kerala, south india, and global remote direct clients / offloading agencies
 - **contact:** sahl@level0labs.dev · whatsapp: +91 9562684814 (https://wa.me/919562684814)
 - **verified profiles:** github (https://github.com/mohdsahlpa) · linkedin (https://www.linkedin.com/in/mohdsahl/)
-- **execution model:** one principal engineer using ai-assisted workflows, typed schemas, and automated build verification (up to 5 concurrent project slots).
+- **execution model:** one principal engineer using ai-assisted workflows, typed schemas, and automated build verification (up to 5 concurrent project slots, 48h principal reply).
 - **agency offload:** fixed-scope white-label and partner builds available for design, branding, and marketing agencies.
 - **privacy posture:** static cloudflare pages edge delivery, zero cookies, zero third-party ad/analytics trackers.
-- **last updated:** 2026-12-11
+- **last updated:** 2026-12-12
 
 ---
 
-## 00 / four zero-indexed divisions
+## 00 / disciplines (four zero-indexed divisions)
 
 ### 00 / L⁰ engineering (`active`)
 direct client engineering across four practical tracks:
@@ -32,32 +32,32 @@ direct client engineering across four practical tracks:
 applied ai, browser-native webassembly/opfs data engines, local onnx voice agents, experimental systems, and original research-led product development.
 
 ### 02 / L⁰ cybersecurity (`upcoming division`)
-scheduled to become functional in a later phase.
+scheduled to become functional in a later phase (`/security`).
 
 ### 03 / L⁰ intelligence (`upcoming division`)
-scheduled to become functional in a later phase.
+scheduled to become functional in a later phase (`/intelligence`).
 
 ---
 
 ## 01 / field log (client builds & lab products)
 
-- **L⁰-002 · serah gold · live bullion commerce & bilingual conversion site** (`client build`, `00 / L⁰ engineering`, `[deployed]`): live bullion & pledged-gold storefront solving mobile price ambiguity via instant en/malayalam rate estimators and structured whatsapp quote locks. live: https://serahgold.in/. stack: cloudflare pages, live rate calculators, seo / geo / aeo, whatsapp funnel.
-- **L⁰-003 · sketch2cad (s2c) · generative floor-plan autocad .net plugin** (`lab product`, `00 / L⁰ engineering`, `[prototype]`): turns closed autocad plot polylines into editable native room layouts via an installable c#/.net 8 & net48 bundle and python rule engine, cutting repetitive manual drafting. source: https://github.com/mohdsahlpa/s2c. stack: c#, .net 8 / net48, autocad .net api, python api, rule engine.
-- **L⁰-005 · phishy · on-device android vpn phishing & adware filter** (`lab product`, `01 / L⁰ research`, `[prototype]`): filters phishing domains and adware locally inside a kotlin android vpnservice tunnel with zero external proxy servers. source: https://github.com/mohdsahlpa/phishy. stack: kotlin, android vpnservice, jetpack compose, local domain classifier.
-- **L⁰-004 · local-vox · private offline voice-ai desk pipeline** (`lab product`, `01 / L⁰ research`, `[internal r&d]`): private self-hosted four-service voice-ai agent pipeline keeping audio, ollama llm reasoning, and speech synthesis 100% local with zero per-minute cloud voice billing. source: https://github.com/mohdsahlpa/voice-agent. stack: python, fastapi, docker compose, redis, ollama, websockets.
-- **L⁰-001 · offline-first steel forging qr traceability** (`lab product`, `00 / L⁰ engineering`, `[field prototype]`): eliminates shop-floor batch downtime during wi-fi drops via offline sqlite tracking, 56dp gloved ui targets, and direct 2x2-inch tsc/zebra thermal qr labels. stack: flutter, sqlite, crockford-32 qr, tsc / zebra print.
+- **L⁰-002 · serah gold · live bullion commerce & bilingual conversion site** (`client build`, `00 / L⁰ engineering`, `deployed` · `https://level0labs.dev/field-log#l0-002`): live bullion & pledged-gold storefront solving mobile price ambiguity via instant en/malayalam rate estimators and structured whatsapp quote locks. live: https://serahgold.in/. stack: cloudflare pages, live rate calculators, seo / geo / aeo, whatsapp funnel.
+- **L⁰-003 · sketch2cad (s2c) · generative floor-plan autocad .net plugin** (`lab product`, `00 / L⁰ engineering`, `prototype` · `https://level0labs.dev/field-log#l0-003`): turns closed autocad plot polylines into editable native room layouts via an installable c#/.net 8 & net48 bundle and python rule engine, cutting repetitive manual drafting. source: https://github.com/mohdsahlpa/s2c. stack: c#, .net 8 / net48, autocad .net api, python api, rule engine.
+- **L⁰-005 · phishy · on-device android vpn phishing & adware filter** (`lab product`, `01 / L⁰ research`, `prototype` · `https://level0labs.dev/field-log#l0-005`): filters phishing domains and adware locally inside a kotlin android vpnservice tunnel with zero external proxy servers. source: https://github.com/mohdsahlpa/phishy. stack: kotlin, android vpnservice, jetpack compose, local domain classifier.
+- **L⁰-004 · local-vox · private offline voice-ai desk pipeline** (`lab product`, `01 / L⁰ research`, `internal r&d` · `https://level0labs.dev/field-log#l0-004`): private self-hosted four-service voice-ai agent pipeline keeping audio, ollama llm reasoning, and speech synthesis 100% local with zero per-minute cloud voice billing. source: https://github.com/mohdsahlpa/voice-agent. stack: python, fastapi, docker compose, redis, ollama, websockets.
+- **L⁰-001 · offline-first steel forging qr traceability** (`lab product`, `00 / L⁰ engineering`, `field prototype` · `https://level0labs.dev/field-log#l0-001`): eliminates shop-floor batch downtime during wi-fi drops via offline sqlite tracking, 56dp gloved ui targets, and direct 2x2-inch tsc/zebra thermal qr labels. stack: flutter, sqlite, crockford-32 qr, tsc / zebra print.
 
 ---
 
-## 02 / productized engagement containers (L⁰ engineering)
+## 02 / direct to sahl (engagement tiers)
 
-1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection and system architecture blueprint for your website, software, infrastructure, networking, or iot build before committing. delivered as an archival chalk brief (`brief // L⁰-xxx`).
-2. **L⁰ / build (5 days – 4 weeks · fixed scope):** from focused landing pages and online stores to custom apps, automations, infra setups, and iot/industrial tools, shipped directly by the principal with a signed verification ledger.
-3. **L⁰ / retainer (monthly · capped at 2–3 clients):** ongoing engineering and infrastructure management for completed build clients: new pages, store updates, server/network upkeep, and automations.
+1. **L⁰ / diagnostic (3–5 days · fixed fee):** measured inspection and system architecture blueprint for your website, software, infrastructure, networking, or iot build before committing.
+2. **L⁰ / build (5 days – 4 weeks · fixed scope):** from focused landing pages and online stores to custom apps, automations, infra setups, and iot/industrial tools, shipped directly by the principal with 100% client ownership and a signed verification ledger.
+3. **L⁰ / retainer (monthly · max 2–3 clients):** ongoing engineering and infrastructure management for completed build clients: new pages, store updates, server/network upkeep, and automations.
 
 ---
 
-## 03 / frequently asked questions
+## 03 / questions
 
 **q: is L⁰ labs a services agency or a product lab?**
 a: both. L⁰ labs is an engineering-led technology lab operating two active divisions today: L⁰ engineering delivers client websites, online stores, custom software, and automations, while L⁰ research builds original local-first tools and product prototypes.
@@ -73,3 +73,11 @@ a: yes. L⁰ labs works directly alongside design, branding, and marketing agenc
 
 **q: who owns the code, domain, and store after launch?**
 a: you own 100% of the source code, domain, store accounts, and deployment pipelines. every client build closes with a signed verification ledger listing exact changes and checks, with no vendor lock-in.
+
+---
+
+## 04 / machine & agent endpoints
+
+- **markdown content negotiation:** send `Accept: text/markdown` to `/`, `/field-log`, `/security`, or `/intelligence`, or fetch `/index.md`, `/field-log.md`, `/security.md`, `/intelligence.md` directly (`x-markdown-tokens` header included).
+- **briefing api:** `POST https://level0labs.dev/api/brief` (`application/json`: `sender`, `contact`, `notes`, optional `tier`, `scopes[]`).
+- **browser webmcp tools:** `l0_get_lab_profile`, `l0_get_live_capacity`, `l0_list_field_log`.

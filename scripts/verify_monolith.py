@@ -77,6 +77,8 @@ REQUIRED_FILES = [
     "web/functions/_middleware.ts",
     "web/functions/api/brief.ts",
     "web/src/lib/markdown.ts",
+    "web/src/components/ScrollChrome.astro",
+    "web/src/components/SubpageTopBar.astro",
     "web/src/pages/index.astro",
     "web/src/pages/index.md.ts",
     "web/src/pages/field-log.astro",

@@ -1,6 +1,6 @@
 # `web/` — L⁰ labs edge site & briefing intake
 
-> Static-first **Astro 5 + Tailwind CSS v4** 4-route site (`/`, `/field-log`, `/security`, `/intelligence`, plus custom `/404`) managed with **`pnpm 12`** and deployed on **Cloudflare Pages** with zero cookies, zero third-party trackers, Lighthouse 100/100/100/100 architecture, WCAG 2.2 AA dual-polarity, full-bleed liquid spring filaments, and a Cloudflare Pages `/api/brief` endpoint.
+> Static-first **Astro 5 + Tailwind CSS v4** 4-route site (`/`, `/field-log`, `/security`, `/intelligence`, plus `/404`) managed with **`pnpm 12`** and deployed on **Cloudflare Pages** with zero cookies, zero third-party trackers, Lighthouse **100/100/100/100/100** (including Agentic Browsing), WCAG 2.2 AA dual-polarity, `Accept: text/markdown` content negotiation, and a Cloudflare Pages `/api/brief` endpoint.
 
 ## Local Development
 From the monolith root (recommended):
@@ -54,5 +54,5 @@ Connect the GitHub repository in **Cloudflare Dashboard → Workers & Pages → 
 - **Edge headers:** Applied from `public/_headers` (strict `CSP`, `HSTS`, `COOP`, `CORP`, `Link: </llms.txt>` discovery, UTF-8 `text/markdown` on `/llms*.txt`, immutable `/_astro/*` caching, and `X-L0-Signal` headers).
 
 ## Updating Live Capacity, Proofs & Contact
-- **Capacity & SLA:** Run `.\l0.ps1 slots --open 2` (or `--sla 48`, `--quarter "q1 2027"`) to update `../ops/CAPACITY.json` cleanly across the Hero, Mobile Drawer, Briefing section, Command Palette, JSON-LD `dateModified`, and sitemap `lastmod`.
+- **Capacity & SLA:** Run `.\l0.ps1 slots --open 2` (or `--sla 48`, `--quarter "q1 2027"`) to update `../ops/CAPACITY.json` cleanly across `#briefing`, Command Palette, Markdown endpoints, JSON-LD `dateModified`, and sitemap `lastmod`.
 - **Field Log & Links:** Edit `src/data/site.ts` (`FIELD_LOG` supports `liveUrl` and `repoUrl` per record) and mirror changes in `public/llms.txt` and `public/llms-full.txt`.
