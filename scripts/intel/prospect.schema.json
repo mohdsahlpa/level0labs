@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "L0 labs Standardized Prospect Record (Track A & Track B)",
+  "type": "object",
+  "required": [
+    "id",
+    "track",
+    "market",
+    "company",
+    "website",
+    "city",
+    "region",
+    "country",
+    "segment",
+    "offerings",
+    "entity_qualified",
+    "icp",
+    "evidence",
+    "website_audit",
+    "decision_makers",
+    "subscores",
+    "facts",
+    "inferences",
+    "unresolved",
+    "outreach_ready",
+    "date_verified"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "track": { "type": "string", "enum": ["A", "B"] },
+    "market": { "type": "string", "enum": ["local", "global"] },
+    "company": { "type": "string", "minLength": 1 },
+    "website": { "type": ["string", "null"] },
+    "city": { "type": "string", "minLength": 1 },
+    "region": { "type": "string", "minLength": 1 },
+    "country": { "type": "string", "minLength": 2 },
+    "segment": { "type": "string", "minLength": 1 },
+    "offerings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "entity_qualified": { "type": "boolean" },
+    "rejection_reason": { "type": ["string", "null"] },
+    "icp": {
+      "type": ["string", "null"],
+      "enum": ["A1", "A2", "A3", "B1", "B2", "B3", null]
+    },
+    "track_a": {
+      "type": ["object", "null"],
+      "properties": {
+        "export_evidence_level": {
+          "type": "string",
+          "enum": ["none", "claim", "directory", "independent", "demand"]
+        },
+        "export_evidence_summary": { "type": ["string", "null"] },
+        "gbp_applicable": { "type": "boolean" },
+        "gbp_url": { "type": ["string", "null"] },
+        "gbp_status": {
+          "type": "string",
+          "enum": ["found", "not_found", "blocked", "not_applicable"]
+        },
+        "gbp_eligibility": {
+          "type": "string",
+          "enum": [
+            "Likely eligible — requires owner confirmation",
+            "Likely ineligible",
+            "Uncertain — needs manual policy verification",
+            "Not applicable"
+          ]
+        },
+        "gbp_notes": { "type": ["string", "null"] },
+        "gbp_phone": { "type": ["string", "null"] }
+      }
+    },
+    "track_b": {
+      "type": ["object", "null"],
+      "properties": {
+        "team_size_band": {
+          "type": "string",
+          "enum": ["2-5", "6-15", "16-30", "30+", "unknown"]
+        },
+        "primary_stack": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "offload_signals": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "portfolio_urls_probed": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "statement",
+          "publisher",
+          "url",
+          "accessed",
+          "confidence",
+          "independent"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "enum": [
+              "operations",
+              "location",
+              "offerings",
+              "export",
+              "growth",
+              "identity",
+              "contact",
+              "offload",
+              "other"
+            ]
+          },
+          "statement": { "type": "string", "minLength": 1 },
+          "publisher": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "minLength": 1 },
+          "accessed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "independent": { "type": "boolean" },
+          "contradiction": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "website_audit": {
+      "type": "object",
+      "required": ["status", "inspected_live", "deficiencies"],
+      "properties": {
+        "status": { "type": "string", "enum": ["ok", "weak", "down", "none"] },
+        "inspected_live": { "type": "boolean" },
+        "probe_telemetry": { "type": ["object", "null"] },
+        "summary": { "type": ["string", "null"] },
+        "deficiencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["issue", "observed_at", "source"],
+            "properties": {
+              "issue": { "type": "string", "minLength": 1 },
+              "observed_at": { "type": "string", "minLength": 1 },
+              "source": { "type": "string", "enum": ["probe", "manual"] }
+            }
+          }
+        }
+      }
+    },
+    "decision_makers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "title", "confidence"],
+        "properties": {
+          "name": { "type": "string" },
+          "title": { "type": "string" },
+          "profile_url": { "type": ["string", "null"] },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "contact_phone": { "type": ["string", "null"] },
+          "contact_phone_type": {
+            "type": ["string", "null"],
+            "enum": ["direct_business", "whatsapp_business", "company_office", "none", null]
+          },
+          "contact_email": { "type": ["string", "null"] },
+          "contact_source_url": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "subscores": {
+      "type": "object",
+      "required": [
+        "entity_legitimacy",
+        "offering_clarity",
+        "technical_opportunity",
+        "conversion_or_offload_gap",
+        "activity_and_growth",
+        "decision_maker_reachability",
+        "offer_fit"
+      ],
+      "properties": {
+        "entity_legitimacy": { "$ref": "#/$defs/subscore15" },
+        "offering_clarity": { "$ref": "#/$defs/subscore15" },
+        "technical_opportunity": { "$ref": "#/$defs/subscore25" },
+        "conversion_or_offload_gap": { "$ref": "#/$defs/subscore15" },
+        "activity_and_growth": { "$ref": "#/$defs/subscore10" },
+        "decision_maker_reachability": { "$ref": "#/$defs/subscore10" },
+        "offer_fit": { "$ref": "#/$defs/subscore10" }
+      }
+    },
+    "facts": { "type": "array", "items": { "type": "string" } },
+    "inferences": { "type": "array", "items": { "type": "string" } },
+    "unresolved": { "type": "array", "items": { "type": "string" } },
+    "outreach_ready": {
+      "type": "object",
+      "required": [
+        "recommended_tier",
+        "recommended_channel",
+        "observed_facts",
+        "why_worth_contacting",
+        "opening_angle",
+        "brief_seed"
+      ],
+      "properties": {
+        "recommended_tier": {
+          "type": "string",
+          "enum": ["L⁰ / diagnostic", "L⁰ / build"]
+        },
+        "recommended_channel": {
+          "type": "string",
+          "enum": ["whatsapp_call", "email_linkedin"]
+        },
+        "observed_facts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "why_worth_contacting": { "type": "string" },
+        "opening_angle": { "type": "string" },
+        "brief_seed": {
+          "type": "object",
+          "required": ["client", "discipline", "scope"],
+          "properties": {
+            "client": { "type": "string" },
+            "discipline": { "type": "string", "enum": ["00", "01"] },
+            "scope": { "type": "string" }
+          }
+        }
+      }
+    },
+    "date_verified": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  },
+  "$defs": {
+    "subscore10": {
+      "type": "object",
+      "required": ["rating", "why"],
+      "properties": {
+        "rating": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "why": { "type": "string", "minLength": 1 }
+      }
+    },
+    "subscore15": {
+      "type": "object",
+      "required": ["rating", "why"],
+      "properties": {
+        "rating": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "why": { "type": "string", "minLength": 1 }
+      }
+    },
+    "subscore25": {
+      "type": "object",
+      "required": ["rating", "why"],
+      "properties": {
+        "rating": { "type": "integer", "minimum": 0, "maximum": 25 },
+        "why": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

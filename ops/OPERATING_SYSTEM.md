@@ -11,7 +11,7 @@
 ```
 
 ### Stage 00 — Signal & Discovery (Automated + Low Noise)
-- **Outbound (Manufacturing & Regional B2B):** Run targeted batches via the `mfg-prospect-intel` skill (`Thrissur → Ernakulam → Palakkad → Kerala → Coimbatore → Chennai → Bengaluru`). Reach out only with **observable, verified facts**—never cold spam.
+- **Outbound (Track A & Track B — Local & Global):** Run targeted batches via the `l0-track-a` (industrial & manufacturing B2B) and `l0-track-b` (design & marketing studio offload) skills in `.agents/skills/`, backed by deterministic HTTP/TLS/DOM probing (`scripts/intel/probe_site.py`) and remote Firecrawl Cloud extraction (`scripts/intel/firecrawl_client.py` with `FIRECRAWL_API_KEY` in gitignored `.env`, falling back automatically to stdlib HTML extraction and `browser` inspection). Reach out only with **observable, verified facts**—never cold spam.
 - **Inbound (High-Signal Mystique):** Publish **1 deep technical Field Note per month** (architecture teardown, industrial UX study, security baseline breakdown, or browser-local WASM tool release). Skip daily social media churn.
 
 ### Stage 01 — Briefing & Diagnostic (Filter Fast)
@@ -46,5 +46,5 @@
 | Block | Focus | Target Allocation |
 | :--- | :--- | :--- |
 | **Mon – Thu (Deep Core)** | Active client `L⁰ / build` & `L⁰ / diagnostic` execution | ~70% |
-| **Friday AM (Pipeline & Ops)** | Run 1 `mfg-prospect-intel` outreach wave, send `brief // L⁰-xxx` dossiers, update slots (`.\l0.ps1 slots --open N`), run `.\l0.ps1 check`, commit monolith changes | ~15% |
+| **Friday AM (Pipeline & Ops)** | Run 1 `l0-track-a` or `l0-track-b` outreach wave, send `brief // L⁰-xxx` dossiers, update slots (`.\l0.ps1 slots --open N`), run `.\l0.ps1 check`, commit monolith changes | ~15% |
 | **Friday PM / Weekend Lab** | `01 / L⁰ research` original product IP, local-first prototypes, or monthly Field Note | ~15% |

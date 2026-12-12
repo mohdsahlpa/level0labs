@@ -29,4 +29,4 @@ updated: 2026-12-12
 - **Domains:** `level0labs.dev` (public brand, landing page, dossiers & `sahl@level0labs.dev`) + `l0sys.tech` (dedicated infra, DNS resolution, tunnels, staging & IoT endpoints).
 - **Direct Channels:** `sahl@level0labs.dev`, WhatsApp `+91 9562684814`, GitHub (`mohdsahlpa`), LinkedIn (`mohdsahl`), and `/api/brief` with scope chips & tier pre-selection.
 - **Proposal Standard:** numbered `brief // L⁰-xxx` Archival Chalk dossiers generated via `.\l0.ps1 brief`.
-- **Discovery & Inbound:** verified `mfg-prospect-intel` regional batches + shared profile links + organic search (SEO/AEO/GEO).
+- **Discovery & Inbound:** verified `l0-track-a` (industrial B2B) & `l0-track-b` (agency offload) batches (`local` + `global`) powered by `scripts/intel/` (`probe_site.py` + remote Firecrawl Cloud via `.env` `FIRECRAWL_API_KEY` with stdlib/browser fallbacks) + shared profile links + organic search (SEO/AEO/GEO).
