@@ -44,9 +44,9 @@ export const STATUS_COLOR_CLASS: Record<LifecycleStatus, string> = {
 
 export const TRACK_BADGE_CLASS: Record<FieldLogTrack, string> = {
   'client build':
-    'rounded-[2px] border border-oxide/55 bg-oxide/10 px-2 py-0.5 font-medium text-oxide',
+    'rounded-full border border-oxide/55 bg-oxide/10 px-2.5 py-0.5 font-medium text-oxide',
   'lab product':
-    'rounded-[2px] border border-border-dark-strong bg-graphite/70 px-2 py-0.5 text-ink-dark',
+    'rounded-full border border-border-dark-strong bg-graphite/70 px-2.5 py-0.5 text-ink-dark',
 };
 
 export function fieldLogAnchorId(id: string): string {

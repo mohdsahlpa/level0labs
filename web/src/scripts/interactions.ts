@@ -2,8 +2,11 @@ import type Lenis from 'lenis';
 import { CAPACITY, SITE } from '../data/site';
 import { detectClickFlowSide, syncScrollVernier, triggerPillFlow } from './surface-fx';
 
-const HEADER_OFFSET = -72;
 const LENIS_LERP = 0.085;
+
+function getHeaderOffset(): number {
+  return document.querySelector('[data-site-header]') ? -72 : -16;
+}
 const PARALLAX_FACTOR = 0.055;
 const PARALLAX_MAX_PX = 48;
 const DECODE_FRAMES = 8;
@@ -74,7 +77,7 @@ export function initSmoothScroll(
       const target = document.querySelector<HTMLElement>(hash);
       if (target && handles.lenis) {
         e.preventDefault();
-        handles.lenis.scrollTo(target, { offset: HEADER_OFFSET });
+        handles.lenis.scrollTo(target, { offset: getHeaderOffset() });
       }
     });
   });
@@ -172,6 +175,7 @@ export function initCrosshair(
 
   const xBar = field.querySelector<HTMLElement>('[data-crosshair-x]');
   const yBar = field.querySelector<HTMLElement>('[data-crosshair-y]');
+  const reticle = field.querySelector<HTMLElement>('[data-crosshair-reticle]');
   const readout = field.querySelector<HTMLElement>('[data-crosshair-readout]');
   let cx = 0;
   let cy = 0;
@@ -182,6 +186,9 @@ export function initCrosshair(
   const render = () => {
     if (xBar) xBar.style.transform = `translate3d(${cx.toFixed(1)}px, 0, 0)`;
     if (yBar) yBar.style.transform = `translate3d(0, ${cy.toFixed(1)}px, 0)`;
+    if (reticle) {
+      reticle.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate3d(-50%, -50%, 0)`;
+    }
     if (readout) {
       readout.textContent = `x:${String(Math.round(cx)).padStart(4, '0')} · y:${String(Math.round(cy)).padStart(4, '0')}`;
     }
@@ -277,7 +284,8 @@ export function initDisciplinesAndDecode(handles: PageHandles, reducedMotion: bo
 
   document.querySelectorAll<HTMLElement>('[data-decode]').forEach((el) => {
     const target = el.getAttribute('data-decode') || el.textContent || '';
-    el.addEventListener('mouseenter', () => {
+    const triggerEl = el.closest<HTMLElement>('[data-decode-scope]') || el;
+    triggerEl.addEventListener('mouseenter', () => {
       const prev = activeTimers.get(el);
       if (prev) {
         window.clearInterval(prev);
@@ -375,7 +383,7 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
   const scrollToBriefing = (): void => {
     const section = document.getElementById('briefing');
     if (section) {
-      if (handles.lenis) handles.lenis.scrollTo(section, { offset: HEADER_OFFSET });
+      if (handles.lenis) handles.lenis.scrollTo(section, { offset: getHeaderOffset() });
       else section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     }
     const tid = window.setTimeout(() => {

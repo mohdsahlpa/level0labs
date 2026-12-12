@@ -1,118 +1,141 @@
 ---
-import { Image } from 'astro:assets';
-import industrialSurface from '../assets/industrial-surface.jpg';
-import { CAPACITY, SITE } from '../data/site';
-import CapacityLine from './CapacityLine.astro';
+import { SITE } from '../data/site';
+
+const heroTiles = [
+  {
+    href: '#disciplines',
+    title: 'L⁰ engineering',
+    summary: 'websites, stores, custom apps, cloud infra & iot.',
+    arrow: '↓',
+  },
+  {
+    href: '#selected-work',
+    title: 'projects',
+    summary: 'serah gold storefront, sketch2cad & local-vox ai.',
+    arrow: '↓',
+  },
+  {
+    href: '#briefing',
+    title: `direct to ${SITE.principal.name}`,
+    summary: 'fixed scope · 48h reply · 100% client-owned.',
+    arrow: '↓',
+  },
+] as const;
 ---
 
 <section
   id="top"
   data-depth-index="00"
+  data-hero-scrub
   aria-labelledby="hero-heading"
-  class="relative"
+  class="relative overflow-hidden"
 >
   <div
-    class="mx-auto grid min-h-[calc(92dvh-68px)] max-w-[1160px] grid-cols-1 items-center gap-12 px-5 pt-14 pb-20 md:px-6 lg:grid-cols-12 lg:gap-14 lg:py-24"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0 select-none opacity-45 md:opacity-100"
   >
-    <div class="flex flex-col items-start lg:col-span-7">
-      <div class="mb-7">
-        <CapacityLine />
-      </div>
+    <svg
+      viewBox="0 0 1200 720"
+      preserveAspectRatio="xMaxYMin slice"
+      class="h-full w-full"
+    >
+      <defs>
+        <linearGradient id="l0-obsidian-metal" x1="25%" y1="0%" x2="95%" y2="88%">
+          <stop offset="0%" stop-color="var(--color-void)" stop-opacity="0.2" />
+          <stop offset="46%" stop-color="var(--color-graphite)" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="var(--color-elevated)" stop-opacity="0.96" />
+        </linearGradient>
 
-      <p class="mb-3 font-mono text-xs tracking-[0.06em] text-oxide">
-        {SITE.motto}
-      </p>
+        <radialGradient
+          id="l0-obsidian-sheen"
+          gradientUnits="userSpaceOnUse"
+          cx="890"
+          cy="230"
+          r="420"
+        >
+          <stop offset="0%" stop-color="var(--color-oxide)" stop-opacity="0.14" />
+          <stop offset="38%" stop-color="var(--color-ink-dark)" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="var(--color-void)" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="l0-obsidian-rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--color-border-dark-strong)" stop-opacity="0.18" />
+          <stop offset="52%" stop-color="var(--color-oxide)" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="var(--color-border-dark-strong)" stop-opacity="0.25" />
+        </linearGradient>
+      </defs>
+
+      {/* Base filled anodized obsidian curved surface */}
+      <path
+        data-obsidian-body
+        d="M 410 -24 C 570 265, 845 395, 1230 485 L 1230 -24 Z"
+        fill="url(#l0-obsidian-metal)"
+      />
+
+      {/* Cursor-tracking studio metallic sheen across the sculpted curve */}
+      <path
+        data-obsidian-sheen
+        d="M 410 -24 C 570 265, 845 395, 1230 485 L 1230 -24 Z"
+        fill="url(#l0-obsidian-sheen)"
+        opacity="0.88"
+      />
+
+      {/* Subtle beveled edge highlight */}
+      <path
+        data-obsidian-rim
+        d="M 410 -24 C 570 265, 845 395, 1230 485"
+        fill="none"
+        stroke="url(#l0-obsidian-rim-grad)"
+        stroke-width="1.25"
+        opacity="0.65"
+      />
+    </svg>
+  </div>
+
+  <div class="relative z-10 flex min-h-[100dvh] w-full flex-col justify-between px-5 pt-7 pb-5 md:px-10 md:pt-10 md:pb-8 lg:px-12">
+    <div data-hero-brand class="max-w-4xl pt-1 md:pt-0">
+      <div
+        class="font-sans text-[clamp(3.85rem,17vw,9.75rem)] font-semibold tracking-[-0.055em] leading-[0.88] text-ink-dark"
+      >
+        L<span class="text-oxide">⁰</span> labs
+      </div>
 
       <h1
         id="hero-heading"
-        class="text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark sm:text-5xl lg:text-[62px]"
+        class="mt-4 max-w-[24ch] text-xl font-medium tracking-[-0.03em] leading-[1.08] text-ink-dark-muted sm:text-3xl md:mt-6 md:text-[40px] md:leading-[1.06]"
       >
-        engineering software, systems and infrastructure.
+        engineering security, software, systems &amp; infrastructure.
       </h1>
-
-      <p class="mt-6 max-w-[54ch] text-base leading-[1.65] text-ink-dark-muted sm:text-lg">
-        L⁰ labs (level0 labs) is a solo-principal engineering lab in thrissur, kerala — shipping
-        focused websites, online stores, custom software, workflow automations, and cloud/iot
-        infrastructure alongside original browser-local and on-device products.
-      </p>
-
-      <div class="mt-10 flex flex-wrap items-center gap-7">
-        <a
-          href="#briefing"
-          class="btn-hardware inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap rounded-[2px] bg-oxide px-6 font-mono text-xs font-medium tracking-[0.04em] text-ink-light hover:bg-oxide-hover"
-        >
-          <span>{SITE.primaryCta}</span>
-          <span aria-hidden="true" data-arrow="right">→</span>
-        </a>
-        <a
-          href="/field-log"
-          class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
-        >
-          <span>selected work</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <p class="mt-5 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted tnum">
-        direct to principal · {CAPACITY.response_sla_hours}h response
-      </p>
     </div>
 
-    <div class="lg:col-span-5">
-      <div data-crosshair-field class="group relative overflow-hidden">
-        <div class="overflow-hidden">
-          <Image
-            src={industrialSurface}
-            alt="machined matte graphite aluminum blocks and brushed forged steel precision blocks on a dark slate surface"
-            width={960}
-            height={600}
-            widths={[420, 640, 960]}
-            sizes="(max-width: 1024px) 100vw, 480px"
-            quality={80}
-            loading="eager"
-            fetchpriority="high"
-            data-parallax-img
-            class="aspect-[4/4.4] w-full object-cover opacity-85 contrast-[1.06] will-change-transform"
-          />
-        </div>
-
-        <div aria-hidden="true" class="hero-edge-dissolve pointer-events-none absolute inset-0"></div>
-
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 border-t border-l border-border-dark-strong/70 transition-colors duration-300 group-hover:border-oxide/80"
-        ></span>
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 border-t border-r border-border-dark-strong/70 transition-colors duration-300 group-hover:border-oxide/80"
-        ></span>
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-border-dark-strong/70 transition-colors duration-300 group-hover:border-oxide/80"
-        ></span>
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute right-2.5 bottom-2.5 h-2.5 w-2.5 border-r border-b border-border-dark-strong/70 transition-colors duration-300 group-hover:border-oxide/80"
-        ></span>
-
-        <div
-          aria-hidden="true"
-          data-crosshair-x
-          class="pointer-events-none absolute inset-y-0 left-0 hidden w-px bg-oxide/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:block"
-        ></div>
-        <div
-          aria-hidden="true"
-          data-crosshair-y
-          class="pointer-events-none absolute inset-x-0 top-0 hidden h-px bg-oxide/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:block"
-        ></div>
-        <span
-          aria-hidden="true"
-          data-crosshair-readout
-          class="pointer-events-none absolute right-2 bottom-2 hidden font-mono text-[10px] tracking-[0.08em] text-oxide opacity-0 transition-opacity duration-300 group-hover:opacity-100 tnum lg:inline"
-        >
-          x:0000 · y:0000
-        </span>
-      </div>
+    <div
+      data-hero-dock
+      class="mt-auto grid w-full grid-cols-1 gap-2.5 pt-8 md:grid-cols-3 md:gap-5 md:pt-14"
+    >
+      {
+        heroTiles.map((tile) => (
+          <a
+            href={tile.href}
+            data-proof-plate
+            class="proof-plate group relative flex flex-row items-center justify-between gap-4 bg-graphite/80 px-4 py-3.5 transition-colors duration-200 hover:bg-graphite md:min-h-[236px] md:flex-col md:items-stretch md:justify-between md:p-9"
+          >
+            <div class="min-w-0">
+              <div class="text-lg font-semibold tracking-[-0.025em] leading-[1.15] text-ink-dark transition-colors group-hover:text-oxide md:text-[28px] md:leading-[1.1]">
+                {tile.title}
+              </div>
+              <p class="mt-1 text-xs leading-[1.45] text-ink-dark-muted md:mt-3 md:max-w-[30ch] md:pr-6 md:text-[15px] md:leading-[1.5]">
+                {tile.summary}
+              </p>
+            </div>
+            <span
+              aria-hidden="true"
+              class="shrink-0 font-mono text-sm text-ink-dark-muted transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-oxide md:self-end md:text-base"
+            >
+              {tile.arrow}
+            </span>
+          </a>
+        ))
+      }
     </div>
   </div>
 </section>

@@ -30,6 +30,7 @@ const preloadFonts = [sans400Url, sans500Url, sans600Url, mono400Url, mono500Url
 <html lang="en">
   <head>
     <SeoHead {...props} />
+    <script is:inline src="/polarity-init.js"></script>
     {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <ClientRouter />
   </head>

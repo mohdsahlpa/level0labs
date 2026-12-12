@@ -60,6 +60,7 @@ REQUIRED_FILES = [
     "web/public/_headers",
     "web/public/_routes.json",
     "web/public/robots.txt",
+    "web/public/polarity-init.js",
     "web/public/llms.txt",
     "web/public/llms-full.txt",
     "web/public/og-image.png",

@@ -6,7 +6,7 @@ export type SurfacePolarity = 'void' | 'chalk';
 
 function readStoredPolarity(): SurfacePolarity {
   try {
-    return window.sessionStorage.getItem(STORAGE_KEY) === 'chalk' ? 'chalk' : 'void';
+    return window.localStorage.getItem(STORAGE_KEY) === 'chalk' ? 'chalk' : 'void';
   } catch {
     return 'void';
   }
@@ -14,7 +14,7 @@ function readStoredPolarity(): SurfacePolarity {
 
 function savePolarity(polarity: SurfacePolarity): void {
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, polarity);
+    window.localStorage.setItem(STORAGE_KEY, polarity);
   } catch {
     // Ignore restricted storage contexts
   }

@@ -10,9 +10,24 @@ const HAPTIC_MS = 8;
 let surfaceBound = false;
 
 export function syncScrollVernier(): void {
+  const scrollY = window.scrollY;
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
   document.documentElement.style.setProperty('--l0-progress', progress.toFixed(4));
+
+  const hero = document.querySelector<HTMLElement>('[data-hero-scrub]');
+  if (hero) {
+    const heroSpan = Math.max(360, window.innerHeight * 0.78);
+    const heroProgress = Math.min(1, Math.max(0, scrollY / heroSpan));
+    hero.style.setProperty('--hero-p', heroProgress.toFixed(4));
+  }
+
+  const utility = document.querySelector<HTMLElement>('[data-scroll-utility]');
+  if (utility) {
+    const visible = scrollY > 140;
+    utility.setAttribute('data-visible', String(visible));
+    utility.inert = !visible;
+  }
 }
 
 function spawnLiquidRipple(x: number, y: number): void {

@@ -12,8 +12,8 @@ const slotCells = Array.from({ length: maxSlots }, (_, idx) => idx < openSlots);
 
 const text =
   variant === 'sla'
-    ? `${CAPACITY.display_string} · ${CAPACITY.response_sla_hours}h principal response`
-    : `${openSlots} of ${maxSlots} project slots open · ${SITE.principal.city} / global`;
+    ? `${CAPACITY.display_string} · ${CAPACITY.response_sla_hours}h reply`
+    : `${openSlots}/${maxSlots} slots open · ${SITE.principal.city}`;
 ---
 
 <div class="inline-flex flex-wrap items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-ink-dark-muted tnum">

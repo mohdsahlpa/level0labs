@@ -43,6 +43,7 @@ REQUIRED_DIST_FILES = [
     "_headers",
     "_routes.json",
     "robots.txt",
+    "polarity-init.js",
     "llms.txt",
     "llms-full.txt",
     "index.md",

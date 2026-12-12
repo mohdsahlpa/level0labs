@@ -1,12 +1,19 @@
 ---
 import { FIELD_LOG, STATUS_COLOR_CLASS, TRACK_BADGE_CLASS, fieldLogAnchorId } from '../data/site';
-import FieldLogVisual from './FieldLogVisual.astro';
 
 const byId = (id: string) => FIELD_LOG.find((e) => e.id === id)!;
-const featured = [
-  { lane: '00 // client build (services)', entry: byId('L⁰-002') },
-  { lane: '01 // lab product (engineering)', entry: byId('L⁰-003') },
-  { lane: '02 // lab product (research)', entry: byId('L⁰-004') },
+const flagship = byId('L⁰-002');
+const labEntries = [
+  {
+    entry: byId('L⁰-003'),
+    headline: 'sketch2cad',
+    oneLiner: 'plot boundaries to editable cad floor plans.',
+  },
+  {
+    entry: byId('L⁰-004'),
+    headline: 'local-vox ai',
+    oneLiner: 'offline voice-ai agent with zero cloud fees.',
+  },
 ];
 ---
 
@@ -14,140 +21,141 @@ const featured = [
   id="selected-work"
   data-depth-index="02"
   aria-labelledby="selected-work-heading"
-  class="py-24 md:py-32"
+  class="py-12 md:py-16"
 >
-  <div class="mx-auto max-w-[1160px] px-5 md:px-6">
-    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end" data-reveal>
-      <div class="max-w-[56ch]">
-        <h2
-          id="selected-work-heading"
-          class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[42px]"
-        >
-          services &amp; lab products.
-        </h2>
-        <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
-          live client work paired with in-house engineering and research builds. every featured
-          record links directly to its live deployment or public repository.
-        </p>
-      </div>
+  <div class="w-full px-5 md:px-10 lg:px-12">
+    <div class="flex flex-wrap items-end justify-between gap-4 pb-8" data-reveal>
+      <h2
+        id="selected-work-heading"
+        class="text-3xl font-semibold tracking-[-0.035em] leading-[1.06] text-ink-dark md:text-[42px]"
+      >
+        projects.
+      </h2>
 
       <a
         href="/field-log"
-        class="link-draw min-h-11 shrink-0 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
+        class="link-draw min-h-10 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
       >
-        <span>full field log ({FIELD_LOG.length})</span>
+        <span>all {FIELD_LOG.length} records</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
 
-    <div class="mt-16 space-y-20">
-      {
-        featured.map(({ lane, entry }, idx) => (
-          <article
-            data-reveal
-            class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
-          >
-            <div class:list={['lg:col-span-7', idx % 2 === 1 && 'lg:order-2']}>
-              <a
-                href={`/field-log#${fieldLogAnchorId(entry.id)}`}
-                data-proof-plate
-                class="proof-plate group block"
-              >
-                <div class="proof-plate-media">
-                  <FieldLogVisual id={entry.id} interactive={true} />
-                </div>
-                <span
-                  aria-hidden="true"
-                  class="proof-plate-chip font-mono text-[10px] tracking-[0.05em] text-ink-dark"
-                >
-                  <span>inspect {entry.id}</span>
-                  <span class="text-oxide">→</span>
-                </span>
-              </a>
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0" data-reveal>
+      <article
+        data-decode-scope
+        data-stagger
+        style="--stagger-i:0;"
+        class="relative flex flex-col justify-between pt-6 lg:col-span-6 lg:pr-12"
+      >
+        <span
+          aria-hidden="true"
+          data-rule-draw
+          style="--stagger-i:0;"
+          class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-oxide/75 lg:right-12"
+        ></span>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tnum">
+            <div class="flex items-center gap-3">
+              <span class={TRACK_BADGE_CLASS[flagship.track]}>{flagship.track}</span>
+              <span class="text-oxide" data-decode={flagship.id}>{flagship.id}</span>
             </div>
+            <span class={STATUS_COLOR_CLASS[flagship.status]}>[{flagship.status}]</span>
+          </div>
 
-            <div class:list={['lg:col-span-5', idx % 2 === 1 && 'lg:order-1']}>
-              <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px] tracking-[0.04em] tnum">
-                <span class={TRACK_BADGE_CLASS[entry.track]}>{entry.track}</span>
-                <span class="text-ink-dark-muted">{lane.split('//')[1]?.trim()}</span>
+          <h3 class="mt-6 text-3xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-dark md:text-[40px]">
+            serah gold storefront
+          </h3>
+
+          <p class="mt-3 max-w-[42ch] text-base leading-[1.55] text-ink-dark-muted">
+            live bullion pricing &amp; bilingual whatsapp quote locks.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          {
+            flagship.liveUrl && (
+              <a
+                href={flagship.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-draw min-h-10 font-mono text-xs text-ink-dark hover:text-oxide"
+              >
+                <span>live</span>
+                <span aria-hidden="true" data-arrow="up-right">↗</span>
+              </a>
+            )
+          }
+          <a
+            href={`/field-log#${fieldLogAnchorId(flagship.id)}`}
+            class="link-draw min-h-10 font-mono text-xs text-ink-dark-muted hover:text-oxide"
+          >
+            <span>dossier</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <div class="relative flex flex-col justify-between pt-6 lg:col-span-6 lg:border-l lg:border-border-dark/65 lg:pl-12">
+        <span
+          aria-hidden="true"
+          data-rule-draw
+          style="--stagger-i:1;"
+          class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-border-dark/75 lg:left-12"
+        ></span>
+        {
+          labEntries.map(({ entry, headline, oneLiner }, idx) => (
+            <article
+              data-decode-scope
+              data-stagger
+              style={`--stagger-i:${idx + 1};`}
+              class:list={[
+                'flex flex-col justify-between py-6 first-of-type:pt-0 last-of-type:pb-0',
+                idx > 0 && 'border-t border-border-dark/65',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] tnum">
+                  <span class="text-ink-dark-muted">
+                    {entry.track} · <span class="text-ink-dark" data-decode={entry.id}>{entry.id}</span>
+                  </span>
+                  <span class={STATUS_COLOR_CLASS[entry.status]}>[{entry.status}]</span>
+                </div>
+
+                <h3 class="mt-3 text-2xl font-semibold tracking-[-0.025em] leading-[1.15] text-ink-dark md:text-[26px]">
+                  {headline}
+                </h3>
+
+                <p class="mt-1.5 text-sm leading-[1.5] text-ink-dark-muted md:text-[15px]">
+                  {oneLiner}
+                </p>
               </div>
 
-              <div class="mt-3 flex items-center gap-3 font-mono text-xs tnum">
-                <span class="text-oxide" data-decode={entry.id}>{entry.id}</span>
-                <span aria-hidden="true" class="text-ink-dark-muted opacity-40">/</span>
-                <span class={STATUS_COLOR_CLASS[entry.status]}>
-                  [{entry.status}]
-                </span>
-              </div>
-
-              <h3 class="mt-3 text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-ink-dark md:text-[28px]">
-                {entry.title}
-              </h3>
-
-              <p class="mt-4 text-sm leading-[1.7] text-ink-dark">
-                {entry.outcome}
-              </p>
-
-              <p class="mt-2.5 text-xs leading-[1.65] text-ink-dark-muted">
-                <span class="font-mono text-ink-dark/90">problem:</span> {entry.problem}
-              </p>
-
-              <p class="mt-3 font-mono text-xs leading-[1.65] text-ink-dark-muted">
-                <span class="text-oxide">verified:</span> {entry.verification}
-              </p>
-
-              <div class="mt-5 flex flex-wrap items-center gap-6">
-                <a
-                  href={`/field-log#${fieldLogAnchorId(entry.id)}`}
-                  class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark hover:text-oxide"
-                >
-                  <span>inspect {entry.id} dossier</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                {entry.liveUrl && (
-                  <a
-                    href={entry.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark-muted hover:text-oxide"
-                  >
-                    <span>live build</span>
-                    <span aria-hidden="true" data-arrow="up-right">↗</span>
-                  </a>
-                )}
+              <div class="mt-4 flex flex-wrap items-center gap-3">
                 {entry.repoUrl && (
                   <a
                     href={entry.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="link-draw min-h-11 font-mono text-xs tracking-[0.04em] text-ink-dark-muted hover:text-oxide"
+                    class="link-draw min-h-9 font-mono text-xs text-ink-dark hover:text-oxide"
                   >
-                    <span>github source</span>
+                    <span>github</span>
                     <span aria-hidden="true" data-arrow="up-right">↗</span>
                   </a>
                 )}
+                <a
+                  href={`/field-log#${fieldLogAnchorId(entry.id)}`}
+                  class="link-draw min-h-9 font-mono text-xs text-ink-dark-muted hover:text-oxide"
+                >
+                  <span>dossier</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-
-    <div
-      data-reveal
-      class="mt-20 flex flex-col items-start justify-between gap-4 border-t border-border-dark/80 pt-8 sm:flex-row sm:items-center"
-    >
-      <p class="text-sm text-ink-dark-muted">
-        inspect all {FIELD_LOG.length} documented records across client builds, cad plugins,
-        offline field tools, and local research prototypes.
-      </p>
-      <a
-        href="/field-log"
-        class="link-draw min-h-11 shrink-0 font-mono text-xs tracking-[0.04em] text-oxide"
-      >
-        <span>open field log</span>
-        <span aria-hidden="true">→</span>
-      </a>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>

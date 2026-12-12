@@ -1,4 +1,5 @@
 import { SITE } from '../data/site';
+import { cleanupHeroOrbital, initHeroOrbital } from './hero-orbital';
 import {
   cleanupInteractions,
   createPageHandles,
@@ -36,6 +37,7 @@ const handles = createPageHandles();
 let globalBound = false;
 let consolePrinted = false;
 let pageInitialized = false;
+let initialDocumentBoot = true;
 
 function toggleScrollLock(locked: boolean): void {
   if (locked) handles.lenis?.stop();
@@ -109,12 +111,27 @@ function cleanupPage(e?: Event): void {
     applyPendingNavFlowToSwap(swapEvent.newDocument);
   }
   resetOverlays(toggleScrollLock);
+  cleanupHeroOrbital();
   cleanupInteractions(handles);
   cleanupFilaments();
 }
 
+function resetHomeScrollOnLoad(): void {
+  if (!initialDocumentBoot) return;
+  initialDocumentBoot = false;
+
+  const nav = window.performance?.getEntriesByType?.('navigation')?.[0] as
+    | PerformanceNavigationTiming
+    | undefined;
+  const isReload = nav?.type === 'reload';
+  if (window.location.pathname === '/' && (!window.location.hash || isReload)) {
+    window.scrollTo(0, 0);
+  }
+}
+
 function initPage(): void {
   cleanupPage();
+  resetHomeScrollOnLoad();
   initPolarity();
   bindGlobalListeners();
   bindSurfaceGlobals();
@@ -125,6 +142,7 @@ function initPage(): void {
   const isCoarse = window.matchMedia('(pointer: coarse)').matches;
 
   initSmoothScroll(handles, reducedMotion, isCoarse);
+  initHeroOrbital(reducedMotion, isCoarse);
   initRevealAndRail(handles, reducedMotion);
   initCrosshair(handles, reducedMotion, isCoarse);
   initDisciplinesAndDecode(handles, reducedMotion);

@@ -15,8 +15,8 @@
     "preview": "astro preview",
     "preview:edge": "wrangler pages dev ./dist --port 8788",
     "deploy:pages": "wrangler pages deploy ./dist",
-    "lint": "biome check src/scripts src/data src/lib src/pages/index.md.ts src/pages/field-log.md.ts src/pages/security.md.ts src/pages/intelligence.md.ts functions astro.config.mjs package.json tsconfig.json biome.json wrangler.jsonc",
-    "format": "biome check --write src/scripts src/data src/lib src/pages/index.md.ts src/pages/field-log.md.ts src/pages/security.md.ts src/pages/intelligence.md.ts functions astro.config.mjs package.json tsconfig.json biome.json wrangler.jsonc",
+    "lint": "biome check src/scripts src/data src/lib src/pages/index.md.ts src/pages/field-log.md.ts src/pages/security.md.ts src/pages/intelligence.md.ts public/polarity-init.js functions astro.config.mjs package.json tsconfig.json biome.json wrangler.jsonc",
+    "format": "biome check --write src/scripts src/data src/lib src/pages/index.md.ts src/pages/field-log.md.ts src/pages/security.md.ts src/pages/intelligence.md.ts public/polarity-init.js functions astro.config.mjs package.json tsconfig.json biome.json wrangler.jsonc",
     "astro": "astro"
   },
   "dependencies": {

@@ -1,146 +1,161 @@
 ---
-import { DISCIPLINES, fieldLogAnchorId } from '../data/site';
+import { DISCIPLINES } from '../data/site';
+
+const shapes: Record<string, string> = {
+  '00': '■',
+  '01': '●',
+  '02': '▲',
+  '03': '◆',
+};
+
+const shortTrackSummary: Record<string, string> = {
+  '00.a': 'landing pages, company sites & online stores.',
+  '00.b': 'custom web, mobile, cad plugins & automations.',
+  '00.c': 'servers, cloud architecture & networking.',
+  '00.d': 'connected electronics, sensors & offline tools.',
+};
+
+const eng = DISCIPLINES.find((d) => d.index === '00');
+const secondaryDivisions = DISCIPLINES.filter((d) => d.index !== '00');
 ---
 
 <section
   id="disciplines"
   data-depth-index="01"
   aria-labelledby="disciplines-heading"
-  class="py-24 md:py-32"
+  class="py-12 md:py-16"
 >
-  <div class="mx-auto max-w-[1160px] px-5 md:px-6">
-    <div class="max-w-[58ch]" data-reveal>
+  <div class="w-full px-5 md:px-10 lg:px-12">
+    <div class="flex flex-wrap items-baseline justify-between gap-4 pb-8" data-reveal>
       <h2
         id="disciplines-heading"
-        class="text-3xl font-semibold tracking-[-0.025em] leading-[1.12] text-ink-dark md:text-[42px]"
+        class="text-3xl font-semibold tracking-[-0.035em] leading-[1.06] text-ink-dark md:text-[42px]"
       >
-        four divisions.
+        what we build.
       </h2>
-      <p class="mt-4 text-base leading-[1.65] text-ink-dark-muted">
-        L⁰ engineering and L⁰ research are active today across client builds and original products.
-        L⁰ cybersecurity and L⁰ intelligence are upcoming divisions.
-      </p>
+
+      <div class="font-mono text-xs text-ink-dark-muted tnum">
+        <span class="text-oxide">{shapes['00']}</span> {eng?.index} ·{' '}
+        <span class="text-status-deployed">{eng?.status}</span> · {eng?.name}
+      </div>
     </div>
 
-    <div class="spotlight-list mt-14 border-t border-border-dark/80">
+    <div
+      class="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2"
+      data-reveal
+    >
       {
-        DISCIPLINES.map((d) => {
-          const defaultOpen = d.index === '00';
+        eng?.tracks?.map((track, idx) => (
+          <button
+            type="button"
+            data-track-scope={track.scopeTag}
+            data-decode-scope
+            data-stagger
+            style={`--stagger-i:${idx};`}
+            class="rail-row group relative flex flex-col justify-between gap-3 pt-5 pb-3 pl-4 pr-2 text-left"
+          >
+            <span
+              aria-hidden="true"
+              data-rule-draw
+              style={`--stagger-i:${idx};`}
+              class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-border-dark/75"
+            ></span>
+            <div class="flex w-full items-baseline justify-between gap-3 font-mono text-xs tnum">
+              <span class="text-oxide" data-decode={track.code}>{track.code}</span>
+              <span
+                aria-hidden="true"
+                class="text-sm text-ink-dark-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-oxide"
+              >
+                →
+              </span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold tracking-[-0.025em] leading-[1.1] text-ink-dark transition-colors group-hover:text-oxide sm:text-3xl md:text-[34px]">
+                {track.name}
+              </h3>
+              <p class="mt-2 text-sm leading-[1.55] text-ink-dark-muted md:text-base">
+                {shortTrackSummary[track.code] ?? track.summary}
+              </p>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+
+    <div
+      class="relative mt-10 grid grid-cols-1 gap-6 pt-6 md:grid-cols-3"
+      data-reveal
+    >
+      <span
+        aria-hidden="true"
+        data-rule-draw
+        class="pointer-events-none absolute top-0 right-0 left-0 h-px bg-border-dark/65"
+      ></span>
+      {
+        secondaryDivisions.map((d, idx) => {
+          const shape = shapes[d.index] ?? '●';
           return d.status === 'active' ? (
-            <div data-spotlight-item class="rail-row border-b border-border-dark/80 px-4">
+            <div data-stagger style={`--stagger-i:${idx};`}>
               <button
                 type="button"
                 data-discipline-trigger
-                aria-expanded={defaultOpen ? 'true' : 'false'}
+                aria-expanded="false"
                 aria-controls={`discipline-panel-${d.index}`}
-                class="group flex w-full min-h-[84px] items-center justify-between gap-6 py-6 text-left"
+                class="group flex w-full items-center justify-between gap-4 py-1 text-left"
               >
-                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
-                  <span class="font-mono text-xs text-oxide tnum">{d.index}</span>
-                  <span class="text-xl font-medium tracking-[-0.02em] text-ink-dark transition-colors group-hover:text-oxide sm:text-2xl">
+                <div class="min-w-0">
+                  <div class="font-mono text-xs text-ink-dark-muted tnum">
+                    <span class="text-oxide">{shape}</span> {d.index} ·{' '}
+                    <span class="text-status-deployed">active</span>
+                  </div>
+                  <div class="mt-1 text-xl font-medium tracking-[-0.02em] text-ink-dark transition-colors group-hover:text-oxide md:text-[22px]">
                     {d.name}
-                  </span>
-                  <span class="font-mono text-xs text-ink-dark-muted">
-                    {d.shortTag}
-                  </span>
+                  </div>
                 </div>
                 <span
                   aria-hidden="true"
                   data-discipline-icon
-                  class="accordion-icon shrink-0 font-mono text-base text-ink-dark-muted group-hover:text-oxide"
+                  class="accordion-icon font-mono text-base text-ink-dark-muted"
                 >
                   +
                 </span>
               </button>
-
               <div
                 id={`discipline-panel-${d.index}`}
-                data-open={defaultOpen ? 'true' : 'false'}
-                aria-hidden={defaultOpen ? 'false' : 'true'}
-                inert={!defaultOpen ? true : undefined}
+                data-open="false"
+                aria-hidden="true"
+                inert
                 class="accordion-body"
               >
                 <div class="accordion-inner">
-                  <div class="grid grid-cols-1 gap-8 pt-2 pb-8 pl-0 sm:pl-14 lg:grid-cols-12">
-                    <div class="lg:col-span-5">
-                      <p class="text-sm leading-[1.7] text-ink-dark-muted">{d.summary}</p>
-                    </div>
-                    <div class="lg:col-span-7">
-                      {d.tracks && d.tracks.length > 0 ? (
-                        <div class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-                          {d.tracks.map((track) => (
-                            <div class="border-t border-border-dark/60 pt-3.5">
-                              <div class="flex items-baseline justify-between gap-2">
-                                <h3 class="text-sm font-medium text-ink-dark">{track.name}</h3>
-                                <span class="font-mono text-[10px] text-oxide tnum">{track.code}</span>
-                              </div>
-                              <p class="mt-2 text-xs leading-[1.65] text-ink-dark-muted">{track.summary}</p>
-                              <button
-                                type="button"
-                                data-track-scope={track.scopeTag}
-                                class="link-draw mt-2.5 min-h-9 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted hover:text-oxide"
-                              >
-                                <span>scope this track</span>
-                                <span aria-hidden="true" data-arrow="down">↓</span>
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <ul class="space-y-2.5 text-sm text-ink-dark">
-                          {d.deliverables.map((item) => (
-                            <li class="flex items-start gap-3">
-                              <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-oxide"></span>
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-dark-muted">
-                        <span>
-                          status: <span class="text-status-deployed">active</span>
-                        </span>
-                        {d.proofRef && (
-                          <>
-                            <span aria-hidden="true" class="opacity-40">·</span>
-                            <a
-                              href={`/field-log#${fieldLogAnchorId(d.proofRef)}`}
-                              class="link-draw min-h-11 text-ink-dark hover:text-oxide"
-                            >
-                              <span>inspect {d.proofRef}</span>
-                              <span aria-hidden="true">→</span>
-                            </a>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+                  <p class="pt-2 font-mono text-xs leading-[1.55] text-ink-dark-muted">
+                    {d.shortTag}
+                  </p>
                 </div>
               </div>
             </div>
           ) : (
-            <div data-spotlight-item class="rail-row border-b border-border-dark/80 px-4">
-              <a
-                href={d.href}
-                class="group flex w-full min-h-[84px] items-center justify-between gap-6 py-6 text-left"
-              >
-                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
-                  <span class="font-mono text-xs text-ink-dark-muted tnum">{d.index}</span>
-                  <span class="text-xl font-medium tracking-[-0.02em] text-ink-dark-muted transition-colors group-hover:text-ink-dark sm:text-2xl">
-                    {d.name}
-                  </span>
-                  <span class="font-mono text-xs text-status-rd">
-                    [upcoming division]
-                  </span>
+            <a
+              href={d.href}
+              data-stagger
+              style={`--stagger-i:${idx};`}
+              class="group flex items-center justify-between gap-4 py-1 transition-colors"
+            >
+              <div>
+                <div class="font-mono text-xs text-status-rd tnum">
+                  {shape} {d.index} · [upcoming]
                 </div>
-                <span
-                  aria-hidden="true"
-                  class="shrink-0 font-mono text-xs text-ink-dark-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-oxide"
-                >
-                  →
-                </span>
-              </a>
-            </div>
+                <div class="mt-1 text-xl font-medium tracking-[-0.02em] text-ink-dark-muted transition-colors group-hover:text-ink-dark md:text-[22px]">
+                  {d.name}
+                </div>
+              </div>
+              <span
+                aria-hidden="true"
+                class="font-mono text-sm text-ink-dark-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-oxide"
+              >
+                →
+              </span>
+            </a>
           );
         })
       }

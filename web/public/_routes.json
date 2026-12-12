@@ -17,6 +17,7 @@
     "/api/*"
   ],
   "exclude": [
-    "/_astro/*"
+    "/_astro/*",
+    "/polarity-init.js"
   ]
 }

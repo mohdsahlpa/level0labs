@@ -1,7 +1,5 @@
 ---
-import LiquidFilament from './LiquidFilament.astro';
-import { CAPACITY, FAQS, SITE } from '../data/site';
-import CapacityLine from './CapacityLine.astro';
+import { CAPACITY, FAQS, OFFERS, SITE } from '../data/site';
 
 interface Props {
   showBriefing?: boolean;
@@ -24,25 +22,68 @@ const scopeChips = [
   showBriefing && (
     <section
       id="briefing"
-      data-depth-index="04"
+      data-depth-index="03"
       aria-labelledby="briefing-heading"
-      class="py-24 md:py-32"
+      class="py-12 md:py-16"
     >
-      <div class="mx-auto max-w-[720px] px-5 md:px-6" data-reveal>
-        <CapacityLine variant="sla" />
+      <div class="w-full px-5 md:px-10 lg:px-12" data-reveal>
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <div id="about" data-stagger style="--stagger-i:0;" class="scroll-mt-24 lg:col-span-5">
+            <h2
+              id="briefing-heading"
+              class="text-3xl font-semibold tracking-[-0.035em] leading-[1.06] text-ink-dark md:text-[42px]"
+            >
+              direct to {SITE.principal.name}.
+            </h2>
 
-        <h2
-          id="briefing-heading"
-          class="mt-5 text-3xl font-semibold tracking-[-0.025em] leading-[1.1] text-ink-dark md:text-[48px]"
-        >
-          {SITE.primaryCta}.
-        </h2>
-        <p class="mt-4 max-w-[50ch] text-base leading-[1.65] text-ink-dark-muted">
-          describe what needs to be built or researched. {SITE.principal.name} reads every note and
-          replies directly within {CAPACITY.response_sla_hours} hours.
-        </p>
+            <p class="mt-2.5 font-mono text-xs text-ink-dark-muted tnum">
+              fixed scope · {CAPACITY.response_sla_hours}h reply · 100% client-owned
+            </p>
 
-        <form data-briefing-form novalidate class="mt-12 space-y-8">
+            <div class="spotlight-list mt-6 divide-y divide-border-dark/65 border-y border-border-dark/75">
+              {
+                OFFERS.map((offer) => (
+                  <button
+                    type="button"
+                    data-tier-select={offer.code}
+                    data-tier-row={offer.code}
+                    data-decode-scope
+                    data-spotlight-item
+                    class="rail-row group flex w-full items-baseline justify-between gap-3 py-3.5 pl-3.5 pr-2 text-left"
+                  >
+                    <span data-decode={offer.code} class="font-mono text-xs font-medium text-oxide tnum">
+                      {offer.code}
+                    </span>
+                    <span class="flex-1 text-right font-mono text-[11px] text-ink-dark-muted tnum">
+                      {offer.duration}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-xs text-ink-dark-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-oxide"
+                    >
+                      →
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+
+            <button
+              type="button"
+              data-brief-open
+              class="link-draw mt-5 min-h-10 font-mono text-xs text-ink-dark hover:text-oxide"
+            >
+              <span>sample brief (L⁰-000)</span>
+              <span aria-hidden="true" data-arrow="up-right">↗</span>
+            </button>
+          </div>
+
+          <div data-stagger style="--stagger-i:1;" class="lg:col-span-7">
+            <form
+              data-briefing-form
+              novalidate
+              class="space-y-6 rounded-[6px] border border-border-dark-strong/75 bg-graphite/80 p-6 md:p-9"
+            >
           <div class="sr-only" aria-hidden="true">
             <label for="brief-company-website">leave this field empty</label>
             <input
@@ -58,20 +99,20 @@ const scopeChips = [
           <div
             data-brief-tier-banner
             hidden
-            class="inline-flex items-center gap-2.5 border-l-2 border-oxide pl-3 font-mono text-xs text-ink-dark"
+            class="inline-flex items-center gap-2 rounded-[4px] border border-oxide/50 bg-oxide/10 px-3 py-1 font-mono text-xs text-ink-dark"
           >
             <span>tier: <span data-brief-tier-label class="text-oxide"></span></span>
             <button
               type="button"
               data-brief-tier-clear
               aria-label="clear selected tier"
-              class="inline-flex min-h-8 min-w-8 items-center justify-center text-ink-dark-muted hover:text-oxide"
+              class="inline-flex min-h-7 min-w-7 items-center justify-center text-ink-dark-muted hover:text-oxide"
             >
               <span aria-hidden="true">×</span>
             </button>
           </div>
 
-          <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div class="field-group">
               <label for="brief-sender" class="block font-mono text-xs text-ink-dark-muted">
                 name &amp; organization <span class="text-oxide">*</span>
@@ -134,7 +175,7 @@ const scopeChips = [
                     type="button"
                     data-scope-chip={chip}
                     aria-pressed="false"
-                    class="nav-pill inline-flex items-center border border-border-dark bg-graphite/70 px-2.5 py-1 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted hover:border-border-dark-strong hover:text-ink-dark"
+                    class="nav-pill inline-flex items-center border border-border-dark-strong/75 bg-void/45 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted hover:border-ink-dark-muted hover:text-ink-dark"
                   >
                     <span aria-hidden="true" class="nav-pill-fill"></span>
                     <span>{chip}</span>
@@ -152,11 +193,11 @@ const scopeChips = [
               <textarea
                 id="brief-notes"
                 name="notes"
-                rows="3"
+                rows="4"
                 required
                 placeholder="goal, timeline, or current bottleneck..."
                 aria-describedby="brief-notes-error"
-                class="field-line resize-y placeholder:text-ink-dark-muted/50"
+                class="field-line min-h-[112px] resize-y placeholder:text-ink-dark-muted/60"
               ></textarea>
             </div>
             <span
@@ -188,7 +229,7 @@ const scopeChips = [
             <span class="inline-flex items-center gap-2 font-mono text-xs text-ink-dark-muted">
               <a
                 href={`mailto:${SITE.email}?subject=L⁰%20labs%20briefing`}
-                class="link-draw min-h-11 hover:text-oxide"
+                class="inline-flex min-h-11 items-center transition-colors hover:text-oxide"
               >
                 <span>{SITE.email}</span>
               </a>
@@ -206,9 +247,11 @@ const scopeChips = [
             data-briefing-status
             hidden
             aria-live="polite"
-            class="border-l-2 border-status-deployed pl-4 font-mono text-xs leading-[1.6] text-status-deployed"
+            class="rounded-[4px] border border-status-deployed/55 bg-status-deployed/10 p-4 font-mono text-xs leading-[1.6] text-status-deployed"
           ></div>
         </form>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -217,9 +260,8 @@ const scopeChips = [
 {
   showFaq && (
     <>
-      <LiquidFilament />
-      <section aria-labelledby="faq-heading" class="py-16 md:py-20">
-      <div class="mx-auto max-w-[1160px] px-5 md:px-6">
+      <section aria-labelledby="faq-heading" class="border-t border-border-dark/70 py-8 md:py-10">
+      <div class="w-full px-5 md:px-10 lg:px-12">
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div class="lg:col-span-4">
             <h2 id="faq-heading" class="font-mono text-xs tracking-[0.06em] text-ink-dark-muted">
@@ -269,9 +311,8 @@ const scopeChips = [
   )
 }
 
-<LiquidFilament />
-<footer class="py-10">
-  <div class="mx-auto flex max-w-[1160px] flex-col justify-between gap-5 px-5 font-mono text-xs text-ink-dark-muted md:px-6 xl:flex-row xl:items-center tnum">
+<footer class="border-t border-border-dark/60 py-10">
+  <div class="flex w-full flex-col justify-between gap-5 px-5 font-mono text-xs text-ink-dark-muted md:px-10 lg:px-12 xl:flex-row xl:items-center tnum">
     <div class="sm:whitespace-nowrap">
       <span class="text-ink-dark">L⁰ labs</span>
       <span aria-hidden="true" class="mx-2 opacity-40">·</span>
