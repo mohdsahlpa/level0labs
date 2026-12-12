@@ -1,5 +1,6 @@
 ---
 import { FIELD_LOG, STATUS_COLOR_CLASS, fieldLogAnchorId } from '../data/site';
+import L0Text from './L0Text.astro';
 
 const byId = (id: string) => FIELD_LOG.find((e) => e.id === id)!;
 const flagship = byId('L⁰-002');
@@ -57,7 +58,9 @@ const labEntries = [
 
         <div>
           <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs tnum">
-            <span class="text-oxide" data-decode={flagship.id}>{flagship.id}</span>
+            <span class="text-oxide">
+              <L0Text text="L⁰" />-<span data-decode={flagship.id.replace('L⁰-', '')}>{flagship.id.replace('L⁰-', '')}</span>
+            </span>
             <span aria-hidden="true" class="text-ink-dark-muted/50">·</span>
             <span class={STATUS_COLOR_CLASS[flagship.status]}>{flagship.status}</span>
           </div>
@@ -115,7 +118,9 @@ const labEntries = [
             >
               <div>
                 <div class="flex items-center gap-2.5 font-mono text-xs tnum">
-                  <span class="text-ink-dark" data-decode={entry.id}>{entry.id}</span>
+                  <span class="text-ink-dark">
+                    <L0Text text="L⁰" />-<span data-decode={entry.id.replace('L⁰-', '')}>{entry.id.replace('L⁰-', '')}</span>
+                  </span>
                   <span aria-hidden="true" class="text-ink-dark-muted/50">·</span>
                   <span class={STATUS_COLOR_CLASS[entry.status]}>{entry.status}</span>
                 </div>

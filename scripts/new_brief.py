@@ -51,6 +51,18 @@ def render_template(
     return rendered
 
 
+def render_l0_html_marks(document: str) -> str:
+    head, sep, body = document.partition("<body>")
+    if not sep:
+        return document
+    mark = (
+        'L<sup class="l0-exp"><span class="sr-only">0</span>'
+        '<svg class="l0-exp-zero" aria-hidden="true"><use href="#l0-zero"/></svg>'
+        "</sup>"
+    )
+    return f"{head}{sep}{body.replace('L⁰', mark)}"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Generate a numbered L⁰ labs client brief."
@@ -106,8 +118,9 @@ def main() -> int:
     )
 
     html_tmpl = (TEMPLATES_DIR / "brief-dossier.html").read_text(encoding="utf-8")
+    rendered_html = render_template(html_tmpl, replacements, escape_html=True)
     (target_dir / "brief.html").write_text(
-        render_template(html_tmpl, replacements, escape_html=True), encoding="utf-8"
+        render_l0_html_marks(rendered_html), encoding="utf-8"
     )
 
     ledger = (TEMPLATES_DIR / "verification-ledger.md").read_text(encoding="utf-8")

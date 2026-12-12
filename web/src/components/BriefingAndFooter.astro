@@ -1,6 +1,7 @@
 ---
 import { CAPACITY, FAQS, OFFERS, SITE } from '../data/site';
 import BrandMark from './BrandMark.astro';
+import L0Text from './L0Text.astro';
 
 interface Props {
   showBriefing?: boolean;
@@ -53,7 +54,7 @@ const scopeChips = [
                     class="rail-row group flex w-full items-baseline justify-between gap-3 py-3.5 pl-3.5 pr-2 text-left"
                   >
                     <span class="font-mono text-xs font-medium text-oxide tnum sm:text-[13px]">
-                      {offer.code}
+                      <L0Text text={offer.code} />
                     </span>
                     <span class="flex-1 text-right font-mono text-xs text-ink-dark-muted tnum">
                       {offer.duration}
@@ -288,7 +289,7 @@ const scopeChips = [
                     aria-controls={`faq-panel-${idx}`}
                     class="group flex min-h-12 w-full items-center justify-between gap-4 py-2.5 text-left text-[15px] font-medium tracking-[-0.01em] text-ink-dark transition-colors hover:text-oxide md:text-base"
                   >
-                    <span>{faq.question}</span>
+                    <span><L0Text text={faq.question} /></span>
                     <span
                       aria-hidden="true"
                       class="accordion-icon shrink-0 font-mono text-sm text-oxide"
@@ -305,7 +306,7 @@ const scopeChips = [
                   >
                     <div class="accordion-inner">
                       <p class="max-w-[64ch] pb-4 pr-6 text-sm leading-[1.65] text-ink-dark-muted">
-                        {faq.answer}
+                        <L0Text text={faq.answer} />
                       </p>
                     </div>
                   </div>

@@ -150,6 +150,33 @@
     .sig-name { font-size: 16px; font-weight: 600; }
     .sig-role { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
     .sig-motto { font-family: var(--font-mono); font-size: 11px; color: var(--oxide); letter-spacing: 0.06em; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .l0-exp {
+      position: relative;
+      top: -0.44em;
+      display: inline-flex;
+      align-items: baseline;
+      font-size: 1em;
+      line-height: 0;
+      vertical-align: baseline;
+      margin-left: -0.03em;
+    }
+    .l0-exp-zero {
+      display: block;
+      width: 0.287em;
+      height: 0.42em;
+      flex-shrink: 0;
+    }
     @media (max-width: 640px) {
       .sheet { padding: 28px 20px; }
       .doc-header { flex-wrap: wrap; }
@@ -166,6 +193,16 @@
   </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="l0-zero" viewBox="73 15 26 38">
+      <path
+        fill="currentColor"
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"
+      />
+    </symbol>
+  </svg>
   <article class="sheet">
     <header class="doc-header">
       <div class="mark-row">
@@ -291,7 +328,7 @@
     <footer class="sig-block">
       <div>
         <div class="sig-name">sahl</div>
-        <div class="sig-role">principal &amp; founder · L⁰ labs</div>
+        <div class="sig-role">principal &amp; founder · L<sup class="l0-exp"><span class="sr-only">0</span><svg class="l0-exp-zero" aria-hidden="true"><use href="#l0-zero"/></svg></sup> labs</div>
       </div>
       <div class="sig-motto">zero layers. pure signal.</div>
     </footer>

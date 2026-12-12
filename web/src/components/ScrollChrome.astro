@@ -1,4 +1,6 @@
 ---
+import L0Text from './L0Text.astro';
+
 interface Props {
   backHref?: string;
   backLabel?: string;
@@ -27,7 +29,7 @@ const { backHref, backLabel = 'L⁰ index' } = Astro.props;
         title={`return to ${backLabel}`}
         class="inline-flex h-8 items-center px-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:text-oxide"
       >
-        ← L⁰
+        ← <L0Text text="L⁰" oxide />
       </a>
     )
   }

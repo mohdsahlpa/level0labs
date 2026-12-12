@@ -4,6 +4,7 @@ import ScrollChrome from '../components/ScrollChrome.astro';
 import SubpageTopBar from '../components/SubpageTopBar.astro';
 import BriefingAndFooter from '../components/BriefingAndFooter.astro';
 import Overlays from '../components/Overlays.astro';
+import L0Text from '../components/L0Text.astro';
 import { SITE } from '../data/site';
 ---
 
@@ -21,19 +22,19 @@ import { SITE } from '../data/site';
       <div class="w-full px-5 md:px-10 lg:px-12">
         <SubpageTopBar crumb="cybersecurity" meta="02 // upcoming division" />
 
-        <div class="mt-10 max-w-[60ch] md:mt-14">
+        <div class="mt-10 max-w-[60ch] pt-2 md:mt-14">
           <h1
-            class="text-[clamp(3rem,10vw,6.25rem)] font-semibold tracking-[-0.045em] leading-[0.94] text-ink-dark"
+            class="text-[clamp(3rem,10vw,6.25rem)] font-semibold tracking-[-0.045em] leading-[1.02] text-ink-dark [word-spacing:-0.05em]"
           >
-            L<span class="text-oxide">⁰</span> cybersecurity.
+            <L0Text text="L⁰ cybersecurity." display oxide />
           </h1>
           <p
             class="mt-4 text-base leading-[1.45] text-ink-dark-muted sm:text-xl md:mt-5 md:text-[26px] md:leading-[1.2]"
           >
-            upcoming division of L⁰ labs — scheduled for activation in a later phase.
+            <L0Text text="upcoming division of L⁰ labs — scheduled for activation in a later phase." />
           </p>
           <p class="mt-6 text-sm leading-[1.65] text-ink-dark-muted">
-            active today: <a href="/#disciplines" class="text-ink-dark underline-offset-4 hover:text-oxide hover:underline">L⁰ engineering</a> (websites, online stores, custom software, automations) and <a href="/field-log" class="text-ink-dark underline-offset-4 hover:text-oxide hover:underline">L⁰ research</a> (applied ai and original lab products).
+            active today: <a href="/#disciplines" class="text-ink-dark underline-offset-4 hover:text-oxide hover:underline"><L0Text text="L⁰ engineering" /></a> (websites, online stores, custom software, automations) and <a href="/field-log" class="text-ink-dark underline-offset-4 hover:text-oxide hover:underline"><L0Text text="L⁰ research" /></a> (applied ai and original lab products).
           </p>
         </div>
 

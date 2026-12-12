@@ -5,6 +5,7 @@ import ScrollChrome from '../components/ScrollChrome.astro';
 import BriefingAndFooter from '../components/BriefingAndFooter.astro';
 import FieldLogVisual from '../components/FieldLogVisual.astro';
 import Overlays from '../components/Overlays.astro';
+import L0Text from '../components/L0Text.astro';
 import {
   FIELD_LOG,
   SITE,
@@ -117,7 +118,9 @@ function splitEntryTitle(rawTitle: string): { headline: string; descriptor: stri
                   <div class="flex flex-col justify-between lg:col-span-6 lg:pr-12">
                     <div>
                       <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs tnum">
-                        <span class="font-medium text-oxide" data-decode={entry.id}>{entry.id}</span>
+                        <span class="font-medium text-oxide">
+                          <L0Text text="L⁰" />-<span data-decode={entry.id.replace('L⁰-', '')}>{entry.id.replace('L⁰-', '')}</span>
+                        </span>
                         <span aria-hidden="true" class="text-ink-dark-muted/45">·</span>
                         <span class={STATUS_COLOR_CLASS[entry.status]}>{entry.status}</span>
                         <span aria-hidden="true" class="text-ink-dark-muted/45">·</span>
@@ -195,8 +198,8 @@ function splitEntryTitle(rawTitle: string): { headline: string; descriptor: stri
 
                     <div class="space-y-2.5 border-t border-border-dark/65 pt-4 font-mono text-xs leading-[1.6]">
                       <div class="flex flex-wrap items-center justify-between gap-2 text-ink-dark-muted">
-                        <span>{entry.division}</span>
-                        <span>{entry.attribution}</span>
+                        <span><L0Text text={entry.division} /></span>
+                        <span><L0Text text={entry.attribution} /></span>
                       </div>
                       <p class="text-ink-dark-muted">
                         <span class="text-ink-dark">constraints:</span> {entry.constraints}
@@ -218,7 +221,7 @@ function splitEntryTitle(rawTitle: string): { headline: string; descriptor: stri
           ></span>
           <a href="/" class="link-draw min-h-11 font-mono text-xs text-ink-dark hover:text-oxide">
             <span aria-hidden="true" data-arrow="left">←</span>
-            <span>return to L⁰ index</span>
+            <span><L0Text text="return to L⁰ index" /></span>
           </a>
           <a
             href="/#briefing"

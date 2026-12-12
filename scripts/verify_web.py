@@ -155,7 +155,13 @@ def audit_route(
                 f"[{rel_path}] JSON-LD missing schema types: {sorted(missing_types)}"
             )
         if "FAQPage" in needed_types:
-            missing_visible = [q for q in faq_questions if q not in unescaped_html]
+            visible_faq_html = re.sub(
+                r"<sup\b[^>]*\bl0-exp\b[^>]*>.*?</sup>",
+                "⁰",
+                unescaped_html,
+                flags=re.DOTALL,
+            )
+            missing_visible = [q for q in faq_questions if q not in visible_faq_html]
             if not faq_questions or missing_visible:
                 route_errors.append(
                     f"[{rel_path}] FAQ JSON-LD vs visible HTML mismatch: {missing_visible}"

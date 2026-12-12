@@ -1,0 +1,40 @@
+---
+interface Props {
+  text: string;
+  oxide?: boolean;
+  display?: boolean;
+}
+
+const { text, oxide = false, display = false } = Astro.props;
+const parts = text.split('L⁰');
+const supClass = [
+  'l0-exp',
+  display && 'l0-exp--display',
+  oxide && 'text-oxide',
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  parts.map((part, idx) => (
+    <Fragment>
+      {idx > 0 && (
+        <Fragment>
+          L<sup class={supClass}><span class="sr-only">0</span><svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="73 15 26 38"
+            fill="currentColor"
+            aria-hidden="true"
+            class="l0-exp-zero"
+          ><path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z"
+          /></svg></sup>
+        </Fragment>
+      )}
+      {part}
+    </Fragment>
+  ))
+}

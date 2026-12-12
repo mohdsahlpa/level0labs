@@ -278,9 +278,42 @@ export function initBriefingForm(handles: PageHandles, reducedMotion = false): v
 
   const tierRows = Array.from(document.querySelectorAll<HTMLElement>('[data-tier-row]'));
 
+  const renderL0Text = (el: HTMLElement, value: string): void => {
+    el.textContent = '';
+    const svgNs = 'http://www.w3.org/2000/svg';
+    const parts = value.split('L⁰');
+    parts.forEach((part, idx) => {
+      if (idx > 0) {
+        el.appendChild(document.createTextNode('L'));
+        const sup = document.createElement('sup');
+        sup.className = 'l0-exp';
+        const sr = document.createElement('span');
+        sr.className = 'sr-only';
+        sr.textContent = '0';
+        const svg = document.createElementNS(svgNs, 'svg');
+        svg.setAttribute('viewBox', '73 15 26 38');
+        svg.setAttribute('fill', 'currentColor');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('class', 'l0-exp-zero');
+        const path = document.createElementNS(svgNs, 'path');
+        path.setAttribute('fill-rule', 'evenodd');
+        path.setAttribute('clip-rule', 'evenodd');
+        path.setAttribute(
+          'd',
+          'M86 15 A13 13 0 0 1 99 28 V40 A13 13 0 0 1 86 53 A13 13 0 0 1 73 40 V28 A13 13 0 0 1 86 15 Z M86 23.5 A4.5 4.5 0 0 0 81.5 28 V40 A4.5 4.5 0 0 0 86 44.5 A4.5 4.5 0 0 0 90.5 40 V28 A4.5 4.5 0 0 0 86 23.5 Z'
+        );
+        svg.appendChild(path);
+        sup.appendChild(sr);
+        sup.appendChild(svg);
+        el.appendChild(sup);
+      }
+      if (part) el.appendChild(document.createTextNode(part));
+    });
+  };
+
   const setTier = (tier: string): void => {
     if (tierInput) tierInput.value = tier;
-    if (tierLabel) tierLabel.textContent = tier;
+    if (tierLabel) renderL0Text(tierLabel, tier);
     if (tierBanner) tierBanner.hidden = !tier;
     tierRows.forEach((row) => {
       const match = Boolean(tier) && row.getAttribute('data-tier-row') === tier;

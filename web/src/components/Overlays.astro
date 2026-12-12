@@ -1,6 +1,7 @@
 ---
 import { CAPACITY, FIELD_LOG, SITE } from '../data/site';
 import BrandMark from './BrandMark.astro';
+import L0Text from './L0Text.astro';
 
 const routeItems = [
   { action: 'route:/', label: 'home', hint: 'L⁰ index' },
@@ -59,7 +60,9 @@ const routeItems = [
             <span class="truncate text-sm font-medium text-ink-dark transition-colors group-hover:text-oxide">
               {item.label}
             </span>
-            <span class="shrink-0 font-mono text-xs text-ink-dark-muted">{item.hint}</span>
+            <span class="shrink-0 font-mono text-xs text-ink-dark-muted">
+              <L0Text text={item.hint} />
+            </span>
           </button>
         ))
       }
@@ -150,7 +153,7 @@ const routeItems = [
     </div>
 
     <div class="flex shrink-0 items-center justify-between border-t border-border-dark/75 bg-void/55 px-5 py-2.5 font-mono text-[11px] text-ink-dark-muted tnum">
-      <span>L⁰ labs · {CAPACITY.response_sla_hours}h reply</span>
+      <span><L0Text text="L⁰ labs" oxide /> · {CAPACITY.response_sla_hours}h reply</span>
       <span class="hidden sm:inline">↑↓ navigate · ↵ open</span>
     </div>
   </div>

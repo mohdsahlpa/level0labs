@@ -119,6 +119,35 @@ html.polarity-transitioning::view-transition-new(root) {
   font-variant-numeric: tabular-nums;
 }
 
+.l0-exp {
+  position: relative;
+  top: -0.44em;
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 1em;
+  line-height: 0;
+  vertical-align: baseline;
+  margin-left: -0.03em;
+}
+
+.l0-exp-zero {
+  display: block;
+  width: 0.287em;
+  height: 0.42em;
+  flex-shrink: 0;
+}
+
+.l0-exp--display {
+  top: -0.48em;
+  margin-left: -0.05em;
+  margin-right: 0.02em;
+}
+
+.l0-exp--display .l0-exp-zero {
+  width: 0.233em;
+  height: 0.34em;
+}
+
 .skip-link {
   position: fixed;
   top: -120px;

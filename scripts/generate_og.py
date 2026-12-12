@@ -202,6 +202,32 @@ def wrap_lines(
     return lines
 
 
+def draw_stadium_zero(
+    canvas: Image.Image, l_box: tuple[int, int, int, int]
+) -> tuple[int, int, int, int]:
+    """Paint the canonical 26x38 narrow stadium exponent 0 matching BrandMark.astro."""
+    l_h = l_box[3] - l_box[1]
+    h0 = max(12, round(0.475 * l_h))
+    w0 = max(8, round(h0 * (26.0 / 38.0)))
+    x0 = round(l_box[2] - 0.05 * l_h)
+    y0 = round(l_box[1] - 0.342 * h0)
+
+    local_ss = 4
+    mw, mh = w0 * local_ss, h0 * local_ss
+    mask = Image.new("L", (mw, mh), 0)
+    md = ImageDraw.Draw(mask)
+    inset = (8.5 / 38.0) * mh
+    md.rounded_rectangle([0, 0, mw - 1, mh - 1], radius=mw / 2.0, fill=255)
+    md.rounded_rectangle(
+        [inset, inset, mw - 1 - inset, mh - 1 - inset],
+        radius=max(1.0, (mw - 2.0 * inset) / 2.0),
+        fill=0,
+    )
+    resized_mask = mask.resize((w0, h0), Image.Resampling.LANCZOS)
+    canvas.paste(COLOR_OXIDE, (x0, y0), resized_mask)
+    return (x0, y0, x0 + w0, y0 + h0)
+
+
 def main() -> int:
     img = Image.new("RGB", (WIDTH * SS, HEIGHT * SS), COLOR_VOID)
     draw_obsidian_wave(img)
@@ -209,23 +235,18 @@ def main() -> int:
 
     pad_x = 60 * SS
     f_wordmark = load_font(SANS_SEMIBOLD_CANDIDATES, 114 * SS)
-    f_exp = load_font(SANS_SEMIBOLD_CANDIDATES, 54 * SS)
     f_headline = load_font(SANS_MEDIUM_CANDIDATES, 42 * SS)
     f_tile_title = load_font(SANS_SEMIBOLD_CANDIDATES, 24 * SS)
     f_tile_body = load_font(SANS_REGULAR_CANDIDATES, 16 * SS)
     f_arrow = load_font(MONO_CANDIDATES, 16 * SS)
 
-    # Hero monumental lockup: L (chalk) + raised 0 (oxide) + labs (chalk)
+    # Hero monumental lockup: L (chalk) + canonical stadium 0 (oxide) + labs (chalk)
     word_y = 56 * SS
     l_box = draw_checked_text(
         draw, (pad_x, word_y), "L", COLOR_CHALK, f_wordmark, 300 * SS, 220 * SS
     )
-    exp_x = l_box[2] + 3 * SS
-    exp_y = word_y + 10 * SS
-    exp_box = draw_checked_text(
-        draw, (exp_x, exp_y), "0", COLOR_OXIDE, f_exp, 400 * SS, 220 * SS
-    )
-    labs_x = exp_box[2] + 10 * SS
+    exp_box = draw_stadium_zero(img, l_box)
+    labs_x = exp_box[2] + round(0.14 * (l_box[3] - l_box[1]))
     draw_checked_text(
         draw, (labs_x, word_y), "labs", COLOR_CHALK, f_wordmark, 720 * SS, 220 * SS
     )

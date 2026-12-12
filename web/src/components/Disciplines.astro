@@ -1,5 +1,6 @@
 ---
 import { DISCIPLINES } from '../data/site';
+import L0Text from './L0Text.astro';
 
 const shortTrackSummary: Record<string, string> = {
   '00.a': 'landing pages & online stores',
@@ -75,7 +76,7 @@ const tabLabels: Record<string, string> = {
                 ]}
               >
                 <span aria-hidden="true" class="nav-pill-fill"></span>
-                <span>{tabLabels[d.index] ?? d.name}</span>
+                <span><L0Text text={tabLabels[d.index] ?? d.name} /></span>
               </button>
             );
           })
@@ -154,7 +155,7 @@ const tabLabels: Record<string, string> = {
         }
         <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border-dark/75 pt-5">
           <span class="font-mono text-xs text-ink-dark-muted">
-            {research?.name} · active r&amp;d
+            <L0Text text={`${research?.name ?? 'L⁰ research'} · active r&d`} />
           </span>
           <a href="/field-log" class="link-draw min-h-9 font-mono text-xs text-ink-dark hover:text-oxide">
             <span>inspect lab products</span>
@@ -169,7 +170,7 @@ const tabLabels: Record<string, string> = {
           <div>
             <div class="font-mono text-xs text-status-rd tnum">02 · upcoming division</div>
             <h3 class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink-dark sm:text-3xl md:text-[36px]">
-              {security?.name}
+              <L0Text text={security?.name ?? 'L⁰ cybersecurity'} />
             </h3>
             <p class="mt-1.5 text-sm text-ink-dark-muted md:text-base">
               hardening, audits &amp; mobile filtering activating in a later phase.
@@ -191,7 +192,7 @@ const tabLabels: Record<string, string> = {
           <div>
             <div class="font-mono text-xs text-status-rd tnum">03 · upcoming division</div>
             <h3 class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink-dark sm:text-3xl md:text-[36px]">
-              {intelligence?.name}
+              <L0Text text={intelligence?.name ?? 'L⁰ intelligence'} />
             </h3>
             <p class="mt-1.5 text-sm text-ink-dark-muted md:text-base">
               applied intelligence systems activating in a later phase.
